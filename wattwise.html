@@ -47,6 +47,16 @@ a{color:inherit}
 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 8px;border-radius:999px;font:500 11px/1 var(--font-mono);letter-spacing:.04em}
 .chip-n{border:1.5px solid var(--ember);color:var(--ember-t);background:#fff}
 .chip-a{background:var(--lav);color:#fff}
+.wwscr{display:block;width:calc(100% - 16px);max-width:290px;height:auto;margin:8px;border-radius:26px;box-shadow:0 0 0 8px #141414,0 2px 6px 8px rgba(11,114,104,.10),0 24px 48px 8px rgba(11,114,104,.16)}
+.wwthsun{position:absolute;left:-180px;top:50%;width:340px;height:340px;margin-top:-170px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 26px rgba(255,197,49,.18)}
+@property --wwp{syntax:'<number>';inherits:false;initial-value:0}
+.wwrsun{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;left:calc(100% * 10 / 170 + 100% * 150 / 170 * var(--wwp));top:calc(48px - 124px * var(--wwp) + 124px * var(--wwp) * var(--wwp));transition:--wwp 700ms var(--ease-io),background 400ms var(--ease)}
+.wwpers{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 28%;border-radius:14px;background:#DCE6F0}
+@media (prefers-reduced-motion:reduce){.wwrsun{transition:none}}
+@media (prefers-reduced-motion:no-preference){.wwthsun{animation:bzbreathe 9s var(--ease-io) infinite}}
+.wwstage{display:grid;grid-template-columns:170px 220px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.wwstage:first-child{border-top:0}
+@media (max-width:860px){.wwstage{grid-template-columns:minmax(0,1fr);gap:8px}.wwweb{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}.wwweb>div{transform:none!important}}
 .tag{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--font-sans);padding:7px 12px;border-radius:999px}
 .btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px/1 var(--font-sans);height:40px;padding:0 16px;border-radius:999px;cursor:pointer;transition:background 220ms var(--ease),border-color 220ms var(--ease),color 220ms var(--ease),transform 120ms var(--ease)}
 .btn:hover{border-color:var(--ink)}
@@ -83,6 +93,52 @@ a{color:inherit}
 .glass nav{background:rgba(255,255,255,.82)!important;border-color:rgba(17,21,27,.09)!important}
 .glass nav a:not([aria-current="page"]){color:#4A4F57!important}
 @media (max-width:640px){.decocard{padding-top:72px!important}.deco{transform:scale(.6);transform-origin:100% 0}.decocard-b{padding-bottom:72px!important}.deco-b{transform:scale(.6);transform-origin:100% 100%}}@media (max-width:860px){.hscroll::before{content:"Scroll sideways to see all of it";display:block;position:sticky;left:0;width:max-content;margin:0 0 12px;font:500 10px/1.3 var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#5E6470}}@media (max-width:860px){.hscroll>.g7{min-width:0}.hscroll:has(>.g7)::before{display:none}.flowline{display:none}}@media (max-width:640px){.moon{top:28px!important;right:8%!important;width:48px!important;height:48px!important}}
+.bzrays{position:relative;display:flex;flex-direction:column;gap:8px;padding-left:46px}
+.bzsun{position:absolute;left:-58px;top:50%;width:96px;height:96px;margin-top:-48px;border-radius:50%;background:radial-gradient(circle,#FFD45E 0,var(--sun) 55%,var(--ember) 100%)}
+.bzray{appearance:none;position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:var(--len);min-height:44px;padding:8px 14px 8px 18px;border:0;cursor:pointer;text-align:left;background:linear-gradient(90deg,var(--sun),#FFB13D 60%,var(--ember));clip-path:polygon(0 18%,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 82%);color:var(--ink);transition:transform 260ms var(--ease),filter 260ms var(--ease);transform-origin:left center}
+.bzray .bzrl{font:600 14px/1.25 var(--font-sans)}
+.bzray .bzrn{font:700 15px/1 var(--font-display);padding-right:10px}
+.bzray.off{background:repeating-linear-gradient(90deg,#E8E4DA 0 8px,#F4F1EA 8px 14px);color:var(--muted)}
+.bzray:hover{transform:scaleX(1.02)}
+.bzray[aria-pressed="true"]{background:linear-gradient(90deg,#FFD45E,var(--ember))}.bzray[aria-pressed="true"]::before{content:"";position:absolute;left:6px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--ink)}
+.bzray[aria-pressed="true"] .bzrl{font-weight:700}
+.bzray:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bzpick{display:flex;flex-direction:column;gap:12px;background:var(--paper);border-radius:18px;padding:22px}
+#bzfocus{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.bzsun{animation:bzbreathe 9s var(--ease-io) infinite}}
+@keyframes bzbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (max-width:860px){#bzfocus{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:520px){.bzrays{padding-left:30px}.bzsun{left:-66px}.bzray{padding-left:12px}.bzray .bzrl{font-size:13px}}
+.bzkey{display:flex;flex-wrap:wrap;gap:8px}
+.bzk{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 8px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:500 14px/1.2 var(--font-sans);color:var(--ink);cursor:pointer;transition:background 200ms var(--ease),border-color 200ms var(--ease)}
+.bzk .bzkn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--sunken);font:600 12px/1 var(--font-mono)}
+.bzk[aria-pressed="true"]{border-color:var(--ink);background:var(--t-sun)}
+.bzk[aria-pressed="true"] .bzkn{background:var(--ink);color:#fff}
+.bzrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:30px}
+.bzh{display:flex;flex-direction:column;width:100%}
+.bzr{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:30px 14% 16px}
+.bzr::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(180deg,#B85C38 0 10px,#9C4A2B 10px 12px);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+.bzr::after{content:"";position:absolute;left:7%;right:7%;top:-6px;height:8px;z-index:-1;border-radius:4px;background:#6E2E17}
+.bzch{position:absolute;right:18%;top:-26px;width:9%;height:26px;z-index:-2;background:#8C3D22;border-radius:2px 2px 0 0;box-shadow:inset 0 5px 0 #6E2E17}
+.bzwall{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:10%;margin:0 6%;height:52px;padding:0 8%;background:#F3E3CF;border-left:2px solid #E2CDB1;border-right:2px solid #E2CDB1}
+.bzwin{align-self:center;width:18%;aspect-ratio:1;max-width:22px;background:#9FC3E8;border:2px solid #6E2E17;border-radius:2px}
+.bzdoor{width:16%;max-width:20px;height:34px;background:#6E2E17;border-radius:3px 3px 0 0}
+.bzp{position:relative;display:grid;place-items:center;align-self:start;height:clamp(34px,4.2vw,52px);border-radius:3px;border:1.5px dashed rgba(255,255,255,.55);font:600 10px/1 var(--font-mono);color:rgba(255,255,255,.75);transition:transform 220ms var(--ease),box-shadow 220ms var(--ease)}
+.bzp.on{border:0;color:#C9D3FF;background:linear-gradient(135deg,#3A4C93 0,#2C3A73 55%,#22305F 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.bzp.on::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 49%,rgba(255,255,255,.18) 50%,transparent 51%),linear-gradient(90deg,transparent 49%,rgba(255,255,255,.18) 50%,transparent 51%)}
+.bzp.q{border:0;background:var(--sun);color:var(--ink);font:700 14px/1 var(--font-display);overflow:hidden}
+.bzp.hl{transform:translateY(-4px);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.bzb{display:flex;flex-direction:column;gap:4px;background:var(--paper);border-top:3px solid var(--ink);border-radius:0 0 12px 12px;padding:14px 12px 16px;min-height:76px}
+.bzh .sr,.bzcard .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:no-preference){.bzp.q::after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:glint 7s var(--ease-io) infinite}.bzrs .bzh:nth-child(2) .bzp.q::after{animation-delay:1.2s}.bzrs .bzh:nth-child(3) .bzp.q::after{animation-delay:2.4s}.bzrs .bzh:nth-child(4) .bzp.q::after{animation-delay:3.6s}}
+@keyframes glint{0%,70%{left:-60%}85%,100%{left:130%}}
+@media (max-width:860px){.bzrs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}}
+@media (max-width:420px){.bzrs{gap:12px;row-gap:40px}.bzr{padding:24px 13% 10px;gap:3px}.bzk{font-size:13px}}
+.glance dd{margin:0;font:400 15px/1.55 var(--font-sans);color:var(--ink);text-wrap:pretty}
+.glance dt{font:500 10px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gl5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin:0;position:relative}
+.gl5>div{display:flex;flex-direction:column;gap:8px}
+@media (max-width:860px){.gl5{grid-template-columns:minmax(0,1fr)!important;gap:20px}.glance .sunarc{display:none}.glance .glpad{padding-top:28px!important}}
 </style>
 </helmet>
 
@@ -105,9 +161,9 @@ a{color:inherit}
   <nav aria-label="Contents" class="rail" style="position:fixed;left:clamp(12px,3vw,48px);top:96px;z-index:30;width:170px;display:flex;flex-direction:column;gap:2px">
     <div aria-hidden="true" style="position:relative;height:52px;margin-bottom:10px">
       <svg viewBox="0 0 170 52" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:52px;overflow:visible"><path d="M10 48 Q85 -14 160 48" fill="none" stroke="#D8D2C4" stroke-width="1.5" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"></path><line x1="0" y1="48" x2="170" y2="48" stroke="#D8D2C4" stroke-width="1" vector-effect="non-scaling-stroke"></line></svg>
-      <span style="position:absolute;left:{{ sunX }};top:{{ sunY }};width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:{{ sunColor }};box-shadow:0 0 0 5px {{ sunGlow }};transition:left 600ms var(--ease-io),top 600ms var(--ease-io),background 400ms var(--ease)"></span>
+      <span class="wwrsun" style="--wwp:{{ sunP }};background:{{ sunColor }};box-shadow:0 0 0 5px {{ sunGlow }}"></span>
     </div>
-    <span style="display:flex;justify-content:space-between;font:500 10px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px"><span>Contents</span><span class="tnum" style="color:var(--ink)">{{ clock }}</span></span>
+    <span style="display:flex;justify-content:space-between;font:500 10px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px"><span>Contents</span><span class="tnum" style="color:var(--ink)">{{ pct }}</span></span>
     <sc-for list="{{ toc }}" as="t" hint-placeholder-count="16">
       <sc-if value="{{ t.isHead }}" hint-placeholder-val="{{ false }}"><span style="font:500 10px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px">{{ t.label }}</span></sc-if>
       <sc-if value="{{ t.isItem }}" hint-placeholder-val="{{ true }}"><button type="button" class="toc" onClick="{{ t.onClick }}" style="color:{{ t.color }}"><span class="bar" style="width:{{ t.w }};background:{{ t.bar }}"></span>{{ t.label }}</button></sc-if>
@@ -134,6 +190,22 @@ a{color:inherit}
 
 <main style="padding:0 clamp(20px,5vw,80px)">
 
+<!-- AT A GLANCE: the whole study as one day of sun, read left to right -->
+<div class="w1040 glance" style="padding-top:48px">
+  <div class="glpad" style="position:relative;background:var(--card);border-radius:24px;padding:96px 32px 32px">
+    <svg class="sunarc" aria-hidden="true" viewBox="0 0 1000 64" preserveAspectRatio="none" style="position:absolute;left:32px;top:20px;width:calc(100% - 64px);height:64px;overflow:visible">
+      <line x1="0" y1="56" x2="1000" y2="56" stroke="#E2DDD1" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+      <path d="M20 56 Q500 -40 980 56" fill="none" stroke="#D8D2C4" stroke-width="1.5" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"></path>
+          </svg>
+    <span class="sunarc" aria-hidden="true" style="position:absolute;left:calc(32px + (100% - 64px) * 0.1667);top:51px;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#FF6A2B"></span><span class="sunarc" aria-hidden="true" style="position:absolute;left:calc(32px + (100% - 64px) * 0.5);top:28px;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#FFC531"></span><span class="sunarc" aria-hidden="true" style="position:absolute;left:calc(32px + (100% - 64px) * 0.8333);top:51px;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#2C3A73"></span>
+    <dl class="gl5" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div><dt>The problem</dt><dd>6 of 7 homeowners who wanted rooftop solar stalled before asking for a quote, though the subsidy and loans already exist.</dd></div>
+      <div><dt>What happened</dt><dd>5 of 7 people preferred the campaign posters in a street test. The van, card and web companion are untested.</dd></div>
+      <div><dt>How sure I am</dt><dd>13 coded interviews are solid. The poster test is indicative; the service is designed, not measured.</dd></div>
+    </dl>
+  </div>
+</div>
+
 <div class="w880" style="padding-top:48px;display:flex;flex-wrap:wrap;gap:40px">
   <dl style="flex:1 1 240px;margin:0;display:flex;flex-direction:column;gap:18px">
     <div style="display:flex;flex-direction:column;gap:6px"><dt class="mono" style="font-size:10px;color:var(--muted)">Role</dt><dd style="margin:0;font:400 14px/1.5 var(--font-sans)">Designer: research, synthesis, service and brand design</dd></div>
@@ -143,14 +215,12 @@ a{color:inherit}
   <div style="flex:1.5 1 340px;display:flex;flex-direction:column;gap:14px">
     <span class="mono" style="font-size:10px;color:var(--muted)">Overview</span>
     <p style="font:400 16px/1.7 var(--font-sans);color:var(--ink2);margin:0">Subsidies, loans and installers are easier to reach than ever, yet most interested homeowners in India never take the first step. WattWise looks at why, and proposes a neighbourhood service that helps them decide for their own home: a Solar Clinic van, a take-home Solar Card and a web companion.</p>
-    <p style="font:400 16px/1.7 var(--font-sans);color:var(--ink2);margin:0">The case study follows one day of sunlight: research at dawn, definition at noon, design at dusk.</p>
   </div>
 </div>
 
 <div class="w880 decocard" style="margin-top:40px;background:var(--ink);color:#fff;border-radius:24px;padding:36px 40px;position:relative;overflow:hidden">
   <div class="deco" aria-hidden="true" style="position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--sun)"></div>
-  <span class="tag" style="background:#FF5BA8;color:#fff;position:relative">Area of enquiry</span>
-  <p style="position:relative;margin:18px 0 0;font:600 clamp(22px,2.4vw,30px)/1.25 var(--font-display);letter-spacing:-0.02em;max-width:600px">What stops interested homeowners from moving toward rooftop solar, and what can we learn from people who <span style="color:var(--sun)">already made the journey?</span></p>
+  <p style="position:relative;margin:0;font:600 clamp(22px,2.4vw,30px)/1.25 var(--font-display);letter-spacing:-0.02em;max-width:600px">What stops interested homeowners from moving toward rooftop solar, and what can we learn from people who <span style="color:var(--sun)">already made the journey?</span></p>
 </div>
 
 <!-- ============ DISCOVER ============ -->
@@ -188,21 +258,35 @@ a{color:inherit}
     <p class="lede">Existing tools already estimate savings, explain subsidies and connect people to installers. None of them answers the last column.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <div class="card hscroll" style="padding:8px">
-      <div style="min-width:640px">
-        <div style="display:grid;grid-template-columns:1.6fr repeat(4,minmax(0,0.8fr)) 1.1fr;align-items:stretch">
-          <span class="mono" style="padding:14px 16px;font-size:10px;color:var(--muted)">Tool</span><span class="mono" style="padding:14px 8px;font-size:10px;color:var(--muted)">Savings</span><span class="mono" style="padding:14px 8px;font-size:10px;color:var(--muted)">Subsidy info</span><span class="mono" style="padding:14px 8px;font-size:10px;color:var(--muted)">Application</span><span class="mono" style="padding:14px 8px;font-size:10px;color:var(--muted)">Quote compare</span><span class="mono" style="padding:14px 16px;font-size:10px;color:var(--ink);background:var(--t-sun);border-radius:12px 12px 0 0">Fits my household?</span>
-        </div>
+    <div class="card bzcard" style="padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:24px">
+      <div class="bzkey" role="group" aria-label="Highlight one panel on every roof">
+        <sc-for list="{{ panKey }}" as="k" hint-placeholder-count="5">
+          <button type="button" class="bzk" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}"><span class="bzkn tnum">{{ k.n }}</span>{{ k.t }}</button>
+        </sc-for>
+      </div>
+      <div class="bzrs">
         <sc-for list="{{ bench }}" as="b" hint-placeholder-count="4">
-          <div style="display:grid;grid-template-columns:1.6fr repeat(4,minmax(0,0.8fr)) 1.1fr;align-items:stretch;border-top:1px solid var(--line)">
-            <span style="padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font:600 14px/1.3 var(--font-sans)">{{ b.name }}</span><span class="mono" style="font-size:10px;color:var(--muted)">{{ b.kind }}</span></span>
-            <span style="padding:14px 8px;align-self:center;font:600 16px/1 var(--font-sans);color:{{ b.c1 }}">{{ b.v1 }}</span><span style="padding:14px 8px;align-self:center;font:600 16px/1 var(--font-sans);color:{{ b.c2 }}">{{ b.v2 }}</span><span style="padding:14px 8px;align-self:center;font:600 16px/1 var(--font-sans);color:{{ b.c3 }}">{{ b.v3 }}</span><span style="padding:14px 8px;align-self:center;font:600 16px/1 var(--font-sans);color:{{ b.c4 }}">{{ b.v4 }}</span>
-            <span style="padding:14px 16px;background:var(--t-sun);display:flex;align-items:center;font:700 20px/1 var(--font-display);border-radius:{{ b.rad }}">?</span>
+          <div class="bzh">
+            <div class="bzr" aria-hidden="true">
+              <span class="bzch"></span>
+              <sc-for list="{{ b.panels }}" as="p" hint-placeholder-count="5"><span class="{{ p.cls }}">{{ p.mark }}</span></sc-for>
+            </div>
+            <div class="bzwall" aria-hidden="true"><span class="bzwin"></span><span class="bzwin"></span><span class="bzdoor"></span></div>
+            <div class="bzb">
+              <span style="font:600 15px/1.3 var(--font-sans)">{{ b.name }}</span>
+              <span class="mono" style="font-size:10px;color:var(--muted)">{{ b.kind }}</span>
+              <span class="sr">{{ b.sr }}</span>
+            </div>
           </div>
         </sc-for>
       </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font:400 13px/1.4 var(--font-sans);color:var(--ink2)" aria-hidden="true">
+        <span style="display:inline-flex;align-items:center;gap:8px"><span class="bzp on" style="width:22px;height:16px"></span>Offered in what we reviewed</span>
+        <span style="display:inline-flex;align-items:center;gap:8px"><span class="bzp" style="width:22px;height:16px;border-color:var(--muted)"></span>Not its focus</span>
+        <span style="display:inline-flex;align-items:center;gap:8px"><span class="bzp q" style="width:22px;height:16px;font-size:11px">?</span>The slot nobody fills, our hypothesis to test</span>
+      </div>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">2.0</span>✓ offered in what we reviewed,  – not its focus,  ? our hypothesis to test</span><span class="k">Competitive analysis</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">2.0</span>One roof per tool, one panel per job it does. Tap a job to highlight it on all four.</span><span class="k">Competitive analysis</span></figcaption>
   </figure>
   <p class="w880" style="margin:-16px auto 0;text-align:center;font:400 14px/1.6 var(--font-sans);color:var(--muted)">Solar outreach vans already exist (Surya Rath, Solar Rath). WattWise borrows their reach, and changes how each conversation ends.</p>
 </section>
@@ -227,34 +311,24 @@ a{color:inherit}
 
   <figure class="w1040" style="margin:16px auto 0;display:flex;flex-direction:column;gap:10px">
     <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:8px">
-      <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><span class="tag" style="background:var(--sun);color:var(--ink)">The Sun Path</span><h3 style="margin:0;font:700 clamp(24px,2.6vw,32px)/1.1 var(--font-display);letter-spacing:-0.03em">Where each household stalls or snags</h3></div>
-      <span style="display:flex;gap:16px;font:400 12px/1 var(--font-sans);color:var(--ink2)"><span style="display:inline-flex;gap:6px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ember)"></span>Interested: stalled</span><span style="display:inline-flex;gap:6px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:var(--lav)"></span>Adopter: main friction</span></span>
+      <h3 style="margin:0;font:700 clamp(24px,2.6vw,32px)/1.1 var(--font-display);letter-spacing:-0.03em">Where each household stalls or snags</h3>
+      <span style="display:flex;gap:16px;flex-wrap:wrap;font:400 12px/1 var(--font-sans);color:var(--ink2)"><span style="display:inline-flex;gap:6px;align-items:center"><span class="chip chip-n" style="min-width:28px;height:18px;font-size:9px">N</span>Interested, stalled here</span><span style="display:inline-flex;gap:6px;align-items:center"><span class="chip chip-a" style="min-width:28px;height:18px;font-size:9px">A</span>Installed, main friction here</span></span>
     </div>
-    <div style="background:linear-gradient(180deg,#FFF4D6 0%,#FFFFFF 100%);border-radius:24px;padding:24px 24px 20px">
-      <div style="position:relative;height:220px">
-        <svg aria-hidden="true" viewBox="0 0 700 220" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M0 205 C 180 10, 520 10, 700 205" fill="none" stroke="#F4B62A" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg>
-        <sc-for list="{{ stages }}" as="s" hint-placeholder-count="7">
-          <button type="button" class="sunbtn" onClick="{{ s.pick }}" aria-pressed="{{ s.sel }}" aria-label="{{ s.aria }}" style="left:{{ s.x }};top:{{ s.y }};width:{{ s.size }};height:{{ s.size }};background:{{ s.fill }};box-shadow:{{ s.ring }}"></button>
-        </sc-for>
-      </div>
-      <div class="g7" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;border-top:1px solid #EADFC0;padding-top:12px">
-        <sc-for list="{{ stages }}" as="s" hint-placeholder-count="7">
-          <button type="button" onClick="{{ s.pick }}" style="appearance:none;border:0;background:{{ s.labelBg }};border-radius:10px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><span class="tnum" style="font:500 10px/1 var(--font-mono);color:var(--muted)">{{ s.n }}</span><span style="font:600 13px/1.2 var(--font-sans);color:var(--ink)">{{ s.name }}</span></button>
-        </sc-for>
-      </div>
-      <div aria-live="polite" style="margin-top:16px;background:var(--card);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center" class="split">
-        <div><span class="mono" style="font-size:10px;color:var(--muted)">{{ stageSel.n }} {{ stageSel.name }}: {{ stageSel.countLabel }}</span><p style="margin:6px 0 0;font:500 17px/1.4 var(--font-display);color:var(--ink)">{{ stageSel.what }}</p></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-          <sc-for list="{{ stageSel.who }}" as="w" hint-placeholder-count="3"><span class="chip {{ w.cls }}">{{ w.id }}</span></sc-for>
+    <div class="card" style="padding:8px 24px">
+      <sc-for list="{{ stages }}" as="s" hint-placeholder-count="7">
+        <div class="wwstage">
+          <span style="display:flex;flex-direction:column;gap:3px"><span class="tnum" style="font:500 10px/1 var(--font-mono);color:var(--muted)">{{ s.n }}</span><span style="font:600 15px/1.25 var(--font-sans)">{{ s.name }}</span></span>
+          <span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><sc-for list="{{ s.who }}" as="w" hint-placeholder-count="2"><span class="chip {{ w.cls }}">{{ w.id }}</span></sc-for><span class="tnum" style="font:700 15px/1 var(--font-display);margin-left:4px">{{ s.c }}</span></span>
+          <span style="font:400 14px/1.45 var(--font-sans);color:var(--ink2)">{{ s.what }}</span>
         </div>
-      </div>
+      </sc-for>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">3.0</span>Sun size = households stuck at that stage. Tap a sun. A simplified journey, not the official procedure.</span><span class="k">Interactive, from interviews</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">3.0</span>One chip per household. A simplified journey, not the official procedure.</span><span class="k">From interviews</span></figcaption>
   </figure>
 
   <figure class="w1040" style="margin:24px auto 0;display:flex;flex-direction:column;gap:10px">
     <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:8px">
-      <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><span class="tag" style="background:var(--verified);color:#062B27">Same Sun, Different Roofs</span><h3 style="margin:0;font:700 clamp(24px,2.6vw,32px)/1.1 var(--font-display);letter-spacing:-0.03em">A bigger bill doesn’t decide who installs</h3></div>
+      <h3 style="margin:0;font:700 clamp(24px,2.6vw,32px)/1.1 var(--font-display);letter-spacing:-0.03em">A bigger bill doesn’t decide who installs</h3>
       <div role="group" aria-label="Highlight households" style="display:flex;gap:6px">
         <button type="button" class="btn" aria-pressed="{{ hfAll }}" onClick="{{ showAll }}">All</button>
         <button type="button" class="btn" aria-pressed="{{ hfIn }}" onClick="{{ showIn }}">Installed</button>
@@ -275,7 +349,7 @@ a{color:inherit}
         </sc-for>
       </div>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">3.1</span>House height = peak monthly bill (upper end, approx.). 9 of 13 peak between ₹4k and ₹7k; the two smallest bills both stalled.</span><span class="k">From interviews</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">3.1</span>Height = peak monthly bill, approximate. Filled = installed. The two smallest bills both stalled.</span><span class="k">From interviews</span></figcaption>
   </figure>
 </section>
 
@@ -285,10 +359,10 @@ a{color:inherit}
     <p class="lede">I coded every interview, then grouped the codes into themes. Two themes cut across both groups: knowing the roadmap, and knowing who stands behind it.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <div style="background:#1E1B24;color:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr);position:relative" class="split">
-      <div aria-hidden="true" class="hide-sm" style="position:relative"><div style="position:absolute;left:-180px;top:50%;width:340px;height:340px;margin-top:-170px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 26px rgba(255,197,49,.18)"></div></div>
-      <div style="padding:28px 28px 24px 8px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap"><span class="tag" style="background:#fff;color:var(--ink)">Seven Rays</span><span style="font:400 12px/1.3 var(--font-sans);color:#B9B4C7">One bead per household. Filled = main issue, outlined = raised</span></div>
+    <div class="split" style="background:#1E1B24;color:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr);position:relative">
+      <div aria-hidden="true" class="hide-sm" style="position:relative"><div class="wwthsun"></div></div>
+      <div style="padding:24px 28px 24px 8px">
+        <div style="margin-bottom:12px;font:400 13px/1.3 var(--font-sans);color:#B9B4C7">One chip per household. Filled = their main issue, outlined = also raised.</div>
         <sc-for list="{{ rays }}" as="r" hint-placeholder-count="7">
           <div class="ray" style="display:grid;grid-template-columns:32px minmax(150px,200px) minmax(0,1fr) 28px;gap:12px;align-items:center;padding:11px 8px;border-top:1px solid #34303F;border-radius:6px">
             <span class="tnum" style="font:500 10px/1 var(--font-mono);color:#8D879B">{{ r.t }}</span>
@@ -302,11 +376,10 @@ a{color:inherit}
         </sc-for>
       </div>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">4.0</span>27 person-theme links across 13 people. One coder’s judgement; counts show patterns, not prevalence.</span><span class="k">Thematic analysis</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">4.0</span>My coding of 13 interviews, so counts show patterns, not prevalence.</span><span class="k">Thematic analysis</span></figcaption>
   </figure>
 
   <div class="w880" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 0">
-    <span class="tag" style="background:var(--ember);color:#fff">Central insight</span>
     <p style="margin:0;font:700 clamp(26px,3vw,38px)/1.18 var(--font-display);letter-spacing:-0.03em;max-width:720px;text-wrap:balance">Homeowners don’t need more solar information. They need to know what it means <span style="color:var(--ember-t)">for their own decision.</span></p>
     <p class="lede" style="font-size:15px">Adopters were tipped over by a person or a moment: a neighbour’s visible install, a loan that fit the monthly budget.</p>
   </div>
@@ -316,21 +389,22 @@ a{color:inherit}
 <section id="define" data-nav="define" aria-label="Define" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;overflow:hidden;background:linear-gradient(180deg,#5FB6F2 0%,#A9DBFB 60%,#E4F4FE 100%);text-align:center;scroll-margin-top:72px">
   <div aria-hidden="true" style="position:absolute;left:50%;top:-180px;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 36px rgba(255,197,49,.3)"><span style="position:absolute;left:34%;bottom:22%;width:12%;height:5%;border-radius:999px;background:#2A2733"></span><span style="position:absolute;right:34%;bottom:22%;width:12%;height:5%;border-radius:999px;background:#2A2733"></span></div>
   <div style="max-width:760px;margin:0 auto;padding:184px clamp(20px,5vw,80px) 96px;position:relative;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:var(--muted)">Noon: Define</span>
-    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em;color:var(--ink)">One roof, many decisions.</p>
-    <p class="lede" style="color:#1F3550">Where, why and for whom should WattWise step in?</p>
+    <span class="mono" style="color:#1F3550">Define</span>
+    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em;color:var(--ink)">Where should WattWise step in?</p>
+    <p class="lede" style="color:#1F3550">Who to design for, at which moment, and which problem to take on first.</p>
   </div>
 </section>
 
 <section id="personas" data-nav="personas" class="sec">
   <div class="head">
     <h2 class="h2">Two homeowners, two perspectives</h2>
-    <p class="lede">One persona for the seven who hadn’t installed, one for the six who had. Both are syntheses, not individual participants.</p>
+    <p class="lede">One persona for the seven who hadn’t installed, one for the six who had. Both are syntheses, shown as illustrations, not individual participants.</p>
   </div>
   <div class="w1040 g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
     <article class="card" style="padding:8px;display:flex;flex-direction:column">
-      <div style="position:relative"><img src="assets/v3/466b2e61f798.jpg" alt="Illustration of a thoughtful middle-aged man on his terrace, hand on chin, a rising sun behind him" style="width:100%;aspect-ratio:16/11;object-fit:cover;object-position:50% 20%;display:block;border-radius:14px"><span class="tag" style="position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;font-size:11px">Primary: interested non-adopter</span></div>
+      <img class="wwpers" src="assets/v3/366dfaa173c1.webp" alt="Illustration: a grey-haired man in a white shirt on his rooftop terrace, hand on chin, looking up at the sun as he weighs a decision">
       <div style="padding:20px 18px 18px;display:flex;flex-direction:column;gap:14px">
+        <span class="mono" style="font-size:10px;color:var(--ember-t)">Primary: interested, not installed</span>
         <h3 style="margin:0;font:700 24px/1.1 var(--font-display);letter-spacing:-0.03em">The Cautious Evaluator</h3>
         <p style="margin:0;font:500 18px/1.4 var(--font-display);color:var(--ink)">“I want solar, but I need to know whether it’s the right decision for my home.”</p>
         <div style="background:var(--t-sun);border-radius:12px;padding:14px 16px;font:400 14px/1.55 var(--font-sans)"><b style="font-weight:600">Success looks like:</b> explaining the costs, risks and next step to their family, even if the decision is to wait.</div>
@@ -338,29 +412,15 @@ a{color:inherit}
       </div>
     </article>
     <article class="card" style="padding:8px;display:flex;flex-direction:column">
-      <div style="position:relative"><img src="assets/v3/0b0b3c0a07d4.jpg" alt="Illustration of a smiling man checking his phone, with solar panels on the roof behind him" style="width:100%;aspect-ratio:16/11;object-fit:cover;object-position:50% 20%;display:block;border-radius:14px"><span class="tag" style="position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;font-size:11px">Supporting: recent adopter</span></div>
+      <img class="wwpers" src="assets/v3/62ba9a193a5b.webp" alt="Illustration: a man in a green polo on his terrace, smiling at his phone, with solar panels on the roof behind him">
       <div style="padding:20px 18px 18px;display:flex;flex-direction:column;gap:14px">
+        <span class="mono" style="font-size:10px;color:var(--lav-t)">Supporting: recent adopter</span>
         <h3 style="margin:0;font:700 24px/1.1 var(--font-display);letter-spacing:-0.03em">The Assisted Adopter</h3>
         <p style="margin:0;font:500 18px/1.4 var(--font-display);color:var(--ink)">“The system works, but I wish I’d known exactly what to expect along the way.”</p>
         <div style="background:var(--t-lav);border-radius:12px;padding:14px 16px;font:400 14px/1.55 var(--font-sans)"><b style="font-weight:600">Success looks like:</b> a predictable installation, understandable bills, and knowing whom to call when it slips.</div>
         <span class="mono" style="font-size:10px;color:var(--muted)">Evidence: A1–A6</span>
       </div>
     </article>
-  </div>
-</section>
-
-<section id="journey" data-nav="journey" class="sec">
-  <div class="head">
-    <h2 class="h2">The moments that need help come just before money changes hands</h2>
-  </div>
-  <div class="w1040 g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-    <div style="background:var(--t-sun);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px"><span class="mono" style="font-size:10px;color:#6B4E00">Non-adopter journey</span><span style="font:700 28px/1.1 var(--font-display);letter-spacing:-0.03em">Stuck before committing</span><p class="p" style="color:var(--ink)"><b class="tnum">6 of 7</b> stalled in the early stages, over suitability, affordability, trust or household agreement.</p></div>
-    <div style="background:var(--t-lav);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px"><span class="mono" style="font-size:10px;color:var(--lav-t)">Adopter journey</span><span style="font:700 28px/1.1 var(--font-display);letter-spacing:-0.03em">Snagged after signing</span><p class="p" style="color:var(--ink)"><b class="tnum">5 of 6</b> hit friction at installation or later: scope, subsidy timing, crew, schedule or billing.</p></div>
-  </div>
-  <div class="w880 g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
-    <div style="display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px solid var(--ink)"><span class="tnum" style="font:700 15px/1 var(--font-display);color:var(--ember-t)">01</span><span class="h3" style="font-size:18px">Before asking for a quote</span><span class="p" style="font-size:14px">Is this even worth looking into for my roof?</span></div>
-    <div style="display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px solid var(--ink)"><span class="tnum" style="font:700 15px/1 var(--font-display);color:var(--ember-t)">02</span><span class="h3" style="font-size:18px">Before committing money</span><span class="p" style="font-size:14px">What will it really cost, and when does the subsidy arrive?</span></div>
-    <div style="display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px solid var(--ink)"><span class="tnum" style="font:700 15px/1 var(--font-display);color:var(--ember-t)">03</span><span class="h3" style="font-size:18px">Before installation</span><span class="p" style="font-size:14px">What’s included, and who do I call when it slips?</span></div>
   </div>
 </section>
 
@@ -386,43 +446,20 @@ a{color:inherit}
     </figure>
     <div style="display:flex;flex-direction:column;gap:16px">
       <div style="background:var(--ink);color:#fff;border-radius:24px;padding:32px">
-        <span class="tag" style="background:var(--verified);color:#062B27">System-level tension</span>
-        <p style="margin:18px 0 0;font:600 clamp(20px,2vw,26px)/1.3 var(--font-display);letter-spacing:-0.02em">The homeowner makes the final decision, but the information needed to make it is <span style="color:var(--sun)">spread across other stakeholders.</span></p>
+        <p style="margin:0;font:600 clamp(20px,2vw,26px)/1.3 var(--font-display);letter-spacing:-0.02em">The homeowner makes the final decision, but the information needed to make it is <span style="color:var(--sun)">spread across other stakeholders.</span></p>
       </div>
-      <div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
-        <div style="background:var(--t-sun);border-radius:16px;padding:16px;font:600 14px/1.35 var(--font-sans)">No single accountable guide</div>
-        <div style="background:var(--t-ember);border-radius:16px;padding:16px;font:600 14px/1.35 var(--font-sans)">Information arrives too late</div>
-        <div style="background:var(--t-lav);border-radius:16px;padding:16px;font:600 14px/1.35 var(--font-sans)">Personal relevance is hard to establish</div>
-      </div>
-      <p style="margin:0;font:400 13px/1.5 var(--font-sans);color:var(--muted)">Three systemic weaknesses, from a preliminary service blueprint.</p>
     </div>
   </div>
 </section>
 
 <section id="focus" data-nav="focus" class="sec">
   <div class="head">
-    <h2 class="h2">The most mentioned problem isn’t always the right one to design for</h2>
+    <h2 class="h2">I chose to design for the decision, not the installation</h2>
+    <p class="lede">Bills after installation came up as often as roof worries, but they come after the decision and depend on DISCOM systems, so I deferred them.</p>
   </div>
-  <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <div class="card hscroll" style="padding:8px">
-      <div style="min-width:640px">
-        <div style="display:grid;grid-template-columns:1.4fr 0.9fr 1.3fr 1.3fr"><span class="mono" style="padding:14px 16px;font-size:10px;color:var(--muted)">Problem territory</span><span class="mono" style="padding:14px 8px;font-size:10px;color:var(--muted)">Participants</span><span class="mono" style="padding:14px 8px;font-size:10px;color:var(--muted)">Possible UX role</span><span class="mono" style="padding:14px 16px;font-size:10px;color:var(--muted)">Main constraint</span></div>
-        <sc-for list="{{ prio }}" as="r" hint-placeholder-count="7">
-          <div style="display:grid;grid-template-columns:1.4fr 0.9fr 1.3fr 1.3fr;align-items:center;border-top:1px solid var(--line);opacity:{{ r.op }}">
-            <span style="padding:14px 16px;font:600 14px/1.35 var(--font-sans)">{{ r.name }}</span>
-            <span style="padding:14px 8px;display:flex;align-items:center;gap:3px"><sc-for list="{{ r.dots }}" as="d" hint-placeholder-count="5"><span style="width:8px;height:8px;border-radius:50%;background:var(--ember)"></span></sc-for><span class="tnum" style="margin-left:8px;font:600 14px/1 var(--font-sans)">{{ r.n }}</span></span>
-            <span style="padding:14px 8px;font:400 14px/1.4 var(--font-sans);color:var(--ink2)">{{ r.ux }}</span>
-            <span style="padding:14px 16px;font:400 14px/1.4 var(--font-sans);color:var(--ink2)">{{ r.con }}</span>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-    <figcaption class="cap"><span class="l"><span class="n">6.0</span>Mention counts, not impact scores. Post-installation billing was deferred: a later stage, dependent on DISCOM systems.</span><span class="k">Prioritisation</span></figcaption>
-  </figure>
 
   <div class="w1040" style="background:linear-gradient(135deg,#FFC531 0%,#FF9A3C 55%,#FF6A2B 100%);border-radius:28px;padding:clamp(28px,4vw,48px);position:relative;overflow:hidden">
-    <span class="tag" style="background:var(--ink);color:#fff">Primary problem territory</span>
-    <p style="margin:18px 0 0;font:800 clamp(32px,4.4vw,56px)/1.02 var(--font-display);letter-spacing:-0.045em;color:var(--ink);max-width:720px">Decision confidence before solar adoption</p>
+    <p style="margin:0;font:800 clamp(32px,4.4vw,56px)/1.02 var(--font-display);letter-spacing:-0.045em;color:var(--ink);max-width:720px">Decision confidence before solar adoption</p>
     <div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px">
       <div style="background:rgba(255,255,255,.78);border-radius:16px;padding:18px"><span class="mono" style="font-size:10px;color:var(--ink2)">Why here, 1</span><p style="margin:8px 0 0;font:500 14px/1.5 var(--font-sans)">6 of 7 interested households stalled before committing. Later support would never reach them.</p></div>
       <div style="background:rgba(255,255,255,.78);border-radius:16px;padding:18px"><span class="mono" style="font-size:10px;color:var(--ink2)">Why here, 2</span><p style="margin:8px 0 0;font:500 14px/1.5 var(--font-sans)">The two widest themes, roadmap and installer trust, first bite while comparing quotes.</p></div>
@@ -432,8 +469,7 @@ a{color:inherit}
 
   <div class="w1040" style="background:var(--ink);color:#fff;border-radius:28px;padding:clamp(28px,4vw,48px);text-align:center;position:relative;overflow:hidden">
     <div aria-hidden="true" style="position:absolute;left:50%;top:-150px;width:240px;height:240px;margin-left:-120px;border-radius:50%;background:var(--ember)"></div>
-    <span class="tag" style="position:relative;background:#fff;color:var(--ink);margin-top:60px">How might we</span>
-    <p style="position:relative;margin:18px auto 0;font:700 clamp(24px,3vw,36px)/1.2 var(--font-display);letter-spacing:-0.03em;max-width:760px;text-wrap:balance">help solar-interested homeowners evaluate rooftop solar for their own circumstances and make an <span style="color:var(--sun)">informed, confident decision</span> before committing?</p>
+    <p style="position:relative;margin:72px auto 0;font:700 clamp(24px,3vw,36px)/1.2 var(--font-display);letter-spacing:-0.03em;max-width:760px;text-wrap:balance">How might we help solar-interested homeowners evaluate rooftop solar for their own circumstances and make an <span style="color:var(--sun)">informed, confident decision</span> before committing?</p>
     <div class="g5" style="position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:36px;text-align:left">
       <sc-for list="{{ principles }}" as="p" hint-placeholder-count="5">
         <div style="background:#2B2734;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px"><span style="width:22px;height:22px;border-radius:50%;background:{{ p.c }};display:grid;place-items:center;font:700 10px/1 var(--font-mono);color:var(--ink)">{{ p.n }}</span><span style="font:600 14px/1.3 var(--font-sans)">{{ p.t }}</span><span style="font:400 12px/1.45 var(--font-sans);color:#B9B4C7">{{ p.d }}</span></div>
@@ -446,7 +482,7 @@ a{color:inherit}
 <!-- DUSK BAND -->
 <section id="design" data-nav="design" aria-label="Design" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;overflow:hidden;background:linear-gradient(180deg,#2C3A73 0%,#6A3FA0 45%,#E2708A 78%,#F7A86A 100%);color:#fff;text-align:center;scroll-margin-top:72px">
   <div style="max-width:820px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 0;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:#E9E3FF">Dusk: Design</span>
+    <span class="mono" style="color:#E9E3FF">Design</span>
     <p style="margin:0;font:800 clamp(40px,6vw,80px)/1 var(--font-display);letter-spacing:-0.05em">Bringing solar confidence to your neighbourhood.</p>
     <p class="lede" style="color:#F3EEFF">What if homeowners could ask their solar questions in person, close to home?</p>
   </div>
@@ -455,16 +491,16 @@ a{color:inherit}
 
 <section id="bigger" data-nav="bigger" class="sec">
   <div class="head">
-    <h2 class="h2">A rooftop revolution, one neighbourhood at a time</h2>
-    <p class="lede">The schemes and subsidies are in place. What’s missing on the ground is confidence. WattWise invites every household into the transition, at its own pace and with its own questions.</p>
+    <h2 class="h2">A campaign that makes solar a neighbourhood decision</h2>
+    <p class="lede">The schemes and subsidies are in place; confidence isn’t. The campaign invites each household to ask its own questions, at its own pace.</p>
   </div>
   <div class="w1040 split" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch">
     <div style="display:flex;flex-direction:column;gap:16px">
       <div class="decocard-b" style="background:var(--ink);color:#fff;border-radius:24px;padding:32px;position:relative;overflow:hidden">
-        <div class="deco-b" aria-hidden="true" style="position:absolute;right:-70px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:var(--sun)"></div>
+        <div class="deco-b" aria-hidden="true" style="position:absolute;right:-110px;bottom:-120px;width:200px;height:200px;border-radius:50%;background:var(--sun)"></div>
         <span class="mono" style="position:relative;font-size:10px;color:#B9B4C7">The national goal</span>
         <p class="tnum" style="position:relative;margin:14px 0 0;font:800 clamp(56px,6vw,84px)/0.95 var(--font-display);letter-spacing:-0.05em">1 crore</p>
-        <p style="position:relative;margin:12px 0 0;font:400 15px/1.55 var(--font-sans);color:#DDD9E8;max-width:300px">homes with rooftop solar: the target of PM Surya Ghar: Muft Bijli Yojana (2024).</p>
+        <p style="position:relative;margin:12px 0 0;font:400 15px/1.55 var(--font-sans);color:#DDD9E8;max-width:260px">homes with rooftop solar: the target of PM Surya Ghar: Muft Bijli Yojana (2024).</p>
       </div>
       <div style="background:var(--t-sun);border-radius:24px;padding:32px;flex:1;display:flex;flex-direction:column;gap:12px">
         <span class="mono" style="font-size:10px;color:#6B4E00">The campaign</span>
@@ -477,11 +513,6 @@ a{color:inherit}
       <img src="assets/v3/5d5e2d183142.webp" alt="Campaign poster: Har Chhat, Ek Nayi Soch, with a rising sun over rooftops" style="width:100%;display:block;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-2deg)">
       <img src="assets/v3/85a0d09c2d9d.jpg" alt="Campaign poster: Solar lagwana hai? Sawaal bahut hain? with question chips about cost, subsidy, roof and installer" style="width:100%;display:block;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(2deg) translateY(16px)">
     </figure>
-  </div>
-  <div class="w1040 g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)">
-    <div style="padding:20px 24px 0 0;display:flex;flex-direction:column;gap:8px"><span style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;border-radius:50%;background:var(--sun)"></span><span class="mono" style="font-size:10px;color:var(--ink)">Ghar, household</span></span><span class="p">One family understands solar and decides for itself.</span></div>
-    <div style="padding:20px 24px 0;display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--line)"><span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 5px rgba(255,197,49,.3)"></span><span class="mono" style="font-size:10px;color:var(--ink)">Mohalla, neighbourhood</span></span><span class="p">Neighbours see a working rooftop, ask questions, and follow.</span></div>
-    <div style="padding:20px 0 0 24px;display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--line)"><span style="display:flex;align-items:center;gap:10px"><span style="width:30px;height:30px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 6px rgba(255,197,49,.3),0 0 0 12px rgba(255,197,49,.14)"></span><span class="mono" style="font-size:10px;color:var(--ink)">Desh, country</span></span><span class="p">Rooftop by rooftop, the decisions add up to a national transition.</span></div>
   </div>
 </section>
 
@@ -502,12 +533,11 @@ a{color:inherit}
         </div>
       </sc-for>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">7.0</span>My qualitative scoring during ideation (1–3 per criterion), not a user-tested result.</span><span class="k">Concept selection</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">6.0</span>My qualitative scoring during ideation (1–3 per criterion), not a user-tested result.</span><span class="k">Concept selection</span></figcaption>
   </figure>
   <div class="w880" style="background:var(--ink);color:#fff;border-radius:24px;padding:32px 36px;position:relative;overflow:hidden">
     <div aria-hidden="true" style="position:absolute;right:-50px;top:-50px;width:140px;height:140px;border-radius:50%;background:var(--lav)"></div>
-    <span class="tag" style="position:relative;background:var(--sun);color:var(--ink)">The reasoning, in one chain</span>
-    <p style="position:relative;margin:16px 0 0;font:600 clamp(19px,1.9vw,23px)/1.4 var(--font-display);letter-spacing:-0.015em;max-width:680px">A digital guide alone wasn’t enough: interviewees moved forward when a person helped. So the help became human and local. To keep it affordable, a personalised report became <span style="color:var(--sun)">one universal card</span>, and a web companion carries the conversation home.</p>
+    <p style="position:relative;margin:0;font:600 clamp(19px,1.9vw,23px)/1.4 var(--font-display);letter-spacing:-0.015em;max-width:680px">A digital guide alone wasn’t enough: interviewees moved forward when a person helped. So the help became human and local. To keep it affordable, a personalised report became <span style="color:var(--sun)">one universal card</span>, and a web companion carries the conversation home.</p>
   </div>
 </section>
 
@@ -518,14 +548,8 @@ a{color:inherit}
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
     <div class="frame" style="position:relative"><img src="assets/v3/f83526b61ef9.jpg" alt="Concept render: the WattWise Solar Clinic van parked with its side open, four demo zones, folding chairs and a banner reading Solar lagwana hai? Pehle samajh lo." style="aspect-ratio:16/9;object-fit:cover"><span class="tag" style="position:absolute;left:20px;top:20px;background:var(--ink);color:#fff;font-size:11px">Concept render</span></div>
-    <figcaption class="cap"><span class="l"><span class="n">8.0</span>“Solar samjho. Faisla khud lo.” Understand solar. Make your own decision.</span><span class="k">Service concept</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">7.0</span>“Solar samjho. Faisla khud lo.” Understand solar. Make your own decision.</span><span class="k">Service concept</span></figcaption>
   </figure>
-  <div class="w1040 g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
-    <div style="background:var(--t-sun);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px"><span style="width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 11px/1 var(--font-mono)">01</span><span class="h3" style="font-size:17px">See how solar works</span><span style="font:400 13px/1.5 var(--font-sans);color:var(--ink2)">Panel, inverter and bulb show sunlight becoming electricity.</span></div>
-    <div style="background:var(--t-ember);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px"><span style="width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 11px/1 var(--font-mono)">02</span><span class="h3" style="font-size:17px">Understand your roof</span><span style="font:400 13px/1.5 var(--font-sans);color:var(--ink2)">A model house shows how space and shade change what’s possible.</span></div>
-    <div style="background:var(--t-lav);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px"><span style="width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 11px/1 var(--font-mono)">03</span><span class="h3" style="font-size:17px">Ask about your home</span><span style="font:400 13px/1.5 var(--font-sans);color:var(--ink2)">An adviser talks through bills, budget, subsidy and installers.</span></div>
-    <div style="background:var(--t-mint);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px"><span style="width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 11px/1 var(--font-mono)">04</span><span class="h3" style="font-size:17px">Take the next step</span><span style="font:400 13px/1.5 var(--font-sans);color:var(--ink2)">The adviser ticks a topic on a Solar Card and hands it over.</span></div>
-  </div>
   <div class="w880 g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
     <div style="border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px"><span class="mono" style="font-size:10px;color:var(--muted)">Existing solar vans</span><span style="font:600 22px/1.2 var(--font-display);letter-spacing:-0.02em;color:var(--ink2)">“Here’s the scheme.”</span><span class="p" style="font-size:14px">Information about subsidies and how to join.</span></div>
     <div style="background:var(--t-sun);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px"><span class="mono" style="font-size:10px;color:#6B4E00">WattWise</span><span style="font:600 22px/1.2 var(--font-display);letter-spacing:-0.02em">“Is solar right for my home?”</span><span class="p" style="font-size:14px;color:var(--ink)">Starts from the household’s question. Ends with a marked next step. Waiting is a valid outcome.</span></div>
@@ -551,21 +575,6 @@ a{color:inherit}
       </article>
     </sc-for>
   </div>
-  <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <div class="card hscroll" style="padding:28px 24px">
-      <ol class="g7" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative">
-        <sc-for list="{{ flow }}" as="f" hint-placeholder-count="6">
-          <li style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;position:relative;padding:0 6px">
-            <span class="flowline" aria-hidden="true" style="position:absolute;top:18px;left:{{ f.lineL }};right:{{ f.lineR }};height:2px;background:repeating-linear-gradient(90deg,#D8D2C4 0 6px,transparent 6px 10px)"></span>
-            <span class="tnum" style="position:relative;width:36px;height:36px;border-radius:50%;background:{{ f.c }};border:2px solid var(--ink);display:grid;place-items:center;font:600 12px/1 var(--font-mono)">{{ f.n }}</span>
-            <span class="mono" style="font-size:10px;color:var(--ink)">{{ f.t }}</span>
-            <span style="font:400 12px/1.4 var(--font-sans);color:var(--ink2)">{{ f.d }}</span>
-          </li>
-        </sc-for>
-      </ol>
-    </div>
-    <figcaption class="cap"><span class="l"><span class="n">9.0</span>Yellow = physical, teal = digital, white = the homeowner’s own decision</span><span class="k">How the touchpoints connect</span></figcaption>
-  </figure>
 </section>
 
 <section id="card" data-nav="card" class="sec">
@@ -592,11 +601,6 @@ a{color:inherit}
         <li style="display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)"><span style="width:28px;height:28px;border-radius:50%;background:var(--t-pink);display:grid;place-items:center;font:600 11px/1 var(--font-mono)">3</span><div><span class="h3" style="font-size:16px">Take it home</span><p class="p" style="font-size:14px;margin-top:4px">Something physical to share with the family.</p></div></li>
         <li style="display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><span style="width:28px;height:28px;border-radius:50%;background:var(--t-mint);display:grid;place-items:center;font:600 11px/1 var(--font-mono)">4</span><div><span class="h3" style="font-size:16px">Continue digitally</span><p class="p" style="font-size:14px;margin-top:4px">One universal QR opens the web companion; they pick the ticked topic.</p></div></li>
       </ol>
-      <div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
-        <div style="background:var(--t-sun);border-radius:14px;padding:14px"><span style="font:600 14px/1.2 var(--font-sans)">Low effort</span><p style="margin:4px 0 0;font:400 12px/1.45 var(--font-sans);color:var(--ink2)">A tick takes seconds. No typing or printing.</p></div>
-        <div style="background:var(--t-pink);border-radius:14px;padding:14px"><span style="font:600 14px/1.2 var(--font-sans)">Low cost</span><p style="margin:4px 0 0;font:400 12px/1.45 var(--font-sans);color:var(--ink2)">One design, printed in bulk.</p></div>
-        <div style="background:var(--t-mint);border-radius:14px;padding:14px"><span style="font:600 14px/1.2 var(--font-sans)">Continuity</span><p style="margin:4px 0 0;font:400 12px/1.45 var(--font-sans);color:var(--ink2)">Links the van to guidance at home.</p></div>
-      </div>
       <p style="margin:0;font:400 13px/1.55 var(--font-sans);color:var(--muted)">The card doesn’t certify eligibility, guarantee savings or replace a professional assessment.</p>
     </div>
   </div>
@@ -604,18 +608,18 @@ a{color:inherit}
 
 <section id="web" data-nav="web" class="sec">
   <div class="head">
-    <h2 class="h2">Everything you need, without the overload</h2>
-    <p class="lede">A mobile-first website, not a solar marketplace. It opens from a poster or card QR, needs no download or sign-up, and stores nothing about the visit.</p>
+    <h2 class="h2">The web companion: three screens, no app, no sign-up</h2>
+    <p class="lede">A mobile website, not a solar marketplace. It opens from a poster or card QR and stores nothing about the visit.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <div style="background:linear-gradient(180deg,#CDF1EA 0%,#E6F7F3 100%);border-radius:28px;padding:48px 24px 0;overflow:hidden">
-      <div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end;max-width:820px;margin:0 auto">
-        <div style="display:flex;flex-direction:column;align-items:center;gap:14px"><span class="mono" style="font-size:10px;color:var(--verified-t)">Home</span><img src="assets/v3/ec9c641de93d.webp" alt="Phone: WattWise home with Find a Solar Clinic and Explore solar questions" style="width:100%;max-width:220px;display:block;margin-bottom:-24px"></div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(-24px)"><span class="mono" style="font-size:10px;color:var(--verified-t)">Find a clinic</span><img src="assets/v3/59f14475603d.webp" alt="Phone: upcoming clinic visits with date, place, walk-in tags, directions and share" style="width:100%;max-width:220px;display:block;margin-bottom:-24px"></div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:14px"><span class="mono" style="font-size:10px;color:var(--verified-t)">Continue from card</span><img src="assets/v3/3f2a93f558ce.webp" alt="Phone: Let’s continue where you left off, with the five card topics to pick from" style="width:100%;max-width:220px;display:block;margin-bottom:-24px"></div>
+    <div style="background:linear-gradient(180deg,#CDF1EA 0%,#E6F7F3 100%);border-radius:28px;padding:48px 24px 56px">
+      <div class="g3 wwweb" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:end;max-width:1000px;margin:0 auto">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px"><span class="mono" style="font-size:10px;color:var(--verified-t)">Home</span><img class="wwscr" src="assets/v3/b229de24edef.webp" alt="WattWise home: Solar lagwana hai? Pehle samajh lo., with Find a Solar Clinic and Explore solar questions"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(-24px)"><span class="mono" style="font-size:10px;color:var(--verified-t)">Find a clinic</span><img class="wwscr" src="assets/v3/542c6d32ef6c.webp" alt="Find a clinic: upcoming visits with date, place, walk-in and step-free tags, directions and share"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px"><span class="mono" style="font-size:10px;color:var(--verified-t)">Continue from card</span><img class="wwscr" src="assets/v3/765f4e1907e3.webp" alt="Continue from card: Let’s continue where you left off, with the topics an adviser can tick on the card"></div>
       </div>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">10.0</span>Concept screens with example data. English / Hindi toggle on every screen.</span><span class="k">Mobile web</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">8.0</span>The first screen of each page, from the Figma file. Example data; English / Hindi toggle on every screen.</span><span class="k">Mobile web</span></figcaption>
   </figure>
   <div class="w880" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
     <span class="tag" style="background:var(--card);color:var(--ink)">Plain language</span><span class="tag" style="background:var(--card);color:var(--ink)">Hindi + English</span><span class="tag" style="background:var(--card);color:var(--ink)">Low data use</span><span class="tag" style="background:var(--t-mint);color:var(--verified-t)">✓ Verified links to official sources</span>
@@ -651,8 +655,8 @@ a{color:inherit}
 
 <section id="identity" data-nav="identity" class="sec">
   <div class="head">
-    <h2 class="h2">Warm enough to approach. Clear enough to trust.</h2>
-    <p class="lede">The posters, van, card and web share one sun mark and a Hinglish voice, so a resident who sees one recognises the rest. The posters were the one piece I could test in the street.</p>
+    <h2 class="h2">One look across every touchpoint, and the posters tested in the street</h2>
+    <p class="lede">Posters, van, card and web share one sun mark and a Hinglish voice, so a resident who sees one recognises the rest.</p>
   </div>
   <div class="w1040 g4" style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px">
     <div style="background:var(--sun);border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
@@ -664,10 +668,9 @@ a{color:inherit}
     <figure style="margin:0" class="frame"><img src="assets/v3/c19857d5954d.jpg" alt="A man stops to read the navy campaign poster on a pillar" style="height:100%;aspect-ratio:3/4;object-fit:cover;object-position:35% 50%"></figure>
     <figure style="margin:0" class="frame"><img src="assets/v3/6649e89552b3.jpg" alt="A person scans the QR code on the Har Chhat, Ek Nayi Soch poster on a wall" style="height:100%;aspect-ratio:3/4;object-fit:cover"></figure>
   </div>
-  <div class="w1040" style="margin-top:-32px"><div class="cap"><span class="l"><span class="n">11.0</span>The campaign posters, printed and put up on walls and pillars.</span><span class="k">On the street</span></div></div>
+  <div class="w1040" style="margin-top:-32px"><div class="cap"><span class="l"><span class="n">9.0</span>The campaign posters, printed and put up on walls and pillars.</span><span class="k">On the street</span></div></div>
   <div class="w1040 split" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:16px;align-items:stretch">
     <div class="card" style="padding:32px;display:flex;flex-direction:column;gap:14px">
-      <span class="tag" style="background:var(--verified);color:#062B27;align-self:flex-start">Tested on the street</span>
       <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap"><span class="tnum" style="font:800 clamp(56px,6vw,80px)/1 var(--font-display);letter-spacing:-0.05em">5/7</span><span style="font:600 17px/1.35 var(--font-sans);max-width:260px">preferred the two campaign posters over the plain variants</span></div>
       <p class="p">Seven people saw the printed posters in place. People stopped to read the questions, and scanned the QR.</p>
       <p style="margin:auto 0 0;font:400 13px/1.5 var(--font-sans);color:var(--muted)">Informal preference test with 7 people, so the result is only indicative.</p>
@@ -682,54 +685,16 @@ a{color:inherit}
   </div>
 </section>
 
-<section id="tobe" data-nav="tobe" class="sec">
-  <div class="head">
-    <h2 class="h2">Every hand-off now leaves something in hand</h2>
-    <p class="lede">In Define, confidence dipped at every hand-off. Compare the journey before and after.</p>
-  </div>
-  <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <div class="card" style="padding:24px">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-        <span class="mono" style="font-size:10px;color:var(--muted)">{{ jTitle }}</span>
-        <div role="group" aria-label="Journey" style="display:flex;gap:6px"><button type="button" class="btn" aria-pressed="{{ jAsis }}" onClick="{{ showAsis }}">As-is</button><button type="button" class="btn" aria-pressed="{{ jTobe }}" onClick="{{ showTobe }}">With WattWise</button></div>
-      </div>
-      <div style="position:relative;height:200px">
-        <svg aria-hidden="true" viewBox="0 0 700 200" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
-          <line x1="0" y1="100" x2="700" y2="100" stroke="#E3E5EB" stroke-width="1" vector-effect="non-scaling-stroke"></line>
-          <path d="{{ jPathA }}" fill="none" stroke="var(--ember)" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" vector-effect="non-scaling-stroke" style="opacity:{{ jOpA }};transition:opacity 400ms var(--ease)"></path>
-          <path d="{{ jPathB }}" fill="none" stroke="var(--verified)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" style="opacity:{{ jOpB }};transition:opacity 400ms var(--ease)"></path>
-        </svg>
-        <sc-for list="{{ jPts }}" as="p" hint-placeholder-count="7"><span style="position:absolute;left:{{ p.x }};top:{{ p.y }};width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:2.5px solid {{ jColor }};transition:top 520ms var(--ease-io),border-color 300ms"></span></sc-for>
-        <span style="position:absolute;left:0;top:0;font:500 10px/1 var(--font-mono);letter-spacing:.08em;color:var(--muted)">MORE CONFIDENT</span><span style="position:absolute;left:0;bottom:0;font:500 10px/1 var(--font-mono);letter-spacing:.08em;color:var(--muted)">LESS CONFIDENT</span>
-      </div>
-      <div class="g7" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px;border-top:1px solid var(--line);padding-top:12px">
-        <sc-for list="{{ jLabels }}" as="l" hint-placeholder-count="7"><div style="text-align:center;display:flex;flex-direction:column;gap:4px"><span class="tnum" style="font:500 10px/1 var(--font-mono);color:var(--muted)">{{ l.n }}</span><span style="font:600 13px/1.2 var(--font-sans)">{{ l.t }}</span><span style="font:400 11px/1.3 var(--font-sans);color:var(--ink2)">{{ l.d }}</span></div></sc-for>
-      </div>
-    </div>
-    <figcaption class="cap"><span class="l"><span class="n">12.0</span>Illustrative confidence curves: inferred from interviews (as-is) and design intent (to-be). Neither is measured.</span><span class="k">Interactive</span></figcaption>
-  </figure>
-</section>
-
 <section id="limits" data-nav="limits" class="sec">
   <div class="head">
-    <h2 class="h2">What WattWise aims to change, and what it can’t claim yet</h2>
+    <h2 class="h2">What this study can and can’t claim</h2>
   </div>
-  <div class="w1040 g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
-    <div style="background:var(--t-sun);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="font-size:10px;color:#6B4E00">Functional</span><span style="font:600 15px/1.35 var(--font-sans)">Clearer costs, requirements and next steps</span></div>
-    <div style="background:var(--t-pink);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="font-size:10px;color:#8A1C4F">Emotional</span><span style="font:600 15px/1.35 var(--font-sans)">Confidence through transparent, trusted help</span></div>
-    <div style="background:var(--t-sky);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="font-size:10px;color:#1E3A8A">Social</span><span style="font:600 15px/1.35 var(--font-sans)">Easier household conversations</span></div>
-    <div style="background:var(--t-mint);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px"><span class="mono" style="font-size:10px;color:var(--verified-t)">Environmental</span><span style="font:600 15px/1.35 var(--font-sans)">Adoption where it’s appropriate and feasible</span></div>
-  </div>
-  <p class="w880" style="margin:-24px auto 0;text-align:center;font:400 13px/1.6 var(--font-sans);color:var(--muted)">Intended outcomes, not achieved results. The concept doesn’t establish more installations, savings or emissions cuts.</p>
+  <p class="w880" style="margin:-24px auto 0;text-align:center;font:400 14px/1.6 var(--font-sans);color:var(--ink2)">The aim is clearer costs, steps and household conversations. The concept doesn’t show more installations, savings or emissions cuts.</p>
   <div class="w880 g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px">
     <div style="display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid var(--line)"><span style="font:500 14px/1.3 var(--font-sans)">A small, home-owning sample</span><span style="font:400 13px/1.5 var(--font-sans);color:var(--muted)">Renters, apartment dwellers and abandoned installs aren’t represented.</span></div>
     <div style="display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid var(--line)"><span style="font:500 14px/1.3 var(--font-sans)">Imperfect interview data</span><span style="font:400 13px/1.5 var(--font-sans);color:var(--muted)">Some questions were skipped; three are interviewer summaries; bills were ranges.</span></div>
     <div style="display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid var(--line)"><span style="font:500 14px/1.3 var(--font-sans)">No service blueprint validation</span><span style="font:400 13px/1.5 var(--font-sans);color:var(--muted)">The backstage needs research with installers, banks and DISCOM staff.</span></div>
     <div style="display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid var(--line)"><span style="font:500 14px/1.3 var(--font-sans)">Only the posters were tested with people</span><span style="font:400 13px/1.5 var(--font-sans);color:var(--muted)">An informal test with 7. The clinic, card and web companion are untested concepts.</span></div>
-  </div>
-  <div class="w880" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center">
-    <span class="mono" style="font-size:10px;color:var(--muted);margin-right:6px">Non-negotiable service standards</span>
-    <span class="tag" style="background:var(--card)">Clear information</span><span class="tag" style="background:var(--card)">Qualified guidance</span><span class="tag" style="background:var(--card)">Transparent limitations</span><span class="tag" style="background:var(--card)">Voluntary participation</span>
   </div>
 </section>
 
@@ -752,7 +717,6 @@ a{color:inherit}
   <div class="moon" aria-hidden="true" style="position:absolute;right:12%;top:72px;width:72px;height:72px;border-radius:50%;box-shadow:-14px 10px 0 0 #E9E6FF"></div>
   <div style="max-width:1280px;margin:0 auto;padding:128px clamp(20px,5vw,80px) 32px;display:flex;flex-direction:column;gap:112px;position:relative">
     <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">
-      <span style="font:500 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#A9A6D0">Night: design for tomorrow</span>
       <p style="margin:0;font:700 clamp(36px,5vw,60px)/1.04 var(--font-display);letter-spacing:-0.04em;text-wrap:balance;max-width:760px">Solar shouldn’t be a decision you have to <span style="color:var(--sun)">figure out alone.</span></p>
       <p style="font:400 16px/1.55 var(--font-sans);color:#E2DFF5;max-width:560px;margin:0">Each household that decides with confidence becomes the neighbour others ask next. <span lang="hi-Latn">Har chhat, ek nayi soch.</span></p>
       <p style="font:400 13px/1.5 var(--font-sans);color:#A9A6D0;max-width:520px;margin:0">Designed by Parthiv Nair, mentored by Aditya Shahakar. UX Minor Project, UPES Dehradun.</p>
@@ -772,7 +736,7 @@ a{color:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":23600}}'>
 class Component extends DCLogic {
-  state = { active: 'overview', wide: false, railOn: false, prog: 0, stage: 5, hf: 'all', journey: 'tobe', flipped: false, moment: 1 };
+  state = { active: 'overview', wide: false, railOn: false, prog: 0, stage: 5, hf: 'all', journey: 'tobe', flipped: false, moment: 1, bpan: -1 };
 
   componentDidMount() {
     this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -813,9 +777,9 @@ class Component extends DCLogic {
     const sunGlow = p < 0.3 ? 'rgba(255,197,49,.25)' : p < 0.55 ? 'rgba(255,154,31,.22)' : p < 0.9 ? 'rgba(139,61,255,.18)' : 'rgba(44,58,115,.18)';
     const groups = [
       ['h', 'Overview'], ['overview', 'Overview'],
-      ['h', 'Dawn: Discover'], ['research', 'Desk research'], ['benchmark', 'Benchmark'], ['interviews', 'Interviews'], ['themes', 'Themes'],
-      ['h', 'Noon: Define'], ['personas', 'Personas'], ['journey', 'As-is journey'], ['ecosystem', 'Ecosystem'], ['focus', 'Focus'],
-      ['h', 'Dusk: Design'], ['bigger', 'Bigger picture'], ['concepts', 'Concepts'], ['clinic', 'Solar Clinic'], ['touchpoints', 'Touchpoints'], ['card', 'Solar Card'], ['web', 'Web companion'], ['edges', 'Edge cases'], ['identity', 'Identity'], ['tobe', 'To-be journey'], ['limits', 'Impact & limits']
+      ['h', 'Discover'], ['research', 'Desk research'], ['benchmark', 'Benchmark'], ['interviews', 'Interviews'], ['themes', 'Themes'],
+      ['h', 'Define'], ['personas', 'Personas'], ['ecosystem', 'Ecosystem'], ['focus', 'Focus'],
+      ['h', 'Design'], ['bigger', 'Campaign'], ['concepts', 'Concepts'], ['clinic', 'Solar Clinic'], ['touchpoints', 'Touchpoints'], ['card', 'Solar Card'], ['web', 'Web companion'], ['edges', 'Edge cases'], ['identity', 'Identity'], ['limits', 'Impact & limits']
     ].filter((g, i) => i > 1);
     const activeMap = { define: 'personas', design: 'bigger' };
     const act = activeMap[st.active] || st.active;
@@ -832,12 +796,17 @@ class Component extends DCLogic {
 
     // benchmark
     const Y = ['✓', 'var(--verified-t)'], N = ['–', 'var(--muted)'];
+    const panNames = ['Savings', 'Subsidy info', 'Application', 'Quote compare', 'Fits my household?'];
+    const bp = st.bpan === undefined ? -1 : st.bpan;
+    const panKey = panNames.map((t, i) => ({ n: i + 1, t, on: bp === i ? 'true' : 'false', pick: () => this.setState({ bpan: bp === i ? -1 : i }) }));
     const bench = [
-      ['SolarSquare', 'Indian installer platform', Y, Y, N, N],
-      ['PM Surya Ghar portal', 'Government portal', N, Y, Y, N],
-      ['EnergySage', 'International benchmark', N, N, N, Y],
-      ['Local installers', 'Offline service', N, N, Y, Y]
-    ].map(([name, kind, a, b, c, d], i) => ({ name, kind, v1: a[0], c1: a[1], v2: b[0], c2: b[1], v3: c[0], c3: c[1], v4: d[0], c4: d[1], rad: i === 3 ? '0 0 12px 12px' : '0' }));
+      ['SolarSquare', 'Indian installer platform', 1, 1, 0, 0],
+      ['PM Surya Ghar portal', 'Government portal', 0, 1, 1, 0],
+      ['EnergySage', 'International benchmark', 0, 0, 0, 1],
+      ['Local installers', 'Offline service', 0, 0, 1, 1]
+    ].map(([name, kind, ...v]) => ({ name, kind,
+      panels: v.concat([2]).map((x, i) => ({ cls: 'bzp' + (x === 1 ? ' on' : x === 2 ? ' q' : '') + (bp === i ? ' hl' : ''), mark: x === 2 ? '?' : String(i + 1) })),
+      sr: 'Offers: ' + (panNames.slice(0, 4).filter((_, i) => v[i]).join(', ') || 'none of the four') + '. Fits my household: not answered.' }));
 
     // sun path
     const stageData = [
@@ -862,7 +831,7 @@ class Component extends DCLogic {
         aria: name + ': ' + (c ? c + ' household' + (c > 1 ? 's' : '') : 'no households'),
         pick: () => this.setState({ stage: i }),
         who: who.map(id => ({ id, cls: id[0] === 'A' ? 'chip-a' : 'chip-n' })),
-        countLabel: c === 0 ? 'no households' : c + (c > 1 ? ' households' : ' household') };
+        c: c ? c : '0', countLabel: c === 0 ? 'no households' : c + (c > 1 ? ' households' : ' household') };
     });
     const stageSel = stages[st.stage];
 
@@ -880,12 +849,12 @@ class Component extends DCLogic {
     // seven rays
     const rayData = [
       ['T3', 'Roadmap and paperwork', '#FF6A2B', [['N4', 1], ['N5', 1], ['A4', 1], ['N1', 0], ['A1', 0], ['A3', 0]]],
-      ['T5', 'Who stands behind it', '#8B3DFF', [['N3', 1], ['A6', 1], ['N4', 0], ['A4', 0], ['A5', 0]]],
-      ['T2', 'The money picture', '#FFC531', [['N1', 1], ['N6', 1], ['N7', 1], ['A3', 1]]],
-      ['T1', 'Proof that doesn’t fit', '#FF5BA8', [['N1', 0], ['N3', 0], ['N6', 0]]],
-      ['T4', 'Roof reality', '#19C2B4', [['N2', 1], ['N4', 1], ['A5', 1]]],
+      ['T5', 'Installer trust', '#8B3DFF', [['N3', 1], ['A6', 1], ['N4', 0], ['A4', 0], ['A5', 0]]],
+      ['T2', 'Cost and financing', '#FFC531', [['N1', 1], ['N6', 1], ['N7', 1], ['A3', 1]]],
+      ['T1', 'Examples that don’t match my home', '#FF5BA8', [['N1', 0], ['N3', 0], ['N6', 0]]],
+      ['T4', 'Roof suitability', '#19C2B4', [['N2', 1], ['N4', 1], ['A5', 1]]],
       ['T6', 'Household consensus', '#3B9BFF', [['N1', 1], ['N2', 1], ['N7', 1]]],
-      ['T7', 'Life after the bill', '#8BD448', [['A2', 1], ['N6', 0], ['A1', 0]]]
+      ['T7', 'Reading bills after install', '#8BD448', [['A2', 1], ['N6', 0], ['A1', 0]]]
     ];
     const rays = rayData.map(([t, name, color, bs]) => ({ t, name, color, count: bs.length,
       beads: bs.map(([id, f]) => ({ id, bg: f ? color : 'transparent', fg: f ? '#1E1B24' : '#fff' })) }));
@@ -906,7 +875,8 @@ class Component extends DCLogic {
       ['Household agreement', 3, 'Shared decision support', 'Priorities differ at home'],
       ['Personal relevance of proof', 3, 'Contextual examples', 'Comparable data may be limited'],
       ['Post-installation billing', 3, 'Explain bills and settlement', 'Different user stage, deferred']
-    ].map(([name, n, ux, con], i) => ({ name, n, ux, con, op: i === 6 ? 0.5 : 1, dots: Array.from({ length: n }, () => ({})) }));
+    ].map(([name, n, ux, con], i) => ({ name, n, ux, con, len: (34 + n / 6 * 66).toFixed(1) + '%', on: (st.prio || 0) === i ? 'true' : 'false', cls: 'bzray' + (i === 6 ? ' off' : ''), pick: () => this.setState({ prio: i }) }));
+    const prioSel = prio[st.prio || 0];
 
     const principles = [
       ['Personal relevance', 'Use the household’s own bill and roof, not generic savings claims.', '#FFC531'],
@@ -951,11 +921,11 @@ class Component extends DCLogic {
 
     return {
       railVisible: st.wide && st.railOn,
-      toc, clock, sunX: (sx / 170 * 100).toFixed(2) + '%', sunY: sy.toFixed(1) + 'px', sunColor, sunGlow,
-      scheme, bench, stages, stageSel, houses,
+      toc, clock, sunP: p.toFixed(4), pct: Math.round(st.prog * 100) + '%', sunX: (sx / 170 * 100).toFixed(2) + '%', sunY: sy.toFixed(1) + 'px', sunColor, sunGlow,
+      scheme, bench, panKey, stages, stageSel, houses,
       hfAll: st.hf === 'all' ? 'true' : 'false', hfIn: st.hf === 'in' ? 'true' : 'false', hfOut: st.hf === 'out' ? 'true' : 'false',
       showAll: () => this.setState({ hf: 'all' }), showIn: () => this.setState({ hf: 'in' }), showOut: () => this.setState({ hf: 'out' }),
-      rays, eco, prio, principles, concepts, touch, flow, moments, momentSel, palette,
+      rays, eco, prio, prioSel, principles, concepts, touch, flow, moments, momentSel, palette,
       flipCard: () => this.setState({ flipped: !st.flipped }),
       flipT: st.flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
       flipBtn: st.flipped ? '↺ Show the front' : '↻ Flip to the back',

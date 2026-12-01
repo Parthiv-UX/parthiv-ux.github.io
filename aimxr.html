@@ -83,6 +83,31 @@ input[type=range]{accent-color:var(--shield-t)}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass{background:#EDEFF1;-webkit-backdrop-filter:none;backdrop-filter:none}}
 .glass nav{background:rgba(255,255,255,.82)!important;border-color:rgba(17,21,27,.09)!important}
 .glass nav a:not([aria-current="page"]){color:#4A4F57!important}
+.inv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--hud);padding:10px;border-radius:10px}
+.invs{appearance:none;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;min-height:44px;border-radius:6px;border:1.5px solid var(--hudline);background:var(--hud2);color:var(--hudtext);cursor:pointer;transition:border-color 200ms var(--ease),transform 200ms var(--ease)}
+.invs.chg{border-color:var(--shield-t)}
+.invs.eq{border-color:var(--hp);transform:translateY(-3px);box-shadow:0 3px 0 var(--hp-t)}
+.invs:focus-visible{outline:2px solid var(--hp);outline-offset:2px}
+.invic{width:44px;height:44px;border-radius:4px}
+.invk{font-size:9px;color:var(--hudmuted)}
+.invseq{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.invseq li{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:6px;padding:10px 12px;font:500 14px/1.25 var(--font-sans)}
+.invseq li .mono{font-size:10px;color:var(--muted)}
+.invseq li.chg{background:var(--shield);color:var(--hud)}
+.invseq li.chg .mono{color:var(--hud)}
+@media (prefers-reduced-motion:no-preference){.invs.eq .invic{animation:invbob 2.6s var(--ease-io) infinite}}
+@keyframes invbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (max-width:420px){.invseq{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.scan::after{content:"";position:absolute;left:0;right:0;top:-30%;height:28%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(61,220,132,.07) 70%,rgba(61,220,132,.16) 98%,transparent);animation:scan 7s linear infinite}}
+@keyframes scan{to{transform:translateY(470%)}}
+.glance dd{margin:0;font:400 15px/1.55 var(--font-sans);color:var(--hudtext);text-wrap:pretty}
+.glance dt{font:500 10px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hp)}
+.glhud{position:relative;background:var(--hud);border-radius:12px;padding:36px 36px 32px}
+.glhud .bk{position:absolute;width:18px;height:18px;border-color:var(--hudtext);border-style:solid;border-width:0}
+.gl5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0}
+.gl5>div{display:flex;flex-direction:column;gap:8px;padding:0 18px;border-left:1px solid var(--hudline)}
+.gl5>div:first-child{border-left:0;padding-left:0}
+@media (max-width:860px){.gl5{grid-template-columns:minmax(0,1fr)!important}.gl5>div{border-left:0;border-top:1px solid var(--hudline);padding:14px 0}.gl5>div:first-child{border-top:0;padding-top:0}.glhud{padding:28px 24px 24px}}
 </style>
 </helmet>
 <div style="background:var(--paper);color:var(--ink);font-family:var(--font-sans);min-height:100vh">
@@ -122,21 +147,29 @@ input[type=range]{accent-color:var(--shield-t)}
   <figure style="max-width:1040px;margin:56px auto 0;padding:0 clamp(20px,5vw,80px);">
     <div class="hudbox hero-hud" style="position:relative;border-radius:14px 14px 0 0;overflow:hidden;aspect-ratio:1076/406;background:#000">
       <img src="assets/v3/4defd4a74a99.webp" alt="A study participant in a Quest headset, composited into the game’s street scene" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block">
-      <div aria-hidden="true" style="position:absolute;left:16px;top:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start">
-        <span style="font:500 10px/1 var(--font-mono);letter-spacing:.08em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)">COMFORT</span>
-        <div style="width:clamp(120px,18vw,200px);height:8px;border-radius:2px;background:rgba(0,0,0,.55);padding:2px;box-sizing:border-box"><div class="bar drain" style="background:var(--hp)"></div></div>
-      </div>
-      <div aria-hidden="true" class="hud-xs" style="position:absolute;right:16px;top:16px;display:flex;gap:6px;align-items:center;font:500 10px/1 var(--font-mono);letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.55);padding:7px 9px;border-radius:5px"><span class="rec"></span>REC: BODY + HEADSET</div>
+      <div aria-hidden="true" class="hud-xs" style="position:absolute;right:16px;top:16px;display:flex;gap:6px;align-items:center;font:500 10px/1 var(--font-mono);letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.55);padding:7px 9px;border-radius:5px">Filmed: body camera and headset</div>
       <svg aria-hidden="true" class="hud-xs" viewBox="0 0 40 40" style="position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%)"><circle cx="20" cy="20" r="9" fill="none" stroke="#fff" stroke-width="1.5" opacity=".85"></circle><line x1="20" y1="2" x2="20" y2="10" stroke="#fff" stroke-width="1.5"></line><line x1="20" y1="30" x2="20" y2="38" stroke="#fff" stroke-width="1.5"></line><line x1="2" y1="20" x2="10" y2="20" stroke="#fff" stroke-width="1.5"></line><line x1="30" y1="20" x2="38" y2="20" stroke="#fff" stroke-width="1.5"></line></svg>
       <div aria-hidden="true" style="position:absolute;right:16px;bottom:16px;text-align:right;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)">
-        <div style="font:800 clamp(24px,3.2vw,34px)/1 var(--font-display);letter-spacing:-0.02em" class="tnum">08 <span style="font:500 12px/1 var(--font-mono);letter-spacing:.08em;color:#D5DCE4">PLAYERS</span></div>
-        <div style="font:500 10px/1 var(--font-mono);letter-spacing:.08em;margin-top:6px">2 ROUNDS, NOVICES ONLY</div>
+        <div style="font:800 clamp(24px,3.2vw,34px)/1 var(--font-display);letter-spacing:-0.02em" class="tnum">08 <span style="font:500 12px/1 var(--font-mono);letter-spacing:.08em;color:#D5DCE4">PARTICIPANTS</span></div>
+        <div style="font:500 10px/1 var(--font-mono);letter-spacing:.08em;margin-top:6px">2 ROUNDS EACH, NEW TO VR</div>
       </div>
     </div>
   </figure>
 </section>
 
 <main style="padding:0 clamp(20px,5vw,80px)">
+
+<!-- AT A GLANCE: the briefing screen before the match, in HUD brackets -->
+<div class="w1040 glance" style="padding-top:48px">
+  <div class="glhud">
+    <span class="bk" aria-hidden="true" style="left:10px;top:10px;border-left-width:2px;border-top-width:2px"></span><span class="bk" aria-hidden="true" style="right:10px;top:10px;border-right-width:2px;border-top-width:2px"></span><span class="bk" aria-hidden="true" style="left:10px;bottom:10px;border-left-width:2px;border-bottom-width:2px"></span><span class="bk" aria-hidden="true" style="right:10px;bottom:10px;border-right-width:2px;border-bottom-width:2px"></span>
+    <dl class="gl5" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div><dt>The problem</dt><dd>First-time VR players missed on-screen prompts and grabbed the wrong items. For some, round two felt worse.</dd></div>
+      <div><dt>What happened</dt><dd>5 of 8 were past severe eye strain after round two. The fixes weren’t built or tested.</dd></div>
+      <div><dt>How sure we are</dt><dd>Eight novices, two rounds, two questionnaires and synced footage: direction, not proof.</dd></div>
+    </dl>
+  </div>
+</div>
 
 <div class="w880" style="padding-top:48px;display:flex;flex-wrap:wrap;gap:40px">
   <dl style="flex:1 1 240px;margin:0;display:flex;flex-direction:column;gap:18px">
@@ -161,8 +194,8 @@ input[type=range]{accent-color:var(--shield-t)}
   <div class="band" style="max-width:760px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 104px;display:flex;flex-direction:column;align-items:center;gap:18px">
     <div aria-hidden="true" style="display:flex;gap:6px"><span class="pip" style="background:var(--hp)"></span><span class="pip"></span><span class="pip"></span></div>
     <span class="mono" style="color:var(--hudmuted)">Round 1: Watch</span>
-    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">One camera on the body, one in the headset.</p>
-    <p class="lede" style="color:#C7D0DA">What did eight novices actually do with their hands, feet and eyes?</p>
+    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">We filmed the body and the headset at the same time.</p>
+    <p class="lede" style="color:#C7D0DA">What did eight people new to VR do with their hands, feet and eyes?</p>
   </div>
 </section>
 
@@ -178,7 +211,7 @@ input[type=range]{accent-color:var(--shield-t)}
         <div style="background:var(--card);border-radius:16px;padding:6px;display:flex;flex-direction:column">
           <div style="position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#000">
             <img src="{{ s.img }}" alt="{{ s.alt }}" style="width:100%;height:100%;object-fit:cover;object-position:{{ s.pos }};display:block">
-            <span class="chip tnum" style="position:absolute;left:8px;top:8px;background:rgba(11,15,20,.82);color:#fff">SLOT&#160;{{ s.n }}</span>
+            <span class="chip tnum" style="position:absolute;left:8px;top:8px;background:rgba(11,15,20,.82);color:#fff">RULE&#160;{{ s.n }}</span>
           </div>
           <div style="padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px">
             <span class="h3" style="font-size:18px">{{ s.name }}</span>
@@ -324,7 +357,7 @@ input[type=range]{accent-color:var(--shield-t)}
     <sc-for list="{{ bosses }}" as="b" hint-placeholder-count="4">
       <article class="card" style="padding:28px;display:flex;flex-direction:column;gap:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-          <span class="chip tnum" style="background:var(--hud);color:#fff">BOSS&#160;{{ b.n }}</span>
+          <span class="chip tnum" style="background:var(--hud);color:#fff">PROBLEM&#160;{{ b.n }}</span>
           <span class="mono" style="font-size:10px;color:var(--muted)">{{ b.who }}</span>
         </div>
         <h3 class="h3" style="font-size:22px">{{ b.name }}</h3>
@@ -346,10 +379,10 @@ input[type=range]{accent-color:var(--shield-t)}
 </section>
 
 <!-- PATCH BAND -->
-<section id="patchband" data-nav="patchband" aria-label="Patch" style="scroll-margin-top:72px;margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;background:var(--hud);color:var(--hudtext);text-align:center">
+<section id="patchband" class="scan" data-nav="patchband" aria-label="Patch" style="position:relative;overflow:hidden;scroll-margin-top:72px;margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;background:var(--hud);color:var(--hudtext);text-align:center">
   <div class="band" style="max-width:960px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 104px;display:flex;flex-direction:column;align-items:center;gap:18px">
     <div aria-hidden="true" style="display:flex;gap:6px"><span class="pip" style="background:var(--hp)"></span><span class="pip" style="background:var(--ammo)"></span><span class="pip" style="background:var(--shield)"></span></div>
-    <span class="mono" style="color:var(--hudmuted)">Patch 1.1: Design</span>
+    <span class="mono" style="color:var(--hudmuted)">Design</span>
     <p style="margin:0;font:800 clamp(40px,5.6vw,76px)/1 var(--font-display);letter-spacing:-0.05em;text-wrap:balance">If the input is physical, the feedback has to be too.</p>
     <span class="chip" style="background:var(--hud2);border:1px solid var(--hudline);color:var(--ammo)">Proposed, not shipped in the live game</span>
   </div>
@@ -364,7 +397,7 @@ input[type=range]{accent-color:var(--shield-t)}
 
     <article class="card split" style="padding:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px">
       <div class="patch-txt" style="padding:24px;display:flex;flex-direction:column;gap:14px">
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:var(--shield);color:var(--hud)">FIX 01</span><span class="chip" style="background:var(--sunken);color:var(--ink)">Fixes boss 01</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:var(--shield);color:var(--hud)">FIX 01</span><span class="chip" style="background:var(--sunken);color:var(--ink)">Solves problem 01</span></div>
         <h3 class="h3" style="font-size:24px">Give the hand more room</h3>
         <p class="p">Belt slots move 20% further apart. While you reach without looking, your main weapon’s grab zone grows slightly to forgive a near miss.</p>
         <span class="mono" style="font-size:10px;color:var(--muted);margin-top:auto">Raised by 3 of 8, including P8. Gaze assist needs a prototype.</span>
@@ -374,26 +407,30 @@ input[type=range]{accent-color:var(--shield-t)}
 
     <article class="card split" style="padding:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px">
       <div class="patch-txt" style="padding:24px;display:flex;flex-direction:column;gap:14px">
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:var(--shield);color:var(--hud)">FIX 02</span><span class="chip" style="background:var(--sunken);color:var(--ink)">Fixes boss 02</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:var(--shield);color:var(--hud)">FIX 02</span><span class="chip" style="background:var(--sunken);color:var(--ink)">Solves problem 02</span></div>
         <h3 class="h3" style="font-size:24px">Same kind of object, same action</h3>
         <p class="p">Every throwable becomes one-handed and arms the same way, so a player learns it once. The Molotov comes pre-lit, which was P8’s own suggestion.</p>
         <span class="mono" style="font-size:10px;color:var(--muted);margin-top:auto">Raised by P8 and P1. “moltov will lit up automatically” (P8)</span>
       </div>
       <div style="background:var(--sunken);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px;justify-content:center">
-        <span class="mono" style="font-size:10px;color:var(--muted)">Every throwable: grab with one hand, arm, release</span>
-        <sc-for list="{{ unified }}" as="u" hint-placeholder-count="3">
-          <div style="display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:center">
-            <span style="font:600 13px/1.2 var(--font-sans)">{{ u.name }}</span>
-            <span style="background:{{ u.bg }};color:{{ u.fg }};border-radius:6px;padding:10px 12px;font:500 14px/1.2 var(--font-sans)">{{ u.arm }}</span>
-          </div>
-        </sc-for>
-        <span style="font:400 12px/1.4 var(--font-sans);color:var(--ink2);margin-top:6px">Cyan = changed from today’s game. Reloads get the same treatment: bigger snap zones and a short vibration when the magazine clicks in.</span>
+        <span class="mono" style="font-size:10px;color:var(--muted)">Proposed: tap a throwable to see how it arms</span>
+        <div class="inv" role="group" aria-label="Throwables">
+          <sc-for list="{{ unified }}" as="u" hint-placeholder-count="3">
+            <button type="button" class="{{ u.cls }}" aria-pressed="{{ u.on }}" onClick="{{ u.pick }}"><span class="invic" aria-hidden="true" style="{{ u.icon }}"></span><span style="font:600 12px/1.2 var(--font-sans)">{{ u.name }}</span><span class="invk mono">{{ u.key }}</span></button>
+          </sc-for>
+        </div>
+        <ol class="invseq" aria-live="polite">
+          <li><span class="mono">1</span>Grab with one hand</li>
+          <li class="{{ eqSel.armCls }}"><span class="mono">2</span>{{ eqSel.arm }}</li>
+          <li><span class="mono">3</span>Release to throw</li>
+        </ol>
+        <span style="font:400 12px/1.4 var(--font-sans);color:var(--ink2);margin-top:6px">A cyan edge marks a change from today’s game. Reloads get the same treatment: bigger snap zones and a short vibration when the magazine clicks in.</span>
       </div>
     </article>
 
     <article class="card split" style="padding:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px">
       <div class="patch-txt" style="padding:24px;display:flex;flex-direction:column;gap:14px">
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:var(--shield);color:var(--hud)">FIX 03</span><span class="chip" style="background:var(--sunken);color:var(--ink)">Fixes boss 03</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:var(--shield);color:var(--hud)">FIX 03</span><span class="chip" style="background:var(--sunken);color:var(--ink)">Solves problem 03</span></div>
         <h3 class="h3" style="font-size:24px">Don’t predict the throw. Show what it did.</h3>
         <p class="p">A dashed arc traces the throw right after release. P7 asked for an aim line before the throw, but that would do the aiming for them. After the throw, the skill stays theirs.</p>
         <span class="mono" style="font-size:10px;color:var(--muted);margin-top:auto">Raised by P7, P1, P2 and P8. Trade-off: the first throw is still a guess.</span>
@@ -407,7 +444,7 @@ input[type=range]{accent-color:var(--shield-t)}
     <article class="card" style="padding:8px;display:flex;flex-direction:column;gap:8px">
       <div class="split patch-head" style="padding:24px 24px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end">
         <div style="display:flex;flex-direction:column;gap:14px">
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:var(--shield);color:var(--hud)">FIX 04</span><span class="chip" style="background:var(--sunken);color:var(--ink)">Fixes boss 04</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:var(--shield);color:var(--hud)">FIX 04</span><span class="chip" style="background:var(--sunken);color:var(--ink)">Solves problem 04</span></div>
           <h3 class="h3" style="font-size:24px">A vignette that follows every movement</h3>
         </div>
         <p class="p">Today the screen edges darken only when you move forward. The fix darkens them for turning and strafing too, more as the camera speeds up. Drag the slider to compare.</p>
@@ -426,12 +463,12 @@ input[type=range]{accent-color:var(--shield-t)}
         <div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
           <div style="position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#000">
             <img src="assets/v3/1ca6728cb159.jpg" alt="Game frame showing the current vignette" style="width:100%;height:100%;object-fit:cover;object-position:40% 40%;display:block;transform:translateX({{ shift }}) scale(1.1);transition:transform 220ms var(--ease)">
-            <div style="position:absolute;inset:0;background:radial-gradient(ellipse 52% 56% at 50% 50%,transparent 55%,#000 100%);opacity:{{ vigCurrent }};transition:opacity 220ms var(--ease)"></div>
+            <div style="position:absolute;inset:0;background:radial-gradient(ellipse 52% 56% at 50% 50%,transparent 38%,#000 100%);opacity:{{ vigCurrent }};transition:opacity 220ms var(--ease)"></div>
             <div style="position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px"><span class="chip" style="background:rgba(11,15,20,.82);color:#fff">Current AimXR</span><span class="chip" style="background:{{ curBg }};color:#fff">{{ curLabel }}</span></div>
           </div>
           <div style="position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#000">
             <img src="assets/v3/1ca6728cb159.jpg" alt="Game frame showing the proposed vignette" style="width:100%;height:100%;object-fit:cover;object-position:40% 40%;display:block;transform:translateX({{ shift }}) scale(1.1);transition:transform 220ms var(--ease)">
-            <div style="position:absolute;inset:0;background:radial-gradient(ellipse 52% 56% at 50% 50%,transparent 55%,#000 100%);opacity:{{ vigProposed }};transition:opacity 220ms var(--ease)"></div>
+            <div style="position:absolute;inset:0;background:radial-gradient(ellipse 52% 56% at 50% 50%,transparent 38%,#000 100%);opacity:{{ vigProposed }};transition:opacity 220ms var(--ease)"></div>
             <div style="position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px"><span class="chip" style="background:var(--shield);color:var(--hud)">Proposed</span><span class="chip tnum" style="background:rgba(11,15,20,.82);color:#fff">{{ propLabel }}</span></div>
           </div>
         </div>
@@ -453,7 +490,7 @@ input[type=range]{accent-color:var(--shield-t)}
     <div class="issue" style="display:flex;flex-direction:column;gap:6px"><span style="font:600 16px/1.3 var(--font-display)">Slow, battery-bound sessions</span><span class="p" style="font-size:14px">Sessions ran long and the headset needed charging between players.</span></div>
   </div>
   <div class="w880" style="background:var(--hud);color:var(--hudtext);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:16px">
-    <span class="mono" style="color:var(--shield)">Next match: what I’d test</span>
+    <span class="mono" style="color:var(--shield)">What I’d test next</span>
     <p style="margin:0;font:600 clamp(20px,2.2vw,26px)/1.3 var(--font-display);letter-spacing:-0.02em;max-width:640px">Same protocol, new novices, two groups: today’s AimXR against a prototype of the four fixes.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <span class="chip" style="background:var(--hud2);border:1px solid var(--hudline);color:var(--hudtext)">Felt capable</span>
@@ -483,8 +520,7 @@ input[type=range]{accent-color:var(--shield-t)}
 <footer style="margin-top:128px;background:var(--hud);color:var(--hudtext)">
   <div style="max-width:1280px;margin:0 auto;padding:128px clamp(20px,5vw,80px) 32px;display:flex;flex-direction:column;gap:112px">
     <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">
-      <span class="mono" style="color:var(--hudmuted)">GG, good game</span>
-      <p style="margin:0;font:700 clamp(36px,5vw,60px)/1.04 var(--font-display);letter-spacing:-0.04em;text-wrap:balance;max-width:780px">Interfaces don’t stop at the screen when <span style="color:var(--hp)">the body is the controller.</span></p>
+            <p style="margin:0;font:700 clamp(36px,5vw,60px)/1.04 var(--font-display);letter-spacing:-0.04em;text-wrap:balance;max-width:780px">Interfaces don’t stop at the screen when <span style="color:var(--hp)">the body is the controller.</span></p>
       <p style="font:400 16px/1.55 var(--font-sans);color:#C7D0DA;max-width:560px;margin:0">The most useful evidence wasn’t inside the headset. The body camera turned a missed reach or a frozen stance into something we could point at.</p>
       <p style="font:400 13px/1.5 var(--font-sans);color:var(--hudmuted);max-width:560px;margin:0">With Dipesh Ganchhaki. My part: half the sessions, the synced footage and the report. Analysis and proposals together. Usability engineering, UPES Dehradun.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
@@ -503,7 +539,7 @@ input[type=range]{accent-color:var(--shield-t)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9800}}'>
 class Component extends DCLogic {
-  state = { code: 'label', codeAuto: false, sb: 'hp', seen: false, mode: 'turn', speed: 65, active: 'overview', wide: false, railOn: false };
+  state = { code: 'label', codeAuto: false, sb: 'hp', seen: false, mode: 'turn', speed: 90, active: 'overview', wide: false, railOn: false };
   scoreRef = React.createRef();
   componentDidMount() {
     this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -536,9 +572,9 @@ class Component extends DCLogic {
 
     // contents rail: objective tracker
     const acts = [
-      { band: 'round1', name: 'Round 1: Watch', short: 'R1', c: 'var(--hp)', items: [['loadout', 'Loadout'], ['setup', 'Experts vs novices'], ['killcam', 'Kill cam']] },
-      { band: 'round2', name: 'Round 2: Measure', short: 'R2', c: 'var(--ammo)', items: [['scoreboard', 'Scoreboard'], ['bosses', 'Bosses']] },
-      { band: 'patchband', name: 'Patch 1.1: Design', short: 'Patch 1.1', c: 'var(--shield)', items: [['patch', 'Patch notes'], ['limits', 'Known issues']] }
+      { band: 'round1', name: 'Round 1: Watch', short: 'R1', c: 'var(--hp)', items: [['loadout', 'The game’s rules'], ['setup', 'Study setup'], ['killcam', 'Footage']] },
+      { band: 'round2', name: 'Round 2: Measure', short: 'R2', c: 'var(--ammo)', items: [['scoreboard', 'Eye strain'], ['bosses', 'Four problems']] },
+      { band: 'patchband', name: 'Design', short: 'Design', c: 'var(--shield)', items: [['patch', 'Four fixes'], ['limits', 'Limits']] }
     ];
     const order = ['overview'];
     acts.forEach(a => { order.push(a.band); a.items.forEach(i => order.push(i[0])); });
@@ -589,18 +625,18 @@ class Component extends DCLogic {
     const ocul = [['P1', 8.33, 8.33], ['P2', 8.33, 8.33], ['P3', 16.67, 41.67], ['P4', 33.33, 66.67], ['P5', 75, 83.33], ['P6', 33.33, 33.33], ['P7', 16.67, 16.67], ['P8', 83.33, 66.67]];
     const comp = [['P1', 3.2, 3.4], ['P2', 3.6, 3.4], ['P3', 2.2, 1.0], ['P4', 2.6, 3.0], ['P5', 1.6, 3.4], ['P6', 2.2, 1.4], ['P7', 3.2, 3.2], ['P8', 3.0, 1.8]];
     const hp = st.sb === 'hp';
-    const good = hp ? 'var(--hp)' : 'var(--shield)';
+    const good = hp ? '#3C7A55' : 'var(--shield)';
     const seen = st.seen;
     const sbRows = (hp ? ocul : comp).map(([id, a, b]) => {
-      const v1 = hp ? 100 - a : a / 4 * 100, v2 = hp ? 100 - b : b / 4 * 100;
-      const worse = v2 < v1 - 0.01;
+      const v1 = hp ? a : a / 4 * 100, v2 = hp ? b : b / 4 * 100;
+      const worse = hp ? v2 > v1 + 0.01 : v2 < v1 - 0.01;
       const fmt = v => hp ? Math.round(v) + '' : (v / 25).toFixed(1);
       return {
         id, w1: (seen ? v1 : 0) + '%', w2: (seen ? v2 : 0) + '%',
         c2: worse ? 'var(--dmg)' : good,
         idColor: worse ? 'var(--dmg-t)' : 'var(--muted)',
         lblColor: worse ? 'var(--dmg-t)' : 'var(--ink)',
-        label: fmt(v1) + ' → ' + fmt(v2) + (hp ? ' HP' : '')
+        label: fmt(v1) + (hp ? '%' : '') + ' → ' + fmt(v2) + (hp ? '%' : '')
       };
     });
 
@@ -617,11 +653,18 @@ class Component extends DCLogic {
       { name: 'Flashbang', steps: [{ t: 'Grab with 1 hand', ...ok }, { t: '? no clear cue', ...bad }, { t: 'Throw', ...ok }] }
     ];
     const chg = { bg: '#CFF5FA', fg: 'var(--shield-t)' }, same = { bg: 'var(--card)', fg: 'var(--ink)' };
+    const icons = {
+      Grenade: "background:radial-gradient(circle at 50% 62%,#5F7A4A 0 34%,transparent 35%),radial-gradient(circle at 64% 22%,transparent 0 9%,#C9D2DB 10% 15%,transparent 16%),linear-gradient(#7A8B99,#7A8B99) 46% 18%/14% 16% no-repeat",
+      Molotov: "background:radial-gradient(ellipse at 50% 12%,#FFB020 0 12%,transparent 13%),linear-gradient(#C9D2DB,#C9D2DB) 50% 26%/18% 14% no-repeat,radial-gradient(ellipse at 50% 70%,#2E8A6A 0 30%,transparent 31%)",
+      Flashbang: "background:radial-gradient(circle at 64% 18%,transparent 0 9%,#C9D2DB 10% 15%,transparent 16%),linear-gradient(#E8EDF2,#B9C3CD) 50% 66%/40% 60% no-repeat"
+    };
+    const eqI = st.eq === undefined ? 0 : st.eq;
     const unified = [
       { name: 'Grenade', arm: 'To mouth, pull pin', ...same },
       { name: 'Molotov', arm: 'Pre-lit on grab', ...chg },
       { name: 'Flashbang', arm: 'To mouth, pull pin', ...chg }
-    ];
+    ].map((u, i) => Object.assign(u, { key: u.fg.indexOf('shield') >= 0 ? 'Changed' : 'Same', icon: icons[u.name], on: eqI === i ? 'true' : 'false', cls: 'invs' + (eqI === i ? ' eq' : '') + (u.fg.indexOf('shield') >= 0 ? ' chg' : ''), pick: () => this.setState({ eq: i }), armCls: u.fg.indexOf('shield') >= 0 ? 'chg' : '' }));
+    const eqSel = unified[eqI];
 
     const k = st.speed / 100, curOn = st.mode === 'forward';
     const modes = [['forward', 'Forward'], ['strafe', 'Strafe'], ['turn', 'Turn']].map(([id, label]) => ({ label, on: st.mode === id, pick: () => this.setState({ mode: id }) }));
@@ -633,11 +676,11 @@ class Component extends DCLogic {
       sbHp: hp, sbXp: !hp,
       showHp: () => this.setState({ sb: 'hp' }), showXp: () => this.setState({ sb: 'xp' }),
       sbName: hp ? 'Health Bars' : 'XP Bars',
-      sbHead: hp ? 'Comfort drained, and for three players it got worse' : 'Practice levelled some players up and others down',
+      sbHead: hp ? 'Eye strain rose for three players in round 2' : 'Felt competence rose for some players and fell for others',
       sbTagBg: hp ? 'var(--hp)' : 'var(--shield)', sbTagFg: 'var(--hud)', sbGood: good,
-      sbLine: hp ? '75%' : '50%', sbLineLabel: hp ? '75 HP' : '2.0',
-      sbCap: hp ? 'Health = 100 − VRSQ eye-strain score. Below 75 = severe (25%+). Rounded.' : 'XP = GEQ competence, 0–4. Dashed line = the scale’s 2.0 moderate mark.',
-      bosses, throwables, unified,
+      sbLine: hp ? '25%' : '50%', sbLineLabel: hp ? 'Severe, 25%' : 'Moderate, 2.0',
+      sbCap: hp ? 'VRSQ eye-strain score, 0 to 100%. 25% and above counts as severe. Rounded.' : 'GEQ felt competence, 0 to 4. Bar length = score.',
+      bosses, throwables, unified, eqSel,
       modes, speed: st.speed, onSpeed: e => this.setState({ speed: +e.target.value }),
       shift: st.mode === 'forward' ? '0%' : st.mode === 'strafe' ? (-k * 3) + '%' : (-k * 5) + '%',
       vigCurrent: curOn ? (k * 0.95).toFixed(2) : 0,

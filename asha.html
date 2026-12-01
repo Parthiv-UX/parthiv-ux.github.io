@@ -60,6 +60,7 @@ a{color:inherit}
 .step{appearance:none;border:0;background:transparent;text-align:left;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:12px;color:var(--muted);font:600 14px/1.3 var(--font-sans);transition:background 220ms var(--ease),color 220ms var(--ease)}
 .step:hover{color:var(--ink)}
 .step[aria-pressed="true"]{background:var(--card);color:var(--ink)}
+.asthumb{border-radius:9px;box-shadow:0 0 0 3px #10141D}
 .phone{width:296px;flex:none;background:#10141D;border-radius:42px;padding:9px;box-shadow:0 2px 6px rgba(22,27,36,.10),0 30px 60px rgba(22,27,36,.18)}
 .tag-hole{position:absolute;left:50%;top:22px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 4px rgba(22,27,36,.12)}
 .next{transition:transform 220ms var(--ease)}.next:hover{transform:translateY(-3px)}
@@ -77,6 +78,29 @@ a{color:inherit}
 .glass nav{background:rgba(255,255,255,.82)!important;border-color:rgba(17,21,27,.09)!important}
 .glass nav a:not([aria-current="page"]){color:#4A4F57!important}
 @media (max-width:640px){.decocard{padding-top:72px!important}.deco{transform:scale(.6);transform-origin:100% 0}.decocard-b{padding-bottom:72px!important}.deco-b{transform:scale(.6);transform-origin:100% 100%}}@media (max-width:860px){.hscroll::before{content:"Scroll sideways to see all of it";display:block;position:sticky;left:0;width:max-content;margin:0 0 12px;font:500 10px/1.3 var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#5E6470}}
+.trrow{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+@media (max-width:640px){.trrow{grid-template-columns:minmax(0,1fr)}.trhead{display:none}}
+.rxwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.rxstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:linear-gradient(160deg,#F3F5F7 0,#D9DEE4 45%,#EEF1F4 60%,#C9D0D8 100%);border-radius:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 6px 0 #AEB6C2;padding:10px 4px}
+.rxpocket{appearance:none;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 12px;cursor:pointer;position:relative;min-height:44px}
+.rxpocket+.rxpocket::before{content:"";position:absolute;left:0;top:8px;bottom:8px;border-left:1.5px dashed rgba(60,67,80,.35)}
+.rxdome{position:relative;width:min(64px,80%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 35%,rgba(205,212,220,.6) 75%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.12),0 2px 3px rgba(0,0,0,.12)}
+.rxpill{width:62%;height:30%;border-radius:999px;background:linear-gradient(90deg,var(--pink) 0 50%,#FFF 50% 100%);box-shadow:inset 0 -2px 3px rgba(0,0,0,.18);transform:rotate(-30deg);transition:transform 420ms cubic-bezier(.34,1.56,.64,1),opacity 300ms var(--ease)}
+.rxpocket.popped .rxdome{background:radial-gradient(circle at 50% 55%,#8E96A3 0,#B9C0C9 45%,#D9DEE4 70%);box-shadow:inset 0 3px 8px rgba(0,0,0,.3)}
+.rxpocket.popped .rxdome::after{content:"";position:absolute;inset:18%;border-radius:50%;border:2px solid rgba(255,255,255,.6);clip-path:polygon(0 0,60% 0,45% 40%,70% 55%,30% 100%,0 100%)}
+.rxpocket.popped .rxpill{opacity:0;transform:translateY(30px) rotate(20deg) scale(.6)}
+.rxpocket.sel{background:rgba(255,255,255,.55);border-radius:12px}
+.rxpocket:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:12px}
+.rxleaf{display:flex;flex-direction:column;gap:12px;background:var(--card);border-radius:18px;padding:24px;border-top:6px solid var(--green)}
+@media (max-width:860px){.rxwrap{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media (max-width:420px){.rxstrip{padding:6px 2px}.rxpocket{padding:10px 2px}.rxpocket span:last-child{font-size:11px}}
+@media (prefers-reduced-motion:no-preference){.merc{animation:merc 8s var(--ease-io) infinite}}
+@keyframes merc{0%,100%{transform:scaleX(.82)}50%{transform:scaleX(1)}}
+.glance dd{margin:0;padding:6px 0 10px;font:400 16px/1.55 var(--font-sans);color:var(--ink);border-bottom:1px dotted var(--blue-l);text-wrap:pretty}
+.glance dt{font:500 10px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.glsheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin:0}
+.glsheet>div{display:flex;flex-direction:column;gap:2px}
+@media (max-width:860px){.glsheet{grid-template-columns:minmax(0,1fr)!important}.glsheet>div{grid-column:auto!important}}
 </style>
 </helmet>
 
@@ -137,6 +161,18 @@ a{color:inherit}
 
 <main style="padding:0 clamp(20px,5vw,80px)">
 
+<!-- AT A GLANCE: a case sheet, pink header rule, ballpoint-blue fields -->
+<div class="w880 glance" style="padding-top:56px">
+  <div style="background:var(--card);border-radius:18px;overflow:hidden">
+    <div aria-hidden="true" style="height:8px;background:var(--pink)"></div>
+    <dl class="glsheet" style="padding:28px 32px 32px">
+      <div><dt>The problem</dt><dd>One hospital admission costs an urban family about fourteen days’ wages, so a fever is waited out for as long as possible.</dd></div>
+      <div><dt>What happened</dt><dd>Five Figma screens for the treat-at-home path. It hasn’t been tested with ASHAs yet.</dd></div>
+      <div style="grid-column:1 / -1"><dt>How sure I am</dt><dd>25 labourer interviews, 22 ASHA questionnaires, a clinic doctor and two site visits ground the problem. The design is untested.</dd></div>
+    </dl>
+  </div>
+</div>
+
 <div class="w880" style="padding-top:56px;display:flex;flex-wrap:wrap;gap:40px">
   <dl style="flex:1 1 240px;margin:0;display:flex;flex-direction:column;gap:18px">
     <div style="display:flex;flex-direction:column;gap:6px"><dt class="mono" style="font-size:10px;color:var(--muted)">Role</dt><dd style="margin:0;font:400 14px/1.5 var(--font-sans)">Fieldwork with classmates; the concept, flows and UI are mine</dd></div>
@@ -158,21 +194,11 @@ a{color:inherit}
 <!-- HISTORY BAND: ballpoint blue -->
 <section id="history" data-nav="history" aria-label="History" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;overflow:hidden;background:var(--blue);color:#fff;text-align:center;scroll-margin-top:72px">
   <div style="max-width:760px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 24px;position:relative;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:#C9D4FA">History: Discover</span>
-    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">Take the history before you prescribe.</p>
-    <p class="lede" style="color:#E2E8FD">Where do people go when they fall sick, and what does getting there cost them?</p>
+    <span class="mono" style="color:#C9D4FA">Research</span>
+    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">Where do people go when they fall sick?</p>
+    <p class="lede" style="color:#E2E8FD">And what does getting there cost a daily-wage family?</p>
   </div>
-  <!-- a stethoscope, its tube running across the band -->
-  <svg aria-hidden="true" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;max-width:1200px;height:auto;margin:0 auto 40px">
-    <g fill="none" stroke="#fff" stroke-linecap="round">
-      <path d="M-20 60 C 200 60, 260 140, 470 128 S 700 40, 820 88" stroke-width="10" stroke-opacity=".9"></path>
-      <path d="M820 88 C 880 112, 900 60, 860 40" stroke-width="10" stroke-opacity=".9"></path>
-      <path d="M820 88 C 860 140, 940 140, 952 88" stroke-width="10" stroke-opacity=".9"></path>
-      <path d="M860 40 l-6 -16 M952 88 l4 -18" stroke-width="6"></path>
-    </g>
-    <circle cx="854" cy="22" r="7" fill="#fff"></circle><circle cx="957" cy="68" r="7" fill="#fff"></circle>
-    <circle cx="-20" cy="60" r="34" fill="#C9D4FA"></circle><circle cx="-20" cy="60" r="22" fill="#fff"></circle>
-  </svg>
+<div style="height:72px"></div>
 </section>
 
 <section id="fieldwork" data-nav="fieldwork" class="sec">
@@ -200,46 +226,6 @@ a{color:inherit}
   </div>
 </section>
 
-<section id="distance" data-nav="distance" class="sec">
-  <div class="head">
-    <h2 class="h2">Care starts at home, and every ring outward costs more</h2>
-    <p class="lede">Who people turn to first, in the order they described it. The ASHA lives in the second ring, but nobody named her as someone who treats.</p>
-  </div>
-  <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <h3 class="ftitle" style="margin-bottom:8px">The distance to care</h3>
-    <div class="split" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:16px;align-items:stretch">
-      <div class="hscroll" style="background:var(--card);border-radius:24px;padding:16px">
-        <div style="position:relative;width:100%;aspect-ratio:1;max-width:560px;margin:0 auto">
-          <sc-for list="{{ rings }}" as="r" hint-placeholder-count="3">
-            <div aria-hidden="true" style="position:absolute;inset:{{ r.inset }};border-radius:50%;background:{{ r.bg }};border:1.5px {{ r.dash }} {{ r.edge }};transition:background 220ms var(--ease)"></div>
-          </sc-for>
-          <div style="position:absolute;left:50%;top:50%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center">
-            <svg role="img" aria-label="The patient’s home" viewBox="0 0 60 60" style="width:100%"><path d="M8 28 L30 8 L52 28" fill="none" stroke="#161B24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path><path d="M14 26 V52 H46 V26" fill="#fff" stroke="#161B24" stroke-width="4" stroke-linejoin="round"></path><rect x="25" y="36" width="10" height="16" fill="#C2185B"></rect></svg>
-          </div>
-          <sc-for list="{{ places }}" as="pl" hint-placeholder-count="11">
-            <span class="chip" style="left:{{ pl.x }};top:{{ pl.y }};background:{{ pl.bg }};color:{{ pl.fg }};opacity:{{ pl.op }};box-shadow:0 1px 2px rgba(22,27,36,.08),0 4px 12px rgba(22,27,36,.06)">{{ pl.name }}</span>
-          </sc-for>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <div role="group" aria-label="Rings" style="display:flex;flex-direction:column;gap:6px">
-          <sc-for list="{{ ringBtns }}" as="b" hint-placeholder-count="3">
-            <button type="button" class="ring" onClick="{{ b.pick }}" aria-pressed="{{ b.sel }}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;border:1.5px solid {{ b.edge }};background:{{ b.bg }};font:600 15px/1.2 var(--font-sans);color:var(--ink);text-align:left"><span>{{ b.name }}</span><span class="mono" style="font-size:10px;color:var(--muted)">{{ b.k }}</span></button>
-          </sc-for>
-        </div>
-        <div aria-live="polite" style="flex:1;background:var(--ink);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px">
-          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-            <div><span class="mono" style="font-size:10px;color:#A8B0BE">Paid in money</span><p class="tnum" style="margin:6px 0 0;font:600 17px/1.3 var(--font-display)">{{ ringSel.money }}</p></div>
-            <div><span class="mono" style="font-size:10px;color:#A8B0BE">Paid in time</span><p style="margin:6px 0 0;font:600 17px/1.3 var(--font-display)">{{ ringSel.time }}</p></div>
-          </div>
-          <p style="margin:0;font:400 14px/1.6 var(--font-sans);color:#DCE1EA;border-top:1px solid #2E3647;padding-top:14px">{{ ringSel.note }}</p>
-        </div>
-      </div>
-    </div>
-    <figcaption class="cap"><span class="l"><span class="n">1.1</span>Rings show the order people turn to, not kilometres. Mapped from interviews and desk research.</span><span class="k">Interactive, care map</span></figcaption>
-  </figure>
-</section>
-
 <section id="bill" data-nav="bill" class="sec">
   <div class="head">
     <h2 class="h2">Free care stops being free once you count the day it takes</h2>
@@ -258,12 +244,15 @@ a{color:inherit}
             <sc-for list="{{ b.lines }}" as="li" hint-placeholder-count="2"><div style="display:flex;justify-content:space-between;gap:16px;font:400 14px/1.5 var(--font-mono);color:var(--ink2)"><span>{{ li.t }}</span><span class="tnum" style="white-space:nowrap">{{ li.v }}</span></div></sc-for>
           </div>
           <div aria-hidden="true" style="display:flex;height:12px;border-radius:4px;background:#EEF1F4;overflow:hidden"><span style="width:{{ b.mw }};background:var(--pink)"></span><span style="width:{{ b.tw }};background:var(--blue)"></span></div>
+          <sc-if value="{{ b.hasDays }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:8px;padding-top:6px"><span style="font:500 14px/1.4 var(--font-sans);color:var(--ink)">If it becomes an admission: about ₹6,800, or 14 days’ wages</span><span aria-hidden="true" style="display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px"><sc-for list="{{ b.days }}" as="d" hint-placeholder-count="14"><span style="height:12px;border-radius:3px;background:var(--red)"></span></sc-for></span></div>
+          </sc-if>
         </div>
       </sc-for>
-      <p style="margin:20px 0 0;font:500 16px/1.5 var(--font-display);color:var(--ink)">One hospital admission costs an urban family about <span class="tnum">₹6,800</span>, about fourteen days’ wages.</p>
+      
     </div>
     <div aria-hidden="true" style="height:14px;margin-top:-10px;background:linear-gradient(-45deg,transparent 9px,#fff 0) 0 0/18px 14px repeat-x,linear-gradient(45deg,transparent 9px,#fff 0) 0 0/18px 14px repeat-x"></div>
-    <figcaption class="cap"><span class="l"><span class="n">1.2</span>Bars on one scale, time converted at ₹482 for a nine-hour day. Wage and admission cost from desk research; clinic price from my notes. Not costed per case.</span><span class="k">Desk research</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">1.1</span>Bar = one day’s wage, ₹482; each red block is one more day. Wage and admission cost from desk research; clinic price from my notes. Not costed per case.</span><span class="k">Desk research</span></figcaption>
   </figure>
 </section>
 
@@ -287,7 +276,7 @@ a{color:inherit}
       </sc-for>
       <p style="margin:12px 0 0;padding-top:18px;border-top:1px solid var(--line);font:500 16px/1.5 var(--font-display);color:var(--ink);max-width:720px">Dehradun district is 45% short of specialists, and its Chief Medical Officer has called the local health centres “referral centres”.</p>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">1.3</span>Each seat is 100 people per government doctor. State figure from 2016; the norm is the commonly cited 1 : 1,000.</span><span class="k">Desk research</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">1.2</span>Each seat is 100 people per government doctor. State figure from 2016; the norm is the commonly cited 1 : 1,000.</span><span class="k">Desk research</span></figcaption>
   </figure>
 </section>
 
@@ -323,14 +312,14 @@ a{color:inherit}
         </sc-for>
       </div>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">1.4</span>Tally marks are counts, not individuals. 63% shown as 14 of 22, rounded. Hatched: the 20 to 30% range of visits with no signal.</span><span class="k">ASHA questionnaire, n = 22</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">1.3</span>Tally marks are counts, not individuals. 63% shown as 14 of 22, rounded. Hatched: the 20 to 30% range of visits with no signal.</span><span class="k">ASHA questionnaire, n = 22</span></figcaption>
   </figure>
 </section>
 
 <section id="insight" class="sec" style="padding-top:112px">
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
     <div style="border-radius:20px;overflow:hidden;background:var(--sunken)"><img src="assets/v3/3302f4561e5a.jpg" alt="Whiteboard: the system treats patients’ time as worthless, with physical losses (money, dubious diagnosis, lost wage, improper medication, time) and emotional ones (stress, dignity, confidence)" style="display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:20% 72%"></div>
-    <figcaption class="cap"><span class="l"><span class="n">1.5</span>The synthesis wall, lower left: what one sick day takes from a daily-wage family.</span><span class="k">Synthesis</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">1.4</span>The synthesis wall, lower left: what one sick day takes from a daily-wage family.</span><span class="k">Synthesis</span></figcaption>
   </figure>
   <div class="w880" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:16px">
     <p style="margin:0;font:700 clamp(28px,3.4vw,44px)/1.14 var(--font-display);letter-spacing:-0.035em;max-width:780px;text-wrap:balance">The system already pays someone to visit every home. It never <span style="color:var(--pink)">let her decide anything.</span></p>
@@ -340,21 +329,11 @@ a{color:inherit}
 <!-- DIAGNOSIS BAND: the ASHA's pink -->
 <section id="diagnosis" data-nav="diagnosis" aria-label="Diagnosis" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;overflow:hidden;background:var(--pink);color:#fff;text-align:center;scroll-margin-top:72px">
   <div style="max-width:760px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 40px;position:relative;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:#FFD3E3">Diagnosis: Define</span>
-    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">Name the condition before you treat it.</p>
-    <p class="lede" style="color:#FFE6EF">If doctors can’t be added, what can the person at the door safely do?</p>
+    <span class="mono" style="color:#FFD3E3">Define</span>
+    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">What can the person at the door safely do?</p>
+    <p class="lede" style="color:#FFE6EF">Doctors can’t be added, so the question is what an ASHA can settle herself.</p>
   </div>
-  <!-- a clinical thermometer, read like the triage it leads to -->
-  <div aria-hidden="true" style="max-width:820px;margin:0 auto;padding:16px clamp(20px,5vw,80px) 72px">
-    <div style="position:relative;height:44px;display:flex;align-items:center">
-      <span style="position:absolute;left:0;width:44px;height:44px;border-radius:50%;background:#fff"></span>
-      <span style="position:absolute;left:30px;right:0;height:20px;border-radius:0 999px 999px 0;background:#fff"></span>
-      <span style="position:absolute;left:8px;width:28px;height:28px;border-radius:50%;background:var(--red)"></span>
-      <span style="position:absolute;left:30px;width:58%;height:10px;border-radius:0 6px 6px 0;background:linear-gradient(90deg,var(--red) 0,var(--red) 100%)"></span>
-      <span style="position:absolute;left:30px;right:16px;top:30px;height:8px;background:repeating-linear-gradient(90deg,#8E0F43 0,#8E0F43 1.5px,transparent 1.5px,transparent 4%)"></span>
-    </div>
-    <div class="mono" style="display:flex;justify-content:space-between;padding:14px 0 0 44px;font-size:10px;color:#FFD3E3"><span>Treat at the door</span><span>Refer with evidence</span></div>
-  </div>
+<div style="height:72px"></div>
 </section>
 
 <section id="constraint" data-nav="constraint" class="sec">
@@ -412,44 +391,33 @@ a{color:inherit}
 <!-- PRESCRIPTION BAND: triage green -->
 <section id="prescription" data-nav="prescription" aria-label="Prescription" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;overflow:hidden;background:var(--green);color:#fff;text-align:center;scroll-margin-top:72px">
   <div style="max-width:780px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 24px;position:relative;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:#C8EBD8">Prescription: Design</span>
-    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">Write a prescription she can follow.</p>
-    <p class="lede" style="color:#E3F5EB">An extension to eSanjeevani, offline and in Hindi, built around one house call.</p>
+    <span class="mono" style="color:#C8EBD8">Design</span>
+    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">An app for one house call</p>
+    <p class="lede" style="color:#E3F5EB">An offline extension to eSanjeevani. The Figma frames are in English; the app is meant to run in Hindi.</p>
   </div>
-  <!-- a blister strip of five: one per part of the prescription -->
-  <div aria-hidden="true" style="display:flex;justify-content:center;padding:24px 20px 72px">
-    <div style="display:flex;align-items:center;gap:clamp(10px,2vw,22px);background:linear-gradient(180deg,#E9EEF0,#C7D0D4);border-radius:18px;padding:18px clamp(16px,3vw,30px)">
-      <span style="font:800 40px/1 var(--font-display);color:var(--green-d);margin-right:4px">℞</span>
-      <sc-for list="{{ rxPills }}" as="p" hint-placeholder-count="5">
-        <span style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:clamp(34px,5vw,54px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#F3F6F7 40%,#D5DCDF 100%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.12),0 1px 0 #fff;display:grid;place-items:center"><span style="width:58%;height:30%;border-radius:999px;background:{{ p.c }}"></span></span><span class="mono" style="font-size:10px;color:var(--green-d)">{{ p.id }}</span></span>
-      </sc-for>
-    </div>
-  </div>
+<div style="height:72px"></div>
 </section>
 
 <section id="trace" data-nav="trace" class="sec">
   <div class="head">
-    <h2 class="h2">Every part of the prescription answers a symptom we heard</h2>
-    <p class="lede">Five symptoms from the fieldwork, five parts of the design. Nothing in the app exists without one.</p>
+    <h2 class="h2">Every part of the design answers something we heard</h2>
+    <p class="lede">Five findings from the fieldwork, five parts of the app. Nothing in it exists without one.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <div style="display:flex;flex-direction:column;border-top:2px solid var(--ink)">
+    <div style="background:var(--card);border-radius:20px;padding:6px 24px">
+      <div class="trrow trhead" style="border-top:0;padding-bottom:6px"><span class="mono" style="font-size:10px;color:var(--muted)">What we heard</span><span class="mono" style="font-size:10px;color:var(--muted)">Source</span><span class="mono" style="font-size:10px;color:var(--muted)">The design’s answer</span></div>
       <sc-for list="{{ trace }}" as="t" hint-placeholder-count="5">
-        <div class="trow" style="display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)">
-          <div style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:baseline"><span class="mono" style="color:var(--red)">{{ t.s }}</span><span style="font:400 15px/1.45 var(--font-sans);color:var(--ink2)">{{ t.sym }}<span class="mono" style="font-size:10px;color:var(--muted);margin-left:8px">{{ t.ev }}</span></span></div>
-          <span class="tl" aria-hidden="true" style="height:2px;background:repeating-linear-gradient(90deg,#AEB6C2 0 6px,transparent 6px 10px)"></span>
-          <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:baseline"><span class="mono" style="color:var(--green)">{{ t.rx }}</span><span style="font:600 15px/1.4 var(--font-sans);color:var(--ink)">{{ t.fix }}</span></div>
-        </div>
+        <div class="trrow"><span style="font:500 15px/1.4 var(--font-sans)">{{ t.sym }}</span><span class="mono" style="font-size:10px;color:var(--muted)">{{ t.ev }}</span><span style="font:600 15px/1.4 var(--font-display);color:var(--green-d)">{{ t.fix }}</span></div>
       </sc-for>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">3.0</span>S = symptom, Rx = the design’s answer. S3 is my inference from literacy research, not a survey finding.</span><span class="k">Traceability</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">3.0</span>The typing finding is my inference from literacy research, not a survey answer.</span><span class="k">Traceability</span></figcaption>
   </figure>
 </section>
 
 <section id="visit" data-nav="visit" class="sec">
   <div class="head">
     <h2 class="h2">One house call, from knock to verdict</h2>
-    <p class="lede">Step through the five screens as the ASHA would. Each one says which part of the prescription it carries.</p>
+    <p class="lede">Step through the five screens as the ASHA would. Each says which finding it answers.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
     <div class="visit" style="background:linear-gradient(180deg,var(--sunken) 0,#EEF1F4 100%);border-radius:28px;padding:clamp(20px,4vw,48px);display:flex;gap:clamp(24px,4vw,56px);align-items:center">
@@ -468,7 +436,7 @@ a{color:inherit}
       </div>
     </div>
     <div class="hide-sm" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:8px 4px 0">
-      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><button type="button" onClick="{{ s.pick }}" aria-label="{{ s.label }}" style="appearance:none;border:0;padding:0;background:none;cursor:pointer;opacity:{{ s.op }};transition:opacity 220ms var(--ease)"><img src="{{ s.img }}" alt="" style="display:block;width:100%;aspect-ratio:824/1834"></button></sc-for>
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><button type="button" onClick="{{ s.pick }}" aria-label="{{ s.label }}" style="appearance:none;border:0;padding:0;background:none;cursor:pointer;opacity:{{ s.op }};transition:opacity 220ms var(--ease)"><img class="asthumb" src="{{ s.img }}" alt="" style="display:block;width:100%;aspect-ratio:824/1834"></button></sc-for>
     </div>
     <figcaption class="cap"><span class="l"><span class="n">3.1</span>The five latest frames from my Figma file, unedited. Example data; the authorised action and its limit are placeholders.</span><span class="k">Interactive, prototype screens</span></figcaption>
   </figure>
@@ -566,7 +534,6 @@ a{color:inherit}
   </div>
   <div style="max-width:1280px;margin:0 auto;padding:128px clamp(20px,5vw,80px) 32px;display:flex;flex-direction:column;gap:112px;position:relative">
     <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">
-      <span style="font:500 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#A8B0BE">Follow-up: the course is finished</span>
       <p style="margin:0;font:700 clamp(36px,5vw,60px)/1.04 var(--font-display);letter-spacing:-0.04em;text-wrap:balance;max-width:820px">A fever shouldn’t cost a day’s wage when someone trusted is <span style="color:#F48FB8">already at the door.</span></p>
       <p style="font:400 16px/1.55 var(--font-sans);color:#D5DAE3;max-width:540px;margin:0">The doctor stays scarce. The ASHA stops being only a surveyor.</p>
       <p style="font:400 13px/1.5 var(--font-sans);color:#A8B0BE;max-width:520px;margin:0">Concept, flows and UI by Parthiv Nair; fieldwork with classmates. Designing for social needs, UPES Dehradun.</p>
@@ -617,9 +584,9 @@ class Component extends DCLogic {
     // contents rail: a blister strip
     const groups = [
       ['h', 'Overview'], ['overview', 'Overview'],
-      ['h', 'History: Discover'], ['fieldwork', 'Fieldwork'], ['distance', 'Distance to care'], ['bill', 'The bill'], ['doctors', 'Doctors'], ['asha', 'The ASHA'],
-      ['h', 'Diagnosis: Define'], ['constraint', 'The constraint'], ['role', 'A new role'],
-      ['h', 'Prescription: Design'], ['trace', 'Symptoms to Rx'], ['visit', 'The house call'], ['channels', 'Two channels'], ['faircopy', 'Fair copy'], ['limits', 'Limits']
+      ['h', 'Research'], ['fieldwork', 'Fieldwork'], ['bill', 'The bill'], ['doctors', 'Doctors'], ['asha', 'The ASHA'],
+      ['h', 'Define'], ['constraint', 'The constraint'], ['role', 'A new role'],
+      ['h', 'Design'], ['trace', 'Findings to design'], ['visit', 'The house call'], ['channels', 'Two channels'], ['faircopy', 'Fair copy'], ['limits', 'Limits']
     ];
     const order = groups.filter(g => g[0] !== 'h').map(g => g[0]);
     const alias = { history: 'fieldwork', diagnosis: 'constraint', prescription: 'trace' };
@@ -676,8 +643,8 @@ class Component extends DCLogic {
     const bill = [
       { name: 'Government centre', total: '₹482', tc: 'var(--blue)', m: 0, t: 482, lines: [{ t: 'Consultation and medicine', v: '₹0' }, { t: 'A working day in travel and queues', v: '≈ ₹482 in wages' }] },
       { name: 'Basti clinic, the pudia', total: '≈ ₹168', tc: 'var(--pink)', m: 150, t: 18, lines: [{ t: 'Two days of loose pills in a paper pouch', v: '₹150' }, { t: 'About 20 minutes, walk in after work', v: '≈ ₹18 in wages' }] },
-      { name: 'Wait it out', total: '₹0 today', tc: 'var(--ink)', m: 0, t: 0, lines: [{ t: 'Nothing spent, nothing examined', v: '₹0' }, { t: 'If it turns into an admission', v: '≈ ₹6,800' }] }
-    ].map(b => ({ ...b, mw: (b.m / max * 100).toFixed(1) + '%', tw: (b.t / max * 100).toFixed(1) + '%' }));
+      { name: 'Wait it out', total: '₹0 today', tc: 'var(--ink)', m: 0, t: 0, lines: [{ t: 'Nothing spent, nothing examined', v: '₹0' }] }
+    ].map((b, i) => ({ ...b, mw: (b.m / max * 100).toFixed(1) + '%', tw: (b.t / max * 100).toFixed(1) + '%', hasDays: i === 2, days: i === 2 ? Array.from({ length: 14 }, () => ({})) : [] }));
 
     const queues = [
       { name: 'The norm', ratio: '1 : 1,000', c: '#9AA3B0', bt: '0', dots: Array.from({ length: 10 }, () => ({})) },
@@ -731,15 +698,20 @@ class Component extends DCLogic {
       { s: 'S3', sym: 'Typed forms assume she can spell the disease', ev: 'Inferred', rx: 'Rx3', fix: 'Point on a body map, speak the history' },
       { s: 'S4', sym: '63% hesitate to act on their training', ev: '22 ASHAs', rx: 'Rx4', fix: 'A verdict that authorises one safe action, with a limit' },
       { s: 'S5', sym: 'Incentives arrive months late', ev: 'Interviews', rx: 'Rx5', fix: 'Earnings show the moment a case is logged' }
-    ];
+    ].map((t, i, arr) => Object.assign({}, t));
+    const rxTags = ['Offline', 'Fair copy', 'Body map', 'Verdict', 'Earnings'];
+    const popped = st.popped || [0];
+    const trSelI = st.tr === undefined ? 0 : st.tr;
+    trace.forEach((t, i) => { t.tag = rxTags[i]; t.on = i === trSelI ? 'true' : 'false'; t.cls = 'rxpocket' + (popped.indexOf(i) >= 0 ? ' popped' : '') + (i === trSelI ? ' sel' : ''); t.pick = () => this.setState({ tr: i, popped: popped.indexOf(i) >= 0 ? popped : popped.concat([i]) }); });
+    const trSel = trace[trSelI];
 
     // the house call: the five latest Figma frames, unedited
     const stepData = [
-      { name: 'Home', img: 'assets/v3/2e69c48b401d.webp', alt: 'Home: Sunita Devi, a large New Checkup button, and a card saying 3 cases are pending upload and the data is safe', rx: 'Rx1: Offline by default', note: 'One big button starts a visit. Unsent cases wait here, saved on the phone, so a dead zone no longer costs her the data.' },
-      { name: 'Who is the patient', img: 'assets/v3/2588416f069a.webp', alt: 'Who is the patient: take the patient’s photo, say the name, then gender and age as picture tiles', rx: 'Rx3: No typing', note: 'A photo and a spoken name replace the form. Gender and age are picture tiles, two taps in all.' },
-      { name: 'Where does it hurt', img: 'assets/v3/d2201fb0dba0.webp', alt: 'Where does it hurt: front and back body map with a tap on the knee, and severity faces Neutral, Sad and Agony', rx: 'Rx3: Point, don’t spell', note: 'She points on the body, the patient picks a face. The doctor receives standard terms instead of three spellings of tummy pain.' },
-      { name: 'Checkup readings', img: 'assets/v3/3fc29072d1a9.webp', alt: 'Checkup readings: take a symptom photo, record details by voice, then temperature, oxygen and blood pressure fields', rx: 'Rx3: Voice and photo as evidence', note: 'A symptom photo and a voice note in Hindi carry the history. Each vital sits next to a drawing of the device she reads it from.' },
-      { name: 'Checkup complete', img: 'assets/v3/54ad39dc5a07.webp', alt: 'Checkup complete: a blister strip with one tablet popped, an authorised action to give one tablet for fever, a warning to see a doctor if fever lasts 24 hours, and data recorded, earned ₹20', rx: 'Rx4, Rx1 and Rx5: Backing, saved, paid', note: 'One authorised action and its limit, so she treats with backing instead of hesitating. The case is saved for upload, and the ₹20 she earned shows straight away.' }
+      { name: 'Home', img: 'assets/v3/9454d8c2b207.webp', alt: 'Home: Sunita Devi, marked Offline, a large New Checkup button, and a card saying 3 cases are pending upload and the data is safe', rx: 'Answers: no signal', note: 'One big button starts a visit. Unsent cases wait here, saved on the phone, so a dead zone no longer costs her the data.' },
+      { name: 'Who is the patient', img: 'assets/v3/2588416f069a.webp', alt: 'Who is the patient: take the patient’s photo, say the name, then gender and age as picture tiles', rx: 'Answers: typed forms', note: 'A photo and a spoken name replace the form. Gender and age are picture tiles, two taps in all.' },
+      { name: 'Where does it hurt', img: 'assets/v3/d2201fb0dba0.webp', alt: 'Where does it hurt: front and back body map with a tap on the knee, and severity faces Neutral, Sad and Agony', rx: 'Answers: typed forms', note: 'She points on the body, the patient picks a face. The doctor receives standard terms instead of three spellings of tummy pain.' },
+      { name: 'Checkup readings', img: 'assets/v3/3fc29072d1a9.webp', alt: 'Checkup readings: take a symptom photo, record details by voice, then temperature, oxygen and blood pressure fields', rx: 'Answers: typed forms', note: 'A symptom photo and a voice note in Hindi carry the history. Each vital sits next to a drawing of the device she reads it from.' },
+      { name: 'Checkup complete', img: 'assets/v3/54ad39dc5a07.webp', alt: 'Checkup complete: a blister strip with one tablet popped, an authorised action to give one tablet for fever, a warning to see a doctor if fever lasts 24 hours, and data recorded, earned ₹20', rx: 'Answers: fear of blame, no signal, late pay', note: 'One authorised action and its limit, so she treats with backing instead of hesitating. The case is saved for upload, and the ₹20 she earned shows straight away.' }
     ];
     const steps = stepData.map((s, i) => ({ n: i + 1, name: s.name, img: s.img, label: 'Show screen ' + (i + 1) + ': ' + s.name, sel: i === st.step ? 'true' : 'false', op: i === st.step ? 1 : 0.45, dot: i === st.step ? 'var(--green)' : i < st.step ? 'var(--green-t)' : 'var(--sunken)', dotc: i === st.step ? '#fff' : 'var(--ink)', pick: () => this.setState({ step: i }) }));
 
@@ -768,7 +740,7 @@ class Component extends DCLogic {
 
     return {
       railVisible: st.wide && st.railOn, toc, blister, who,
-      rings, places, ringBtns, ringSel, bill, queues, tallies, ashaNotes, lanes, roles, rxPills, trace,
+      rings, places, ringBtns, ringSel, bill, queues, tallies, ashaNotes, lanes, roles, rxPills, trace, trSel,
       steps, stepSel: stepData[st.step],
       prev: () => this.setState({ step: Math.max(0, st.step - 1) }), next: () => this.setState({ step: Math.min(4, st.step + 1) }),
       atStart: st.step === 0, atEnd: st.step === 4,

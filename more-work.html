@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two more case studies by Parthiv Nair: ASHA Companion, a field study with community health workers, and Aura Space, calm wayfinding for airports.">
+<title>More work: Parthiv, UX designer and researcher</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/pdsparsdesignsystem_716ab0/tokens.css">
+<link rel="stylesheet" href="ds/pdsparsdesignsystem_716ab0/components/bundle.css">
+<script src="ds/pdsparsdesignsystem_716ab0/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+:root{--font-display:"Plus Jakarta Sans","Inter",ui-sans-serif,system-ui,sans-serif}
+a{color:#0E0E0E}a:hover{color:#2149E0}
+.lbl{font:500 11px/1.3 var(--font-mono,"JetBrains Mono",monospace);letter-spacing:.08em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+.navlink{text-decoration:none;font-size:15px;font-weight:500;padding:12px 14px;border-radius:999px;transition:background 220ms cubic-bezier(.16,1,.3,1)}
+.navlink:hover{background:#F4F4F4;color:#0E0E0E}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:600;font-size:16px;transition:background 220ms cubic-bezier(.16,1,.3,1),transform 120ms cubic-bezier(.16,1,.3,1)}
+.cta:hover{background:#2B59FF;color:#fff}.cta:active{transform:scale(.97)}
+.ghost{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border-radius:999px;color:#0E0E0E;text-decoration:none;font-weight:600;font-size:16px;transition:background 220ms cubic-bezier(.16,1,.3,1)}
+.ghost:hover{background:#F4F4F4;color:#0E0E0E}
+.proj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;text-decoration:none;color:#0E0E0E;border-radius:28px;background:#FFFFFF;border:1px solid #E4E4E4;overflow:hidden;min-height:440px;transition:background 640ms cubic-bezier(.16,1,.3,1),border-color 320ms cubic-bezier(.16,1,.3,1)}
+.proj:hover{background:var(--tint);border-color:transparent;color:#0E0E0E}
+.proj-media{position:relative;margin:8px;border-radius:20px;overflow:hidden}
+.proj-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 640ms cubic-bezier(.16,1,.3,1)}
+.proj:hover .proj-media img{transform:scale(1.03)}
+.proj-text{display:flex;flex-direction:column;gap:24px;padding:36px 40px 36px 32px}
+.proj:hover .go{color:#2149E0}
+.navp{padding:8px 14px;border-radius:999px;font:500 13px/1 Inter,sans-serif;text-decoration:none;transition:background 160ms cubic-bezier(.16,1,.3,1),color 160ms}
+.navp:hover{color:#0E0E0E}.navp:active{transform:scale(.97)}.navp[aria-current="page"]{box-shadow:inset 0 0 0 1px #E4E4E4}
+.pill-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;font:600 13px/1 Inter,sans-serif;text-decoration:none;transition:transform 120ms cubic-bezier(.16,1,.3,1)}
+.pill-link:active{transform:scale(.97)}
+.arrow{transform:translateX(3px)}
+.arrow{display:inline-block;transition:transform 220ms cubic-bezier(.34,1.56,.64,1)}
+.thread-draw{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 1600ms cubic-bezier(.65,0,.35,1) 200ms forwards}
+.knot-pulse{transform-origin:center;transform-box:fill-box;animation:pulse 600ms cubic-bezier(.16,1,.3,1) 1600ms 1 both}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pulse{0%{transform:scale(0);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.thread-draw{animation:none;stroke-dashoffset:0}.knot-pulse{animation:none}}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)!important}.me{justify-self:start!important;max-width:280px!important;margin-left:36px!important}.proj{grid-template-columns:minmax(0,1fr)!important;min-height:0}.proj-media{aspect-ratio:16/10}.proj-text{padding:20px 24px 28px}.g3{grid-template-columns:minmax(0,1fr)!important}.arow{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:720px){.hide-sm{display:none!important}}
+.morecard{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center;text-decoration:none;color:#0E0E0E;border-radius:28px;border:1px solid #E4E4E4;padding:8px 40px 8px 8px;transition:background 640ms cubic-bezier(.16,1,.3,1),border-color 320ms cubic-bezier(.16,1,.3,1)}
+.morecard:hover{background:#F4F4F4;border-color:transparent;color:#0E0E0E}
+.morecard:hover .go{color:#2149E0}
+.more-thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.more-thumb{display:block;aspect-ratio:4/3;border-radius:20px;overflow:hidden}
+.more-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+@media (max-width:900px){.morecard{grid-template-columns:minmax(0,1fr);padding:8px 8px 24px}.morecard>div:last-child{padding:0 16px}}
+.glass{position:sticky;top:0;z-index:40;background:color-mix(in srgb,#FFFFFF 68%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(17,21,27,.07)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:#FFFFFF}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass{background:#FFFFFF;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.glass nav{background:rgba(255,255,255,.82)!important;border-color:rgba(17,21,27,.09)!important}
+.glass nav a:not([aria-current="page"]){color:#4A4F57!important}
+</style>
+</helmet>
+<div style="background: #FFFFFF; color: #0E0E0E; font-family: Inter, ui-sans-serif, system-ui, sans-serif; min-height: 100vh;">
+
+<header class="glass">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px,5vw,80px); min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+<a href="index.html" style="font: 800 24px/1 var(--font-display); letter-spacing: -0.03em; text-decoration: none; color: #0E0E0E;">Parthiv<span style="color: #2B59FF;">.</span></a>
+<nav aria-label="Main" class="hide-sm" style="display: flex; gap: 2px; padding: 3px; border: 1px solid #E4E4E4; border-radius: 999px; background: #FFFFFF;">
+<a class="navp" href="index.html#work" aria-current="page" style="background: #F4F4F4; color: #0E0E0E;">Work</a>
+<a class="navp" href="index.html#about" style="color: #737373;">About</a>
+<a class="navp" href="index.html#contact" style="color: #737373;">Contact</a>
+</nav>
+<a class="pill-link" href="mailto:parthivnair10c@gmail.com" style="background: #0E0E0E; color: #FFFFFF;">Let’s talk</a>
+</div>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px clamp(20px,5vw,80px) 0;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;">
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(40px,5.4vw,72px); line-height: 1.02; letter-spacing: -0.04em; max-width: 14ch; text-wrap: balance;">Two more places people got stuck</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #525252; max-width: 420px; text-wrap: pretty;">Smaller studies than the four on the home page: one grounded in fieldwork with its design still untested, and one built from desk research alone.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 32px; margin-top: 64px;">
+<sc-for list="{{ more }}" as="p" hint-placeholder-count="2">
+<a class="proj" href="{{ p.href }}" style="--tint: {{ p.tint }};">
+<div class="proj-media" style="background: {{ p.color }};">
+<img src="{{ p.img }}" alt="{{ p.alt }}" style="object-position: {{ p.pos }}; object-fit: {{ p.fit }};">
+</div>
+<div class="proj-text">
+<span class="lbl" style="color: #525252;">{{ p.year }}</span>
+<div style="display: flex; flex-direction: column; gap: 14px; margin-top: auto;">
+<h3 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(30px,3vw,40px); line-height: 1.05; letter-spacing: -0.035em;">{{ p.name }}</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3A3A3A; max-width: 34ch; text-wrap: pretty;">{{ p.line }}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-top: 1px solid #E4E4E4; border-bottom: 1px solid #E4E4E4;">
+<span class="lbl" style="color: #737373;">Where people got stuck</span>
+<span style="font-size: 15px; line-height: 1.45; font-weight: 500;">{{ p.stuck }}</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+<span style="font-size: 13px; color: #525252;">{{ p.meta }}</span>
+<span class="go" style="font-weight: 600; font-size: 15px; white-space: nowrap;">Read case study</span>
+</div>
+</div>
+</a>
+</sc-for>
+</div>
+<p style="margin: 48px 0 0;"><a class="ghost" href="index.html#work" style="padding-left: 0;">Back to the four featured studies</a></p>
+</section>
+
+<section id="contact" style="margin-top: 128px; background: #0E0E0E; color: #FAFAFA;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 112px clamp(20px,5vw,80px) 56px;">
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(36px,5vw,64px); line-height: 1.02; letter-spacing: -0.035em; max-width: 16ch; text-wrap: balance;">Have something people get stuck on?</h2>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.55; color: #D1D1D1; max-width: 480px;">Open to UX design and research roles. Email works best.</p>
+<div style="display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; align-items: center;">
+<a href="mailto:parthivnair10c@gmail.com" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #FAFAFA; color: #0E0E0E; font-weight: 600; text-decoration: none;">parthivnair10c@gmail.com</a>
+<a href="https://www.linkedin.com/in/parthiv-nair-a1ba23273" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; border-radius: 999px; color: #FAFAFA; font-weight: 600; border: 1px solid #3A3A3A; text-decoration: none;">LinkedIn ↗</a>
+<a href="https://drive.google.com/drive/folders/1yHF96X8kEyGxpA_ee23sn0sXkNUF6tDy" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; border-radius: 999px; color: #FAFAFA; font-weight: 600; border: 1px solid #3A3A3A; text-decoration: none;">CV ↗</a>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 16px; margin-top: 112px; padding-top: 24px; border-top: 1px solid #262626; flex-wrap: wrap;">
+<span class="lbl" style="color: #A3A3A3;">© 2026 Parthiv, UX design &amp; research</span>
+<span class="lbl" style="color: #A3A3A3;">Collaborators credited on each case study</span>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const projects = [
+      { href: 'wattwise.html', name: 'WattWise', year: 'Service design, 2026', line: 'A local help desk and web app that answer homeowners’ rooftop-solar questions, so they can decide if solar suits their home.', stuck: '6 of 7 households who wanted solar stalled before signing up.', meta: '13 interviews, mentored project', img: 'assets/v3/18f8b50a5a43.jpg', fit: 'contain', alt: 'A hand holding the WattWise Solar Card outdoors and the web companion on a phone, joined by a dotted sun path with the sun rising between them, on sun yellow', pos: '50% 50%', color: '#FEC530', tint: '#FFEFB8' },
+      { href: 'cooking-assist.html', name: 'Cooking Assist', year: 'Inclusive design, 2026', line: 'A hands-free cooking app that turns a recipe video into steps you move through by voice or big buttons, so you don’t have to wash your hands to touch the phone.', stuck: '15 of 20 surveyed cooks wipe, wash or hunt for a clean finger just to touch the phone.', meta: 'A survey and 6 cooking tests, solo', img: 'assets/v3/c087adc41a59.jpg', fit: 'contain', alt: 'A cook stirring at a hostel stove with the prototype propped on the counter, a speech bubble asking Hey Cook, how much tomatoes, and the step screen answering 4 medium, on dhania green', pos: '50% 50%', color: '#245C45', tint: '#E9F2EC' },
+      { href: 'olx.html', name: 'OLX Redesign', year: 'Usability study and redesign, 2026', line: 'A redesign of OLX’s buying and selling flows that keeps prices, offers and chats on screen, so people don’t have to remember them.', stuck: 'Sellers opened every chat to find the latest offer.', meta: '5 think-aloud tests, team of four', img: 'assets/v3/0e23cad8b2ab.jpg', fit: 'contain', alt: 'OLX redesign: listings as two-up cards beside one listing’s buyers with their last offers, and a haggled price tag reading ₹16,500, on tarpaulin blue', pos: '50% 50%', color: '#1D47C8', tint: '#E3EAFF' },
+      { href: 'aimxr.html', name: 'AimXR', year: 'Usability study, 2026', line: 'A usability study of a virtual-reality shooting game: how first-time players learn to aim and reload with their own hands.', stuck: 'Novices missed on-screen prompts and grabbed the wrong items.', meta: '8 VR novices, team of two', img: 'assets/v3/6c44c2b61f63.jpg', fit: 'contain', alt: 'Laid out like a game stream: the body-cam of the participant aiming sits top left over the headset view, which has HUD brackets, a health bar and the PULL prompt circled and tagged Missed by novices, on deep teal', pos: '50% 50%', color: '#0E6E78', tint: '#E6F7F8' },
+      { href: 'asha.html', name: 'ASHA Companion', year: 'Designing for social needs, 2025', line: 'A phone app that helps community health workers check patients at home and decide who needs to see a doctor.', stuck: 'Free government care still costs a day’s wages to reach, so many people wait the illness out.', meta: 'Field research in Dehradun', img: 'assets/v3/8025e2b4c73f.jpg', fit: 'contain', alt: 'A foil blister strip printed ASHA Companion and Seen at the door: three pockets hold the Who is the patient, Where does it hurt and Checkup complete screens, and the fourth is popped, on saree pink', pos: '50% 50%', color: '#C2185B', tint: '#FCEAF1' },
+      { href: 'aura-space.html', name: 'Aura Space', year: 'Speculative concept, 2026', line: 'A concept that tells airport travellers how much time they have before boarding, so they can wait somewhere better than the gate.', stuck: 'Airport signs say where the gate is, but not how long it takes to get there.', meta: 'One week of desk research, solo', img: 'assets/v3/45c5f05d3767.jpg', fit: 'contain', alt: 'The Aura Space phone-down screen, gate F50 opens in 45 minutes, beside split-flap tiles reading 45 min, on airport sign yellow', pos: '50% 50%', color: '#FFD400', tint: '#FFF3D6' }
+    ].map((p, i) => ({ ...p, n: '0' + (i + 1) }));
+    const more = projects.slice(4);
+    return { more };
+  }
+}
+</script>
+</body>
+</html>

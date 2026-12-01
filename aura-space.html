@@ -100,6 +100,48 @@ a{color:inherit}
 .glass nav{background:rgba(255,255,255,.82)!important;border-color:rgba(17,21,27,.09)!important}
 .glass nav a:not([aria-current="page"]){color:#4A4F57!important}
 @media (max-width:640px){.decocard{padding-top:72px!important}.deco{transform:scale(.6);transform-origin:100% 0}.decocard-b{padding-bottom:72px!important}.deco-b{transform:scale(.6);transform-origin:100% 100%}}@media (max-width:860px){.hscroll::before{content:"Scroll sideways to see all of it";display:block;position:sticky;left:0;width:max-content;margin:0 0 12px;font:500 10px/1.3 var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#5E6470}}@media (max-width:640px){.flap{width:26px!important;height:40px!important;font-size:22px!important;border-radius:5px!important}.bandcell{width:19px!important;height:32px!important;font-size:15px!important;min-width:0!important;padding:0!important}}
+.rlrow{display:grid;grid-template-columns:48px minmax(0,0.9fr) minmax(0,1.1fr);gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.rlrow{grid-template-columns:40px minmax(0,1fr)}.rlrow>:last-child{grid-column:2}}
+.cbelt{height:26px;border-radius:13px;background:repeating-linear-gradient(90deg,#2A2E35 0 34px,#1D2026 34px 38px);box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 4px 0 #0B0C0E}
+@media (prefers-reduced-motion:no-preference){.cbelt{animation:cbeltmove 14s linear infinite}}
+@keyframes cbeltmove{to{background-position:380px 0}}
+.ctags{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:-4px}
+.ctagw{display:flex;flex-direction:column;align-items:center}
+.cstr{width:2px;height:26px;background:#8A919B}
+.ctag{appearance:none;border:0;padding:0;background:transparent;width:100%;height:292px;position:relative;cursor:pointer;perspective:900px;transform-style:preserve-3d;transition:transform 600ms var(--ease);transform-origin:50% 0}
+.ctag.fl{transform:rotateY(180deg)}
+.ctag:hover{transform:rotate(-2deg)}.ctag.fl:hover{transform:rotateY(180deg) rotate(2deg)}
+.ctag:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
+.cfront,.cback{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px 12px 14px 14px;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:34px 14px 14px;gap:8px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.cfront{background:#fff}
+.cback{background:var(--board);transform:rotateY(180deg);color:var(--boardtx)}
+.chole{position:absolute;top:10px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px #C4C8CE}
+.cband{margin:0 -14px;padding:6px 14px;background:var(--sign);font:600 10px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.ccode{font:800 44px/1 var(--font-display);letter-spacing:-0.04em;color:var(--ink);margin-top:6px}
+.ctitle{font:600 15px/1.3 var(--font-sans);color:var(--ink)}
+.cbar{margin-top:auto;height:34px;background:repeating-linear-gradient(90deg,#121417 0 2px,transparent 2px 4px,#121417 4px 5px,transparent 5px 8px,#121417 8px 11px,transparent 11px 13px)}
+.cdesc{font:400 14px/1.5 var(--font-sans)}
+.cserve{margin-top:auto;font:600 10px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--flap)}
+.bpasses{display:flex;flex-direction:column;gap:12px}
+.bpass{display:grid;grid-template-columns:minmax(0,1fr) 150px;background:var(--board);border-radius:16px;position:relative}
+.bpm{display:flex;flex-direction:column;gap:6px;padding:20px 22px}
+.bps{display:grid;place-items:center;border-left:2px dashed var(--board3);padding:16px}
+.bpass .bpm span:nth-child(2){text-decoration:line-through;text-decoration-thickness:2px}
+.bpass.ok .bpm span:nth-child(2){text-decoration:none}
+.bpstamp{font:800 15px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:#FF6B76;border:3px solid #FF6B76;border-radius:8px;padding:8px 10px;transform:rotate(-10deg)}
+.bpass.ok .bpstamp{color:var(--board);background:var(--flap);border-color:var(--flap);transform:none}
+@media (max-width:860px){.ctags{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.ctags{grid-template-columns:repeat(2,minmax(0,1fr))}.ctag{height:300px}.bpass{grid-template-columns:minmax(0,1fr) 92px}.bpm{padding:16px}.bps{padding:8px}.bpstamp{font-size:10px;padding:5px 5px;letter-spacing:.03em;border-width:2px}}
+@media (prefers-reduced-motion:no-preference){.chev1,.chev2,.chev3{animation:chevglow 3.6s var(--ease-io) infinite}.chev1{animation-delay:-2.4s}.chev2{animation-delay:-1.2s}}
+@keyframes chevglow{0%,100%{filter:brightness(.8)}15%{filter:brightness(1.6)}40%{filter:brightness(.8)}}
+.glance dd{margin:0;font:400 15px/1.55 var(--font-sans);color:#E6E8EB;text-wrap:pretty}
+.glance dt{font:500 10px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--flap)}
+.glpass{display:grid;grid-template-columns:minmax(0,1fr) 220px;background:var(--board);border-radius:18px;position:relative}
+.glpass .main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;padding:32px;margin:0}
+.glpass .main>div,.glpass .stub>div{display:flex;flex-direction:column;gap:8px}
+.glpass .stub{padding:32px 28px;border-left:2px dashed var(--board3);position:relative;margin:0}
+.glpass .notch{position:absolute;left:calc(100% - 232px);width:22px;height:22px;border-radius:50%;background:var(--paper)}
+@media (max-width:860px){.glpass{grid-template-columns:minmax(0,1fr)}.glpass .main{grid-template-columns:minmax(0,1fr);padding:28px 24px}.glpass .stub{border-left:0;border-top:2px dashed var(--board3);padding:24px}.glpass .notch{display:none}}
 </style>
 </helmet>
 
@@ -160,11 +202,24 @@ a{color:inherit}
 
 <main style="padding:0 clamp(20px,5vw,80px)">
 
+<!-- AT A GLANCE: a boarding pass; the evidence rides on the stub -->
+<div class="w1040 glance" style="padding-top:56px">
+  <div class="glpass">
+    <dl class="main">
+      <div><dt>The problem</dt><dd>Go through gate screening early in Terminals 1 to 3 and the toilets, food and shops stay behind you.</dd></div>
+      <div><dt>What happened</dt><dd>A speculative concept. No traveller has used it.</dd></div>
+    </dl>
+    <span class="notch" aria-hidden="true" style="top:-11px"></span><span class="notch" aria-hidden="true" style="bottom:-11px"></span>
+    <dl class="stub">
+      <div><dt>How sure I am</dt><dd>Desk research only: no interviews, no site visit, no testing.</dd></div>
+    </dl>
+  </div>
+</div>
+
 <div class="w880" style="padding-top:56px;display:flex;flex-wrap:wrap;gap:40px">
   <dl style="flex:1 1 240px;margin:0;display:flex;flex-direction:column;gap:18px">
     <div style="display:flex;flex-direction:column;gap:6px"><dt class="mono" style="font-size:10px;color:var(--muted)">Role</dt><dd style="margin:0;font:400 14px/1.5 var(--font-sans)">Solo: concept, design rules and UI</dd></div>
     <div style="display:flex;flex-direction:column;gap:6px"><dt class="mono" style="font-size:10px;color:var(--muted)">Timeline</dt><dd style="margin:0;font:400 14px/1.5 var(--font-sans)">About one week, March 2026</dd></div>
-    <div style="display:flex;flex-direction:column;gap:6px"><dt class="mono" style="font-size:10px;color:var(--muted)">Evidence</dt><dd style="margin:0;font:400 14px/1.5 var(--font-sans)">Desk research only. No interviews, no visit to Changi, no testing.</dd></div>
   </dl>
   <div style="flex:1.5 1 340px;display:flex;flex-direction:column;gap:14px">
     <span class="mono" style="font-size:10px;color:var(--muted)">Overview</span>
@@ -181,7 +236,7 @@ a{color:inherit}
 <!-- CHECK-IN BAND: airport sign yellow -->
 <section id="checkin" data-nav="checkin" aria-label="Check-in" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;overflow:hidden;background:var(--sign);color:var(--ink);text-align:center;scroll-margin-top:72px">
   <div style="max-width:760px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 40px;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:#4A3E00">Check-in: Discover</span>
+    <span class="mono" style="color:#4A3E00">Research</span>
     <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">Every sign says where. None says how long.</p>
     <p class="lede" style="color:#3A3200">How is Changi laid out for someone in transit, and what can’t they see from where they stand?</p>
   </div>
@@ -284,57 +339,18 @@ a{color:inherit}
 <!-- SECURITY BAND: the scanner -->
 <section id="security" data-nav="security" aria-label="Security" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;overflow:hidden;background:var(--board);color:#fff;text-align:center;scroll-margin-top:72px">
   <div style="max-width:780px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 32px;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:var(--boardmu)">Security: Define</span>
-    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">Past this line, the airport shrinks to one room.</p>
-    <p class="lede" style="color:var(--boardtx)">What are travellers trading when they go through early, and what should a design never do to them?</p>
+    <span class="mono" style="color:var(--boardmu)">Define</span>
+    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">Go through gate screening early, and you give up the mall.</p>
+    <p class="lede" style="color:var(--boardtx)">What travellers trade for certainty, and the rules the design had to keep.</p>
   </div>
-  <!-- a tray on rollers, sliding into the scanner -->
-  <svg aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;max-width:1200px;height:auto;margin:0 auto 48px">
-    <g fill="#2A2E35"><circle cx="60" cy="168" r="10"></circle><circle cx="140" cy="168" r="10"></circle><circle cx="220" cy="168" r="10"></circle><circle cx="300" cy="168" r="10"></circle><circle cx="380" cy="168" r="10"></circle><circle cx="460" cy="168" r="10"></circle><circle cx="540" cy="168" r="10"></circle><circle cx="620" cy="168" r="10"></circle><circle cx="700" cy="168" r="10"></circle></g>
-    <rect x="0" y="152" width="1200" height="4" fill="#2A2E35"></rect>
-    <rect x="200" y="96" width="420" height="52" rx="10" fill="none" stroke="#FFB000" stroke-width="4"></rect>
-    <g fill="none" stroke="#FFB000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M248 132h40v-14a20 20 0 0 0-40 0z"></path>
-      <path d="M330 110h40l-3 28h-34z M340 110v-6a10 10 0 0 1 20 0v6"></path>
-      <path d="M420 108h30v14a15 15 0 0 1-30 0z M450 112h6a6 6 0 0 1 0 12h-6"></path>
-      <path d="M520 104s-14 16-14 24a14 14 0 0 0 28 0c0-8-14-24-14-24z"></path>
-    </g>
-    <path d="M700 40 h320 a20 20 0 0 1 20 20 v92 h-360 v-92 a20 20 0 0 1 20 -20z" fill="#1D2026"></path>
-    <g fill="#2A2E35"><rect x="700" y="60" width="16" height="92"></rect><rect x="724" y="60" width="16" height="92"></rect><rect x="748" y="60" width="16" height="92"></rect><rect x="772" y="60" width="16" height="92"></rect><rect x="796" y="60" width="16" height="92"></rect></g>
-    <rect x="860" y="66" width="140" height="34" rx="4" fill="#FFB000"></rect>
-    <text x="930" y="89" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15" fill="#121417" letter-spacing="2">NO RETURN</text>
-  </svg>
+<div style="height:72px"></div>
 </section>
 
 <section id="trap" data-nav="trap" class="sec">
   <div class="head">
     <h2 class="h2">The gate buys certainty, and the traveller pays with everything else</h2>
-    <p class="lede">I called it the gate trap: when you can’t tell how long you have, going through early feels safe. It is my inference from desk research, not something I watched happen.</p>
+    <p class="lede">I called it the gate trap: when you can’t tell how long you have, going through early feels safe. The holdroom behind it has water, and toilets only sometimes (1.0). This is my inference, not something I watched.</p>
   </div>
-  <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <h3 class="ftitle" style="margin-bottom:12px">What fits in the tray</h3>
-    <div class="split" style="display:grid;grid-template-columns:minmax(0,1.25fr) 64px minmax(0,1fr);gap:0;align-items:stretch">
-      <div style="background:var(--card);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
-        <span class="mono" style="font-size:10px;color:var(--muted)">Before gate screening: the transit mall</span>
-        <div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
-          <sc-for list="{{ mall }}" as="m" hint-placeholder-count="4">
-            <div style="background:var(--sign);border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;gap:6px;min-height:84px"><span style="font:700 13px/1 var(--font-mono)">{{ m.g }}</span><span style="font:600 14px/1.25 var(--font-sans);margin-top:auto">{{ m.t }}</span></div>
-          </sc-for>
-        </div>
-      </div>
-      <div aria-hidden="true" class="hide-sm" style="display:flex;align-items:center;justify-content:center"><span style="width:12px;align-self:stretch;margin:12px 0;border-radius:4px;background:repeating-linear-gradient(180deg,var(--flap) 0 14px,var(--ink) 14px 28px)"></span></div>
-      <div style="background:var(--board);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
-        <span class="mono" style="font-size:10px;color:var(--boardmu)">After: the holdroom</span>
-        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-          <sc-for list="{{ hold }}" as="h" hint-placeholder-count="4">
-            <div style="border-radius:12px;padding:14px 12px;display:flex;flex-direction:column;gap:6px;min-height:84px;background:{{ h.bg }};border:1.5px dashed {{ h.edge }};color:{{ h.fg }}"><span style="font:700 13px/1 var(--font-mono)">{{ h.g }}</span><span style="font:600 14px/1.25 var(--font-sans);margin-top:auto;text-decoration:{{ h.dec }}">{{ h.t }}</span></div>
-          </sc-for>
-        </div>
-      </div>
-    </div>
-    <figcaption class="cap"><span class="l"><span class="n">2.0</span>Leaving the holdroom is reported to mean screening again (A3, unconfirmed). Amenities as in 1.0.</span><span class="k">Desk research</span></figcaption>
-  </figure>
-
   <div class="w880" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0">
     <p style="margin:0;font:700 clamp(26px,3vw,38px)/1.18 var(--font-display);letter-spacing:-0.03em;max-width:760px;text-wrap:balance">How might the gate become a place travellers <span style="color:var(--flap-t)">choose to go,</span> not one they hide in?</p>
   </div>
@@ -342,26 +358,24 @@ a{color:inherit}
 
 <section id="rules" data-nav="rules" class="sec">
   <div class="head">
-    <h2 class="h2">Five conditions of carriage, set before any screen</h2>
+    <h2 class="h2">Five rules, set before any screen</h2>
     <p class="lede">A traveller in transit has a pass, a phone and no patience. These rules decided what got built and what got cancelled.</p>
   </div>
-  <div class="w880" style="display:flex;flex-direction:column;border-top:2px solid var(--ink)">
-    <sc-for list="{{ rulesList }}" as="r" hint-placeholder-count="5">
-      <div class="split" style="display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)">
-        <span class="mono tnum" style="color:var(--muted)">{{ r.id }}</span>
-        <span style="font:600 18px/1.3 var(--font-display);letter-spacing:-0.01em">{{ r.t }}</span>
-        <span style="display:flex;flex-direction:column;gap:6px"><span class="p" style="font-size:14px">{{ r.d }}</span><span style="font:500 10px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Serves: {{ r.s }}</span></span>
-      </div>
-    </sc-for>
-  </div>
+  <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;flex-direction:column;border-top:2px solid var(--ink)">
+      <sc-for list="{{ rulesList }}" as="r" hint-placeholder-count="5">
+        <div class="rlrow"><span class="mono tnum" style="font-weight:700">{{ r.id }}</span><span style="font:600 17px/1.3 var(--font-display);letter-spacing:-0.01em">{{ r.t }}</span><span style="font:400 14px/1.5 var(--font-sans);color:var(--ink2)">{{ r.d }}</span></div>
+      </sc-for>
+    </div>
+    <figcaption class="cap"><span class="l"><span class="n">2.0</span>Written before any screen; each later idea was checked against them.</span><span class="k">Design rules</span></figcaption>
+  </figure>
   <figure class="w880" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
     <h3 class="ftitle" style="margin-bottom:12px">Three ways to carry the countdown</h3>
-    <div style="background:var(--board);border-radius:20px;padding:8px">
+    <div class="bpasses">
       <sc-for list="{{ ideas }}" as="i" hint-placeholder-count="3">
-        <div class="split" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 128px;gap:16px;align-items:center;padding:16px 16px;border-top:{{ i.bt }}">
-          <span style="font:600 16px/1.3 var(--font-sans);color:{{ i.nameC }};text-decoration:{{ i.dec }}">{{ i.name }}</span>
-          <span style="font:400 14px/1.5 var(--font-sans);color:var(--boardtx)">{{ i.why }}</span>
-          <span class="st" style="background:{{ i.sbg }};color:{{ i.sfg }};justify-self:end">{{ i.status }}</span>
+        <div class="{{ i.cls }}">
+          <div class="bpm"><span class="mono" style="font-size:10px;color:var(--boardmu)">Idea {{ i.n }}</span><span style="font:700 18px/1.25 var(--font-display);letter-spacing:-0.01em;color:{{ i.nameC }}">{{ i.name }}</span><span style="font:400 14px/1.5 var(--font-sans);color:var(--boardtx)">{{ i.why }}</span></div>
+          <div class="bps"><span class="bpstamp">{{ i.status }}</span></div>
         </div>
       </sc-for>
     </div>
@@ -372,24 +386,50 @@ a{color:inherit}
 <!-- BOARDING BAND: night apron, AR chevrons receding -->
 <section id="boarding" data-nav="boarding" aria-label="Boarding" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;overflow:hidden;background:var(--night);color:#fff;text-align:center;scroll-margin-top:72px">
   <div style="max-width:780px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 8px;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:#8FD9E8">Boarding: Design</span>
+    <span class="mono" style="color:#8FD9E8">Design</span>
     <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">Let the phone hold the countdown.</p>
     <p class="lede" style="color:#C8DCE8">An old kiosk, a browser tab and a few chevrons in the air: no new hardware for Changi, and no app for the traveller.</p>
   </div>
   <svg aria-hidden="true" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax meet" style="display:block;width:100%;max-width:1200px;height:auto;margin:0 auto">
     <path d="M520 0 L680 0 L1200 230 L0 230 Z" fill="#102638"></path>
     <path d="M600 0 V230" stroke="#1B3A52" stroke-width="2" stroke-dasharray="8 10"></path>
-    <path d="M575 36 L600 24 L625 36 L625 44 L600 32 L575 44 Z" fill="#19E3FF" opacity=".35"></path>
-    <path d="M555 78 L600 56 L645 78 L645 92 L600 70 L555 92 Z" fill="#19E3FF" opacity=".6"></path>
-    <path d="M520 140 L600 100 L680 140 L680 164 L600 124 L520 164 Z" fill="#19E3FF"></path>
+    <path class="chev3" d="M575 36 L600 24 L625 36 L625 44 L600 32 L575 44 Z" fill="#19E3FF" opacity=".35"></path>
+    <path class="chev2" d="M555 78 L600 56 L645 78 L645 92 L600 70 L555 92 Z" fill="#19E3FF" opacity=".6"></path>
+    <path class="chev1" d="M520 140 L600 100 L680 140 L680 164 L600 124 L520 164 Z" fill="#19E3FF"></path>
     <circle cx="600" cy="214" r="8" fill="#FFB000"></circle>
   </svg>
 </section>
 
+<section id="screen" data-nav="screen" class="sec">
+  <div class="head">
+    <h2 class="h2">Phone down, eyes up: one screen that does most of the work</h2>
+    <p class="lede">Held low, the tab shows a single arrow and the countdown. The camera stays off until the traveller raises the phone.</p>
+  </div>
+  <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
+    <div class="anat" style="display:flex;gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border-radius:24px;padding:clamp(20px,3.5vw,44px)">
+      <div style="position:relative;flex:none;width:280px;background:#000;border-radius:40px;padding:8px">
+        <img src="assets/v3/2a0d5de24172.webp" alt="Aura Space phone-down screen: Gate F50 opens in 45 minutes, a large up arrow, walk straight past Duty-Free and we will vibrate before your next turn, 150 metres to water station, and a Pause route and explore button" style="display:block;width:100%;border-radius:32px">
+        <sc-for list="{{ pins }}" as="p" hint-placeholder-count="6">
+          <button type="button" class="pin" onClick="{{ p.pick }}" aria-pressed="{{ p.sel }}" aria-label="{{ p.aria }}" style="left:{{ p.x }};top:{{ p.y }};background:{{ p.bg }};color:{{ p.fg }}">{{ p.id }}</button>
+        </sc-for>
+      </div>
+      <ol style="list-style:none;margin:0;padding:0;flex:1;min-width:0;display:flex;flex-direction:column;border-top:2px solid var(--ink)">
+        <sc-for list="{{ pins }}" as="p" hint-placeholder-count="6">
+          <li><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.sel }}" style="appearance:none;border:0;border-bottom:1px solid var(--line);background:{{ p.rowBg }};width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:14px 10px;border-radius:0;transition:background 220ms var(--ease)">
+            <span class="mono" style="font-weight:700;color:var(--ink)">{{ p.id }}</span>
+            <span style="display:flex;flex-direction:column;gap:4px"><span style="font:600 15px/1.3 var(--font-sans);color:var(--ink)">{{ p.t }}</span><span style="font:400 13px/1.5 var(--font-sans);color:var(--ink2)">{{ p.d }}</span></span>
+          </button></li>
+        </sc-for>
+      </ol>
+    </div>
+    <figcaption class="cap"><span class="l"><span class="n">3.0</span>My high-fidelity mockup. The tilt that switches to AR is a threshold still to be tuned.</span><span class="k">Screen anatomy</span></figcaption>
+  </figure>
+</section>
+
 <section id="route" data-nav="route" class="sec">
   <div class="head">
-    <h2 class="h2">From the kiosk to the gate in four moments</h2>
-    <p class="lede">Each moment answers one question: how long do I have, which way, what’s near, and when must I go back.</p>
+    <h2 class="h2">Around that screen: the kiosk, AR and one warning</h2>
+    <p class="lede">How the traveller gets the tab, sees the path when they want it, and gets one warning before the point of no return.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
     <div class="split" style="display:grid;grid-template-columns:300px minmax(0,1fr);gap:8px;background:var(--board);border-radius:24px;padding:8px">
@@ -427,33 +467,7 @@ a{color:inherit}
         <span class="mono" style="position:absolute;right:14px;top:14px;font-size:10px;color:#8A919B;background:rgba(10,11,13,.7);padding:6px 8px;border-radius:4px">{{ stepSel.kind }}</span>
       </div>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">3.0</span>Kiosk and AR views are concept renders, phone down is my screen, and the last exit has no screen yet, so it is drawn as a flow.</span><span class="k">Interactive, journey</span></figcaption>
-  </figure>
-</section>
-
-<section id="screen" data-nav="screen" class="sec">
-  <div class="head">
-    <h2 class="h2">Phone down, eyes up: one screen that does most of the work</h2>
-    <p class="lede">Held low, the tab shows a single arrow and the countdown. The camera stays off until the traveller raises the phone.</p>
-  </div>
-  <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <div class="anat" style="display:flex;gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border-radius:24px;padding:clamp(20px,3.5vw,44px)">
-      <div style="position:relative;flex:none;width:280px;background:#000;border-radius:40px;padding:8px">
-        <img src="assets/v3/2a0d5de24172.webp" alt="Aura Space phone-down screen: Gate F50 opens in 45 minutes, a large up arrow, walk straight past Duty-Free and we will vibrate before your next turn, 150 metres to water station, and a Pause route and explore button" style="display:block;width:100%;border-radius:32px">
-        <sc-for list="{{ pins }}" as="p" hint-placeholder-count="6">
-          <button type="button" class="pin" onClick="{{ p.pick }}" aria-pressed="{{ p.sel }}" aria-label="{{ p.aria }}" style="left:{{ p.x }};top:{{ p.y }};background:{{ p.bg }};color:{{ p.fg }}">{{ p.id }}</button>
-        </sc-for>
-      </div>
-      <ol style="list-style:none;margin:0;padding:0;flex:1;min-width:0;display:flex;flex-direction:column;border-top:2px solid var(--ink)">
-        <sc-for list="{{ pins }}" as="p" hint-placeholder-count="6">
-          <li><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.sel }}" style="appearance:none;border:0;border-bottom:1px solid var(--line);background:{{ p.rowBg }};width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:14px 10px;border-radius:0;transition:background 220ms var(--ease)">
-            <span class="mono" style="font-weight:700;color:var(--ink)">{{ p.id }}</span>
-            <span style="display:flex;flex-direction:column;gap:4px"><span style="font:600 15px/1.3 var(--font-sans);color:var(--ink)">{{ p.t }}</span><span style="font:400 13px/1.5 var(--font-sans);color:var(--ink2)">{{ p.d }}</span></span>
-          </button></li>
-        </sc-for>
-      </ol>
-    </div>
-    <figcaption class="cap"><span class="l"><span class="n">3.1</span>Tap a letter. The screen is my high-fidelity mockup; the tilt that switches to AR is a threshold still to be tuned.</span><span class="k">Interactive, screen anatomy</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">3.1</span>Kiosk and AR views are concept renders. The last exit has no screen yet, so it is drawn as a flow.</span><span class="k">Journey</span></figcaption>
   </figure>
 </section>
 
@@ -527,19 +541,17 @@ a{color:inherit}
 <!-- ARRIVALS BAND: amber -->
 <section id="arrivals" data-nav="arrivals" aria-label="Arrivals" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;overflow:hidden;background:var(--flap);color:var(--ink);text-align:center;scroll-margin-top:72px">
   <div style="max-width:780px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 40px;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:#4A3000">Arrivals: Reflect</span>
+    <span class="mono" style="color:#4A3000">Reflection</span>
     <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em">Not every assumption landed.</p>
     <p class="lede" style="color:#3A2600">Since presenting, I have checked what I claimed. The design held up better than the evidence under it.</p>
   </div>
-  <div aria-hidden="true" style="display:flex;gap:4px;justify-content:center;padding-bottom:64px;flex-wrap:wrap">
-    <sc-for list="{{ bandCells }}" as="c" hint-placeholder-count="14"><span class="cell bandcell" style="background:var(--board);color:{{ c.col }};width:30px;height:42px;font-size:20px">{{ c.ch }}</span></sc-for>
-  </div>
+<div style="height:64px"></div>
 </section>
 
 <section id="assumptions" data-nav="assumptions" class="sec">
   <div class="head">
     <h2 class="h2">I presented guesses with the same confidence as facts</h2>
-    <p class="lede">So the assumptions get their own board. Tap a row to see how I’d check it.</p>
+    <p class="lede">So the assumptions get their own board. Open a row to see how I’d check it.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
     <h3 class="ftitle" style="margin-bottom:12px">The assumption board</h3>
@@ -572,7 +584,7 @@ a{color:inherit}
 
 <section id="next" data-nav="next" class="sec">
   <div class="head">
-    <h2 class="h2">Next departures, in the order I’d run them</h2>
+    <h2 class="h2">What I’d test next, in order</h2>
     <p class="lede">The first one could cancel the rest, which is why it goes first.</p>
   </div>
   <div class="w880" style="display:flex;flex-direction:column;border-top:2px solid var(--ink)">
@@ -607,10 +619,6 @@ a{color:inherit}
 <footer style="margin-top:128px;background:var(--board);color:#F1F2F4;position:relative;overflow:hidden">
   <div style="max-width:1280px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 32px;display:flex;flex-direction:column;gap:104px">
     <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">
-      <span style="font:500 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--boardmu)">Departed: the board clears</span>
-      <div aria-label="Aura Space, departed" role="img" style="display:flex;gap:3px;flex-wrap:wrap;justify-content:center">
-        <sc-for list="{{ footCells }}" as="c" hint-placeholder-count="8"><span class="cell" style="color:{{ c.col }};width:26px;height:36px;font-size:17px">{{ c.ch }}</span></sc-for>
-      </div>
       <p style="margin:0;font:700 clamp(36px,5vw,60px)/1.04 var(--font-display);letter-spacing:-0.04em;text-wrap:balance;max-width:780px">Time at the gate should be <span style="color:var(--flap)">a choice,</span> not a precaution.</p>
       <p style="font:400 13px/1.5 var(--font-sans);color:var(--boardmu);max-width:520px;margin:0">A speculative concept by Parthiv Nair, March 2026. Desk research only; nothing here was tested with travellers.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
@@ -629,7 +637,7 @@ a{color:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":13600}}'>
 class Component extends DCLogic {
-  state = { active: 'overview', wide: false, railOn: false, prog: 0, step: 1, pin: 'A', open: 'A4' };
+  state = { active: 'overview', wide: false, railOn: false, prog: 0, step: 0, pin: 'A', open: 'A4' };
 
   componentDidMount() {
     this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -663,10 +671,10 @@ class Component extends DCLogic {
     // ---- rail: a departure board whose gate countdown falls as you read
     const groups = [
       ['overview', 'Overview'],
-      ['h', 'Check-in'], ['split', 'Two airports'], ['gap', 'What you can’t see'], ['travellers', 'Two travellers'],
-      ['h', 'Security'], ['trap', 'The gate trap'], ['rules', 'Conditions'],
-      ['h', 'Boarding'], ['route', 'Kiosk to gate'], ['screen', 'Phone down'], ['corridor', 'AR in a crowd'], ['lastcall', 'Last exit'],
-      ['h', 'Arrivals'], ['assumptions', 'Assumption board'], ['next', 'Next departures']
+      ['h', 'Research'], ['split', 'Two airports'], ['gap', 'What you can’t see'], ['travellers', 'Two travellers'],
+      ['h', 'Define'], ['trap', 'The gate trap'], ['rules', 'Five rules'],
+      ['h', 'Design'], ['screen', 'Phone down'], ['route', 'Kiosk, AR, warning'], ['corridor', 'AR in a crowd'], ['lastcall', 'Last exit'],
+      ['h', 'Reflection'], ['assumptions', 'Assumption board'], ['next', 'Next tests']
     ];
     const bandMap = { checkin: 'split', security: 'trap', boarding: 'route', arrivals: 'assumptions' };
     const act = bandMap[st.active] || st.active;
@@ -724,22 +732,21 @@ class Component extends DCLogic {
       ['C3', 'Time first, distance second', 'The countdown tops every screen; distances point to amenities too.', 'Staging the focus'],
       ['C4', 'Eyes up by default', 'One arrow while the phone is low; AR only when it is raised.', 'Hick’s law'],
       ['C5', 'Interrupt once, at the point of no return', 'One warning before gate screening, never a stream of nudges.', 'Frequency of use']
-    ].map(([id, t, d, s]) => ({ id, t, d, s }));
+    ].map(([id, t, d, s], i) => { const fl = (st.flips || []).indexOf(i) >= 0; return { id, t, d, s, on: fl ? 'true' : 'false', cls: 'ctag' + (fl ? ' fl' : ''), aria: id + ': ' + t + '. ' + d + ' Serves: ' + s, flip: () => { const cur = this.state.flips || []; this.setState({ flips: cur.indexOf(i) >= 0 ? cur.filter(x => x !== i) : cur.concat([i]) }); } }; });
 
     const ideas = [
       ['A dedicated Changi app', 'Breaks C1: a transit traveller won’t download an app for a stop of a few hours.', 'Cancelled', false],
       ['AR signage installed in the mall', 'Breaks C2: new screens and positioning hardware across three terminals.', 'Cancelled', false],
-      ['Kiosk hand-off to a browser tab', 'Meets both. The route lives in a tab the traveller can close at the gate.', 'Boarding', true]
-    ].map(([name, why, status, ok], i) => ({ name, why, status, bt: i ? '1px solid #2A2E35' : '0',
+      ['Kiosk hand-off to a browser tab', 'Meets both. The route lives in a tab the traveller can close at the gate.', 'Chosen', true]
+    ].map(([name, why, status, ok], i) => ({ name, why, status, n: i + 1, cls: 'bpass' + (ok ? ' ok' : ''), bt: i ? '1px solid #2A2E35' : '0',
       nameC: ok ? '#FFFFFF' : '#8A919B', dec: ok ? 'none' : 'line-through',
       sbg: ok ? '#FFB000' : 'transparent', sfg: ok ? '#121417' : '#FF6B76' }));
 
     // ---- 3.0 kiosk to gate
     const stepData = [
-      { name: 'Scan at a kiosk', what: 'An existing kiosk reads the boarding pass and shows a QR code.', why: 'The kiosk already knows the flight, so the traveller types nothing.', serves: 'C1, C2, Postel’s law', img: 'assets/v3/bf96f7457a78.webp', alt: 'Concept render: a Changi kiosk shows a QR code, scan for live route, opens in browser, no app required', iw: '100%', ih: '100%', fit: 'cover', pos: '60% 50%', rad: '0', kind: 'Concept render' },
-      { name: 'Phone down', what: 'The tab opens on the countdown and one arrow.', why: 'Held low, the phone vibrates before each turn so the traveller can look at the corridor, not the screen.', serves: 'C3, C4', img: 'assets/v3/2a0d5de24172.webp', alt: 'Phone-down screen: gate F50 opens in 45 minutes, one large arrow, 150 metres to water station', iw: 'auto', ih: '420px', fit: 'contain', pos: '50% 50%', rad: '24px', kind: 'Parthiv’s screen' },
-      { name: 'Raise to see the path', what: 'Raising the phone turns on the camera and floats the next waypoints.', why: 'AR only when asked for: it saves battery and keeps the camera off in a crowd.', serves: 'C4, Staging the focus', img: 'assets/v3/8acb8a00aec7.webp', alt: 'Concept render: phone raised in the mall, cyan AR chevrons lead to a water station', iw: '100%', ih: '100%', fit: 'cover', pos: '50% 50%', rad: '0', kind: 'Concept render' },
-      { name: 'Last exit before screening', what: 'Near the gate, one yellow screen says what the holdroom lacks and how long is left.', why: 'The single interruption, placed where the decision can’t be reversed.', serves: 'C5, Frequency of use', warn: true, kind: 'Diagram, no screen yet' }
+      { name: 'Scan at a kiosk', what: 'An existing kiosk reads the boarding pass and shows a QR code.', why: 'The kiosk already knows the flight, so the traveller types nothing.', serves: 'C1, C2', img: 'assets/v3/bf96f7457a78.webp', alt: 'Concept render: a Changi kiosk shows a QR code, scan for live route, opens in browser, no app required', iw: '100%', ih: '100%', fit: 'cover', pos: '60% 50%', rad: '0', kind: 'Concept render' },
+      { name: 'Raise to see the path', what: 'Raising the phone turns on the camera and floats the next waypoints.', why: 'AR only when asked for: it saves battery and keeps the camera off in a crowd.', serves: 'C4', img: 'assets/v3/8acb8a00aec7.webp', alt: 'Concept render: phone raised in the mall, cyan AR chevrons lead to a water station', iw: '100%', ih: '100%', fit: 'cover', pos: '50% 50%', rad: '0', kind: 'Concept render' },
+      { name: 'Last exit before screening', what: 'Near the gate, one yellow screen says what the holdroom lacks and how long is left.', why: 'The single interruption, placed where the decision can’t be reversed.', serves: 'C5', warn: true, kind: 'Diagram, no screen yet' }
     ];
     const steps = stepData.map((s, i) => ({ n: '0' + (i + 1), name: s.name, sel: i === st.step ? 'true' : 'false', pick: () => this.setState({ step: i }) }));
     const sd = stepData[st.step];
@@ -747,12 +754,12 @@ class Component extends DCLogic {
 
     // ---- 3.1 anatomy pins
     const pinData = [
-      ['A', 50, 11, 'The countdown comes first', 'Gate F50 opens in 45 minutes. Every other element answers to this number.'],
-      ['B', 50, 41, 'One arrow, readable at arm’s length', 'No map. The next move only, at a size that reads while walking.'],
-      ['C', 50, 58, 'A vibration before each turn', 'Tells the traveller it is safe to stop looking at the screen.'],
-      ['D', 50, 79, 'Distance to an amenity, not only the gate', '150 m to a water station frames the mall as usable, not as a detour.'],
-      ['E', 50, 86.5, 'Permission to leave the route', 'Pause route and explore keeps the countdown running while the traveller browses.'],
-      ['F', 50, 95, 'A browser tab, not an app', 'Closing it is the whole uninstall.']
+      ['A', 97, 11, 'The countdown comes first', 'Gate F50 opens in 45 minutes. Every other element answers to this number.'],
+      ['B', 97, 41, 'One arrow, readable at arm’s length', 'No map. The next move only, at a size that reads while walking.'],
+      ['C', 97, 58, 'A vibration before each turn', 'Tells the traveller it is safe to stop looking at the screen.'],
+      ['D', 97, 79, 'Distance to an amenity, not only the gate', '150 m to a water station frames the mall as usable, not as a detour.'],
+      ['E', 97, 86.5, 'Permission to leave the route', 'Pause route and explore keeps the countdown running while the traveller browses.'],
+      ['F', 97, 95, 'A browser tab, not an app', 'Closing it is the whole uninstall.']
     ];
     const pins = pinData.map(([id, x, y, t, d]) => {
       const sel = st.pin === id;
@@ -809,7 +816,7 @@ class Component extends DCLogic {
     ].map(([slot, t, d]) => ({ slot, t, d }));
 
     const allWork = [
-      ['WattWise', 'Departed', '#8A919B'], ['Cooking Assist', 'Departed', '#8A919B'], ['OLX Redesign', 'Departed', '#8A919B'], ['AimXR', 'Departed', '#8A919B'], ['ASHA Companion', 'Departed', '#8A919B'], ['Aura Space', 'Landed', '#FFB000']
+      ['WattWise', 'Read', '#8A919B'], ['Cooking Assist', 'Read', '#8A919B'], ['OLX Redesign', 'Read', '#8A919B'], ['AimXR', 'Read', '#8A919B'], ['ASHA Companion', 'Read', '#8A919B'], ['Aura Space', 'You are here', '#FFB000']
     ].map(([n, s, c]) => ({ n, s, c }));
 
     const footCells = 'DEPARTED'.split('').map(ch => ({ ch, col: '#FFB000' }));

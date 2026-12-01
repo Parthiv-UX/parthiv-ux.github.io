@@ -58,8 +58,33 @@ a{color:inherit}
 /* phone bezel + artefact card */
 .bezel{background:#0E0F12;border-radius:38px;padding:9px}
 .bezel img{display:block;width:100%;border-radius:30px}
-.art{background:#fff;border-radius:18px;padding:6px;box-shadow:12px 12px 0 var(--tarp-dd)}
-.art img{display:block;width:100%;border-radius:13px}
+.art{background:#0E0F12;border-radius:30px;padding:8px;box-shadow:0 2px 6px rgba(14,15,18,.12),0 24px 48px rgba(14,15,18,.18)}
+.art img{display:block;width:100%;border-radius:22px!important}
+.lrail{height:10px;border-radius:5px;background:linear-gradient(#F0D78E,#B8861F 60%,#7E5A0E);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.ltags{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:-2px}
+.ltw{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+@media (prefers-reduced-motion:no-preference){.ltw{animation:lsway 6.5s var(--ease-io) infinite}}
+@keyframes lsway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.lstr{width:2px;height:22px;background:#7E5A0E}
+.ltag{appearance:none;border:0;padding:0;background:transparent;width:100%;height:270px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform 600ms var(--ease)}
+.ltag.fl{transform:rotateY(180deg)}
+.ltag:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.lfront,.lback{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;gap:10px;text-align:left;padding:40px 16px 16px;background:var(--tag);clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%,0 22px);filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
+.lback{transform:rotateY(180deg);background:#F7EDCD}
+.lhole{position:absolute;top:12px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px #B8861F}
+.lw{display:inline-flex;align-items:center;gap:8px;font:400 13px/1.35 var(--font-sans);color:var(--ink2)}
+.lwt{display:inline-grid;place-items:center;min-width:30px;height:20px;padding:0 5px;border-radius:5px 5px 3px 3px;background:var(--brass-d);color:#fff;font:700 10px/1 var(--font-mono);flex:none}
+.lturn{margin-top:auto;font:600 10px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#5B5236}
+.lserve{margin-top:auto;font:600 12px/1.35 var(--font-mono);color:var(--stamp-t,#9E2018)}
+@media (max-width:860px){.ltags{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.ltags{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ltag{height:300px}.lfront,.lback{padding:38px 12px 14px}}
+.seals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px}
+.seals>div:first-child,.seals>.pmbtn{grid-column:1 / -1}
+.seal{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.seal .sm{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#F7E7B4 0,#F0D78E 35%,#B8861F 100%);box-shadow:inset 0 0 0 3px #7E5A0E,inset 0 0 0 7px rgba(255,255,255,.35),0 3px 0 #7E5A0E;font:800 14px/1 var(--font-display);letter-spacing:-0.01em;color:#2B1E04;text-align:center}
+.seal .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.seal-pin{background:#B8861F!important;color:#1E1503!important;width:26px!important;height:26px!important;font-size:11px!important}
+@media (max-width:860px){.seals{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.seals{grid-template-columns:minmax(0,1fr);gap:14px}.seal{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}.seal .sm{width:56px;height:56px;font-size:12px}}
 /* pins */
 .pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:700 11px/1 var(--font-mono);cursor:pointer;transition:transform 220ms var(--ease),background 220ms var(--ease)}
 .pin:hover{transform:translate(-50%,-50%) scale(1.08)}
@@ -91,6 +116,61 @@ a{color:inherit}
 .glass nav{background:rgba(255,255,255,.82)!important;border-color:rgba(17,21,27,.09)!important}
 .glass nav a:not([aria-current="page"]){color:#4A4F57!important}
 @media (max-width:860px){.hscroll::before{content:"Scroll sideways to see all of it";display:block;position:sticky;left:0;width:max-content;margin:0 0 12px;font:500 10px/1.3 var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:#5E6470}}
+.glance dd{margin:0;font:400 15px/1.55 var(--font-sans);color:var(--ink);text-wrap:pretty}
+.glance dt{font:500 10px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#5B5236}
+.gltag{position:relative;background:var(--tag);clip-path:polygon(28px 0,100% 0,100% 100%,28px 100%,0 calc(100% - 28px),0 28px);padding:32px 32px 32px 64px}
+.gltag::before{content:"";position:absolute;left:22px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--tag-d)}
+.gl5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0}
+.gl5>div{display:flex;flex-direction:column;gap:8px;padding:0 18px;border-left:1px dashed var(--tag-d)}
+.gl5>div:first-child{border-left:0;padding-left:0}
+@media (max-width:860px){.gl5{grid-template-columns:minmax(0,1fr)!important}.gl5>div{border-left:0;border-top:1px dashed var(--tag-d);padding:14px 0}.gl5>div:first-child{border-top:0;padding-top:0}.gltag{clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 calc(100% - 22px),0 22px);padding:28px 24px 24px 52px}.gltag::before{top:40px}}
+.apin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--font-mono);background:var(--stamp);color:#fff;box-shadow:0 0 0 3px #fff}
+.slip{background:#fff;border-radius:6px;padding:24px 24px 18px;position:relative;box-shadow:0 1px 2px rgba(20,23,28,.08)}
+.slip .row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:11px 0;border-top:1px dashed var(--line)}
+.slip .id{font:700 11px/1 var(--font-mono);color:var(--stamp-t)}
+.slip .v{font:700 14px/1.2 var(--font-sans);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.slip .fx{display:block;font:400 13px/1.45 var(--font-sans);color:var(--ink2);margin-top:3px}
+@media (max-width:640px){.slip .row{grid-template-columns:30px minmax(0,1fr)}.slip .v{grid-column:2;text-align:left}}
+/* phone reading mode: shorter page, no sideways scroll, details behind Read more */
+.pm-only{display:none}
+.fixrow{display:grid;grid-template-columns:64px minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.fixrow{grid-template-columns:56px minmax(0,1fr)}.fixrow>:last-child{grid-column:2}}
+.pmbtn{display:none}
+.pmore,.pmbody{display:flex;flex-direction:column;gap:inherit}
+@media (max-width:640px){
+.sec{padding-top:80px!important;gap:28px!important}
+#browse,#haggle,#counter,#receiptband{margin-top:80px!important}
+.pm-hide{display:none!important}
+.pm-only{display:flex}
+.pmore:not(.open)>.pmbody{display:none!important}
+.pmore.intro{padding-top:28px}
+.pmbtn{display:flex;appearance:none;width:100%;max-width:880px;margin:0 auto;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:12px 18px;border-radius:14px;background:var(--tag);border:0;box-shadow:inset 0 0 0 1px var(--tag-d);font:600 15px/1.3 var(--font-sans);color:var(--ink);text-align:left;cursor:pointer}
+.pmbtn .pmi{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font:600 16px/1 var(--font-sans);transition:transform 220ms cubic-bezier(.16,1,.3,1)}
+.pmore.open>.pmbtn .pmi{transform:rotate(45deg)}
+.chits{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.chits .vtag{min-height:0!important;transform:none!important;gap:8px!important}
+.chits .vtag>span:nth-child(2){font-size:16px!important}
+.chits .vtag>span:nth-child(3){font-size:13px!important}
+}
+@media (max-width:640px){
+.pmd:not(.open) .pmx{display:none!important}
+.pmd>.pmbtn{margin-top:12px}
+.pm-2up{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.pm-2up>div{padding:12px!important;gap:12px!important;border-radius:16px!important}
+.pm-2up .stampx{right:-6px!important;font-size:11px!important;padding:3px 6px!important}
+.pm-2upf{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;align-items:start}
+.pm-2upf>.art{max-width:100%!important}
+.apin{width:22px!important;height:22px!important;font-size:10px!important}
+}
+@media (max-width:640px){
+.sellers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.sellers>div{padding:12px!important}
+.pm-narrow{max-width:220px!important}
+.beam{left:24%!important;right:24%!important}
+.pm-2up>div>span:first-child{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+.pm-2up>div>span:first-child>span:first-child{font-size:16px!important}
+}
+@media (prefers-reduced-motion:reduce){.pmbtn .pmi{transition:none}}
 </style>
 </helmet>
 
@@ -131,7 +211,7 @@ a{color:inherit}
   </div>
   <figure style="margin:0;position:relative;padding:28px clamp(20px,5vw,80px) 0">
     <div class="herofig" style="max-width:1040px;margin:0 auto;position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(20px,4vw,56px);z-index:2">
-      <div class="art" style="width:min(36%,360px);margin-bottom:-2px"><img src="assets/v3/28ce26df260e.webp" alt="Redesign: four listings as two-up cards, each with a photo count on the image (1/6, 1/3, 1/5, 1/4), price, name and number of responses"></div>
+      <div class="art" style="width:min(36%,360px);margin-bottom:-2px"><img src="assets/v3/46930a65230c.webp" alt="Redesign: four listings as two-up cards, each with a photo count on the image (1/6, 1/3, 1/5, 1/4), price, name and number of responses"></div>
       <div style="width:min(44%,440px);display:flex;flex-direction:column;align-items:center;gap:0">
         <!-- the playful touch: the haggled price tag, hung over the redesign. It swings on hover. -->
         <div aria-hidden="true" style="width:2px;height:28px;background:rgba(255,255,255,.7)"></div>
@@ -143,7 +223,7 @@ a{color:inherit}
             <span style="font:500 10px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--stamp-t);margin-top:6px">Last offer, on screen</span>
           </div>
         </div>
-        <div class="art" style="width:100%;margin-top:-40px;margin-bottom:-2px;position:relative;z-index:2"><img src="assets/v3/6a143a52d47a.webp" alt="Redesign: chats for one listing, the black net office chair at ₹5,000 with 3 responses. Each buyer row shows the last offer: Offered ₹1,000, No offer yet, Offered ₹2,800, with a pin beside the time"></div>
+        <div class="art" style="width:100%;margin-top:-40px;margin-bottom:-2px;position:relative;z-index:2"><img src="assets/v3/f82fb9e82966.webp" alt="Redesign: chats for one listing, the black net office chair at ₹5,000 with 3 responses. Each buyer row shows the last offer: Offered ₹1,000, No offer yet, Offered ₹2,800, with a pin beside the time"></div>
       </div>
     </div>
     <!-- the counter -->
@@ -155,6 +235,20 @@ a{color:inherit}
 
 <p class="w1040" style="margin:14px auto 0;font:400 13px/1.45 var(--font-sans);color:var(--ink2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Two redesign frames: a seller’s listings, then one listing’s buyers with their last offers.</span><span class="mono" style="font-size:10px;color:var(--muted)">Parthiv’s Figma frames</span></p>
 
+<!-- AT A GLANCE: the deal itemised on a manila price tag -->
+<div class="w1040 glance" style="padding-top:48px">
+  <div class="gltag">
+    <dl class="gl5" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div><dt>The problem</dt><dd>Sellers opened every chat to find the latest offer; buyers lost a phone’s condition one swipe later.</dd></div>
+      <div><dt>What happened</dt><dd>By our scoring, chat load drops from 8 to 5.5. A month later OLX filed selling chats by listing.</dd></div>
+      <div><dt>How sure we are</dt><dd>Five think-aloud sessions, observed. The redesign is scored, not re-tested.</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="{{ pmc.intro }} intro">
+<button type="button" class="pmbtn" aria-expanded="{{ pmx.intro }}" onClick="{{ pmb.intro }}"><span>Role, team, timeline and methods</span><span class="pmi" aria-hidden="true">+</span></button>
+<div class="pmbody">
 <div class="w880" style="padding-top:56px;display:flex;flex-wrap:wrap;gap:40px">
   <dl style="flex:1 1 240px;margin:0;display:flex;flex-direction:column;gap:18px">
     <div style="display:flex;flex-direction:column;gap:6px"><dt class="mono" style="font-size:10px;color:var(--muted)">Role</dt><dd style="margin:0;font:400 14px/1.5 var(--font-sans)">Led the usability tests, user data collection and the redesign; analysis and ideas shared across the team</dd></div>
@@ -164,9 +258,10 @@ a{color:inherit}
   </dl>
   <div style="flex:1.5 1 340px;display:flex;flex-direction:column;gap:14px">
     <span class="mono" style="font-size:10px;color:var(--muted)">Overview</span>
-    <p style="font:400 16px/1.7 var(--font-sans);color:var(--ink2);margin:0">At a bazaar stall, the counter does the remembering: both phones sit side by side, and the seller knows your last offer. OLX moved the bazaar onto a phone, and the counter moved into the user’s head.</p>
-    <p style="font:400 16px/1.7 var(--font-sans);color:var(--ink2);margin:0">The case study follows a deal: browsing, haggling, then putting things back on the counter.</p>
+    <p style="font:400 16px/1.7 var(--font-sans);color:var(--ink2);margin:0">OLX shows one listing or one chat at a time, so buyers and sellers carry prices, offers and a phone’s condition in their heads. We watched where that broke, then redesigned the seller’s chats so the deal stays on screen.</p>
   </div>
+</div>
+</div>
 </div>
 
 <div class="w880" style="margin-top:40px;background:var(--chalk);color:#fff;border-radius:24px;padding:40px;position:relative;overflow:hidden">
@@ -177,22 +272,11 @@ a{color:inherit}
 <!-- BROWSE BAND: tarpaulin blue, a string of tags you can read one at a time -->
 <section id="browse" data-nav="browse" aria-label="Browse" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;overflow:hidden;background:var(--tarp);color:#fff;text-align:center;scroll-margin-top:72px">
   <div style="max-width:780px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 32px;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:#C9D5FF">Browse: Discover</span>
-    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em;text-wrap:balance">In a bazaar, both phones sit on the counter.</p>
-    <p class="lede" style="color:#DCE4FF">On OLX each listing takes the whole screen. What did experienced buyers and sellers carry from one screen to the next?</p>
+    <span class="mono" style="color:#C9D5FF">Research</span>
+    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em;text-wrap:balance">What did people have to remember?</p>
+    <p class="lede" style="color:#DCE4FF">We watched what experienced buyers and sellers carried from one screen to the next.</p>
   </div>
-  <svg aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;max-width:1100px;height:auto;margin:0 auto 56px">
-    <path d="M20 18 Q600 70 1180 18" fill="none" stroke="#C9D5FF" stroke-width="2"></path>
-    <g font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" text-anchor="middle">
-      <g transform="translate(120 32) rotate(-4)"><line x1="0" y1="0" x2="0" y2="24" stroke="#C9D5FF" stroke-width="2"></line><path d="M-42 36 L-30 24 L30 24 L42 36 L42 150 L-42 150 Z" fill="#F2E2B3"></path><circle cx="0" cy="40" r="5" fill="#1D47C8"></circle><text x="0" y="104" font-size="26" fill="#9C8B5A">₹ ?</text></g>
-      <g transform="translate(275 44) rotate(3)"><line x1="0" y1="0" x2="0" y2="24" stroke="#C9D5FF" stroke-width="2"></line><path d="M-42 36 L-30 24 L30 24 L42 36 L42 150 L-42 150 Z" fill="#F2E2B3"></path><circle cx="0" cy="40" r="5" fill="#1D47C8"></circle><text x="0" y="104" font-size="26" fill="#9C8B5A">₹ ?</text></g>
-      <g transform="translate(430 52) rotate(-2)"><line x1="0" y1="0" x2="0" y2="24" stroke="#C9D5FF" stroke-width="2"></line><path d="M-42 36 L-30 24 L30 24 L42 36 L42 150 L-42 150 Z" fill="#F2E2B3"></path><circle cx="0" cy="40" r="5" fill="#1D47C8"></circle><text x="0" y="104" font-size="26" fill="#9C8B5A">₹ ?</text></g>
-      <g transform="translate(600 56)"><line x1="0" y1="0" x2="0" y2="18" stroke="#fff" stroke-width="2"></line><path d="M-62 34 L-46 18 L46 18 L62 34 L62 140 L-62 140 Z" fill="#FFFFFF"></path><circle cx="0" cy="36" r="6" fill="#1D47C8"></circle><text x="0" y="96" font-size="30" fill="#14171C">₹19,500</text><text x="0" y="122" font-size="13" font-weight="600" fill="#3C424B">the one on screen</text></g>
-      <g transform="translate(770 52) rotate(2)"><line x1="0" y1="0" x2="0" y2="24" stroke="#C9D5FF" stroke-width="2"></line><path d="M-42 36 L-30 24 L30 24 L42 36 L42 150 L-42 150 Z" fill="#F2E2B3"></path><circle cx="0" cy="40" r="5" fill="#1D47C8"></circle><text x="0" y="104" font-size="26" fill="#9C8B5A">₹ ?</text></g>
-      <g transform="translate(925 44) rotate(-3)"><line x1="0" y1="0" x2="0" y2="24" stroke="#C9D5FF" stroke-width="2"></line><path d="M-42 36 L-30 24 L30 24 L42 36 L42 150 L-42 150 Z" fill="#F2E2B3"></path><circle cx="0" cy="40" r="5" fill="#1D47C8"></circle><text x="0" y="104" font-size="26" fill="#9C8B5A">₹ ?</text></g>
-      <g transform="translate(1080 32) rotate(4)"><line x1="0" y1="0" x2="0" y2="24" stroke="#C9D5FF" stroke-width="2"></line><path d="M-42 36 L-30 24 L30 24 L42 36 L42 150 L-42 150 Z" fill="#F2E2B3"></path><circle cx="0" cy="40" r="5" fill="#1D47C8"></circle><text x="0" y="104" font-size="26" fill="#9C8B5A">₹ ?</text></g>
-    </g>
-  </svg>
+<div style="height:64px"></div>
 </section>
 
 <section id="method" data-nav="method" class="sec">
@@ -201,8 +285,8 @@ a{color:inherit}
     <p class="lede">Each worked through scenario tasks while narrating what they looked at, expected and struggled with. All knew OLX well, so a slip couldn’t be put down to unfamiliarity.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <h3 class="ftitle" style="margin-bottom:12px">The task chits</h3>
-    <div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start">
+    <h3 class="ftitle" style="margin-bottom:12px">The four tasks</h3>
+    <div class="g4 chits" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start">
       <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="4">
         <div class="vtag" style="display:flex;flex-direction:column;gap:10px;min-height:248px;transform:rotate({{ t.rot }})">
           <span style="display:flex;justify-content:space-between;align-items:baseline"><span class="mono tnum" style="font-size:10px;color:#5B5236">{{ t.id }}</span><span class="mono" style="font-size:10px;color:#5B5236">{{ t.role }}</span></span>
@@ -214,6 +298,9 @@ a{color:inherit}
     </div>
     <figcaption class="cap" style="margin-top:12px"><span class="l"><span class="n">1.0</span>Scenarios as written on the test plan. T1 to T3 were mapped step by step.</span><span class="k">Test plan</span></figcaption>
   </figure>
+  <div class="{{ pmc.lens }}">
+  <button type="button" class="pmbtn" aria-expanded="{{ pmx.lens }}" onClick="{{ pmb.lens }}"><span>The four kinds of memory we tagged</span><span class="pmi" aria-hidden="true">+</span></button>
+  <div class="pmbody">
   <div class="w880 g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)">
     <sc-for list="{{ lens }}" as="l" hint-placeholder-count="4">
       <div style="padding:18px 16px 18px 0;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line)">
@@ -223,6 +310,8 @@ a{color:inherit}
     </sc-for>
   </div>
   <p class="w880" style="margin:-32px auto 0;font:400 13px/1.5 var(--font-sans);color:var(--ink2)">The lens: every step of every flow was tagged with the kind of memory it leans on. These four did the most work.</p>
+  </div>
+  </div>
 </section>
 
 <section id="swipe" data-nav="swipe" class="sec">
@@ -234,7 +323,7 @@ a{color:inherit}
     <h3 class="ftitle" style="margin-bottom:12px">What survived the swipe</h3>
     <div class="split" style="display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;background:var(--card);border-radius:24px;padding:clamp(20px,4vw,40px)">
       <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
-        <div class="bezel" style="width:100%;max-width:280px"><img src="assets/v3/9718e0315458.webp" alt="OLX search results for mobile phones in Delhi: one featured listing, Samsung S23 at ₹31,999, fills most of the screen"></div>
+        <div class="bezel pm-narrow" style="width:100%;max-width:280px"><img src="assets/v3/9718e0315458.webp" alt="OLX search results for mobile phones in Delhi: one featured listing, Samsung S23 at ₹31,999, fills most of the screen"></div>
         <span style="font:400 13px/1.4 var(--font-sans);color:var(--ink2);text-align:center">One listing fills the screen. The next one replaces it.</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:18px">
@@ -264,7 +353,7 @@ a{color:inherit}
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
     <h3 class="ftitle" style="margin-bottom:12px">Weighing a seller</h3>
     <div class="split" style="display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:16px">
-      <div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start">
+      <div class="g2 sellers" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start">
         <sc-for list="{{ sellers }}" as="s" hint-placeholder-count="4">
           <div style="background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px">
             <span style="font:700 16px/1.2 var(--font-display)">{{ s.name }}</span>
@@ -275,7 +364,7 @@ a{color:inherit}
         </sc-for>
       </div>
       <div style="background:var(--card);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px">
-        <span class="mono" style="font-size:10px;color:var(--muted)">Points per signal</span>
+        <span class="mono" style="font-size:10px;color:var(--muted)">How much each signal counted, team tally</span>
         <sc-for list="{{ signals }}" as="g" hint-placeholder-count="5">
           <div style="display:grid;grid-template-columns:132px minmax(0,1fr) 40px;gap:12px;align-items:center">
             <span style="font:500 14px/1.25 var(--font-sans)">{{ g.t }}</span>
@@ -288,37 +377,27 @@ a{color:inherit}
         <p style="margin:6px 0 0;padding-top:14px;border-top:1px solid var(--line);font:500 15px/1.5 var(--font-display);color:var(--ink)">The risk we flagged: if “Phone verified” reads as “a genuine seller”, the badge lets people draw a conclusion OLX never checked.</p>
       </div>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">1.2</span>Left: the four profiles shown. Right: brass bar length = points each signal scored, as tallied by the team. The misreading risk is inferred, not observed.</span><span class="k">Trust-metric test</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">1.2</span>Left: the profiles shown. Right: points per signal in the team’s tally; higher = leaned on more. The misreading is inferred.</span><span class="k">Trust-metric test</span></figcaption>
   </figure>
 </section>
 
 <!-- HAGGLE BAND: a chalk price board -->
 <section id="haggle" data-nav="haggle" aria-label="Haggle" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;overflow:hidden;background:var(--chalk);color:var(--chalktx);text-align:center;scroll-margin-top:72px">
   <div style="max-width:780px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 40px;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:var(--chalkmu)">Haggle: Define</span>
-    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em;color:#fff;text-wrap:balance">Every offer lived in the scrollback.</p>
-    <p class="lede" style="color:#C6CDCA">Once the haggling began, which details did OLX keep in view, and which did people have to carry?</p>
+    <span class="mono" style="color:var(--chalkmu)">Define</span>
+    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em;color:#fff;text-wrap:balance">Offers lived inside chat threads.</p>
+    <p class="lede" style="color:#C6CDCA">Once haggling began, which details did OLX keep in view, and which did people have to remember?</p>
   </div>
-  <svg aria-hidden="true" viewBox="0 0 900 230" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;max-width:820px;height:auto;margin:0 auto 64px">
-    <rect x="40" y="10" width="820" height="210" rx="10" fill="#262E32" stroke="#7E5A0E" stroke-width="10"></rect>
-    <g font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" fill="#E9ECEA">
-      <text x="100" y="78" font-size="22" fill="#9AA3A0">Listed</text><text x="250" y="80" font-size="40">₹18,000</text><line x1="244" y1="66" x2="420" y2="66" stroke="#D2352B" stroke-width="4"></line>
-      <text x="100" y="134" font-size="22" fill="#9AA3A0">Offer</text><text x="250" y="136" font-size="40">₹15,000</text><line x1="244" y1="122" x2="420" y2="122" stroke="#D2352B" stroke-width="4"></line>
-      <text x="100" y="190" font-size="22" fill="#9AA3A0">Settle</text><text x="250" y="192" font-size="40" fill="#F5A524">₹16,500</text>
-      <ellipse cx="333" cy="178" rx="104" ry="32" fill="none" stroke="#F5A524" stroke-width="3"></ellipse>
-      <text x="560" y="100" font-size="22" fill="#9AA3A0">Where it was kept</text>
-      <text x="560" y="140" font-size="30">a chat thread,</text><text x="560" y="178" font-size="30">and a memory</text>
-    </g>
-  </svg>
+<div style="height:72px"></div>
 </section>
 
 <section id="weights" data-nav="weights" class="sec">
   <div class="head">
-    <h2 class="h2">Four weights people carried that the screen could hold</h2>
-    <p class="lede">Each finding is something users kept in their heads. Three of them sit on OLX’s own selling chats screen. Tap a pin.</p>
+    <h2 class="h2">Four things people had to remember that the screen could show</h2>
+    <p class="lede">Three of them sit on OLX’s own selling-chats screen; the fourth is the search screen above.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <h3 class="ftitle" style="margin-bottom:12px">Where the weight sits</h3>
+    <h3 class="ftitle" style="margin-bottom:12px">Where each problem sits</h3>
     <div class="split" style="display:grid;grid-template-columns:320px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;background:var(--card);border-radius:24px;padding:clamp(20px,4vw,40px)">
       <div class="bezel" style="width:100%;max-width:300px;margin:0 auto;position:relative">
         <div style="position:relative"><img src="assets/v3/c3de66572129.webp" alt="OLX selling chats: quick filters All, Unread, Important, Elite Buyer; chats from Archit, Kunal, Raj Lohiya and Deepak Kumar about two different listings; an open three-dot menu with Mark important, Delete Chat, Mark as Sold; one row reads Offer received ₹2,800">
@@ -336,10 +415,13 @@ a{color:inherit}
         </sc-for>
       </div>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">2.0</span>OLX’s selling chats as tested, September 2026; pins are ours. W4 is the search screen in 1.1.</span><span class="k">Interactive, observed</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">2.0</span>OLX’s selling chats as tested, September 2026; pins are ours. W4 is the search screen in 1.1.</span><span class="k">Observed</span></figcaption>
   </figure>
+  <div class="{{ pmc.minor }}">
+  <button type="button" class="pmbtn" aria-expanded="{{ pmx.minor }}" onClick="{{ pmb.minor }}"><span>Four smaller issues we noted</span><span class="pmi" aria-hidden="true">+</span></button>
+  <div class="pmbody">
   <div class="w880" style="display:flex;flex-direction:column;gap:0;border-top:2px solid var(--ink)">
-    <span class="mono" style="font-size:10px;color:var(--muted);padding:14px 0 6px">Smaller weights we noted</span>
+    <span class="mono" style="font-size:10px;color:var(--muted);padding:14px 0 6px">Smaller issues we noted</span>
     <sc-for list="{{ minor }}" as="m" hint-placeholder-count="4">
       <div class="lrow" style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)">
         <span class="mono" style="font-size:10px;color:var(--ink)">{{ m.k }}</span>
@@ -347,61 +429,49 @@ a{color:inherit}
       </div>
     </sc-for>
   </div>
+  </div>
+  </div>
 </section>
 
 <!-- COUNTER BAND: marigold, two tags side by side again -->
 <section id="counter" data-nav="counter" aria-label="Counter" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;overflow:hidden;background:var(--marigold);color:var(--ink);text-align:center;scroll-margin-top:72px">
   <div style="max-width:780px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 24px;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:#5A3600">Counter: Design</span>
-    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em;text-wrap:balance">Put the deal back on the counter.</p>
-    <p class="lede" style="color:#3D2600">About as many screens as before. The difference is what each one asks people to carry forward.</p>
+    <span class="mono" style="color:#5A3600">Design</span>
+    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em;text-wrap:balance">Keep the deal on screen.</p>
+    <p class="lede" style="color:#3D2600">About as many screens as before. The difference is what each one asks people to remember.</p>
   </div>
-  <div aria-hidden="true" style="display:flex;justify-content:center;gap:clamp(16px,3vw,40px);padding:24px 20px 0;position:relative;z-index:1">
-    <sc-for list="{{ bandTags }}" as="b" hint-placeholder-count="2">
-      <div class="vtag" style="--hole:var(--marigold);width:clamp(150px,18vw,210px);text-align:left;display:flex;flex-direction:column;gap:4px;transform:rotate({{ b.rot }});margin-bottom:-6px">
-        <span class="tnum" style="font:800 28px/1 var(--font-display);letter-spacing:-0.03em">{{ b.p }}</span>
-        <span style="font:500 14px/1.3 var(--font-sans);color:#3A3626">{{ b.n }}</span>
-        <span class="tnum" style="font:500 10px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--stamp-t);margin-top:8px">{{ b.o }}</span>
-      </div>
-    </sc-for>
-  </div>
-  <div aria-hidden="true" style="height:56px;background:#C97F00;border-top:6px solid var(--brass-d)"></div>
+<div style="height:72px"></div>
 </section>
 
 <section id="fixes" data-nav="fixes" class="sec">
   <div class="head">
-    <h2 class="h2">Five fixes, each lifting one weight</h2>
-    <p class="lede">Every fix traces back to something users were observed carrying. None adds a new feature to learn; each moves a detail from memory onto the screen.</p>
+    <h2 class="h2">Five fixes, each answering one finding</h2>
+    <p class="lede">None adds a feature to learn. Each moves a detail from memory onto the screen.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <h3 class="ftitle" style="margin-bottom:12px">The ledger</h3>
-    <div style="background:var(--card);border-radius:20px;padding:8px 24px">
-      <div class="lrow hide-sm" style="display:grid;grid-template-columns:76px minmax(0,1.1fr) minmax(0,1.4fr) 170px;gap:20px;padding:14px 0;border-bottom:2px solid var(--ink)">
-        <span class="mono" style="font-size:10px;color:var(--muted)">Fix</span><span class="mono" style="font-size:10px;color:var(--muted)">Lifts</span><span class="mono" style="font-size:10px;color:var(--muted)">What changes</span><span class="mono" style="font-size:10px;color:var(--muted)">Serves</span>
-      </div>
+    <div class="w880" style="display:flex;flex-direction:column;border-top:2px solid var(--ink)">
       <sc-for list="{{ fixes }}" as="f" hint-placeholder-count="5">
-        <div class="lrow" style="display:grid;grid-template-columns:76px minmax(0,1.1fr) minmax(0,1.4fr) 170px;gap:20px;align-items:baseline;padding:18px 0;border-bottom:{{ f.bb }}">
-          <span class="mono tnum" style="font-size:11px;font-weight:700;color:var(--ink)">{{ f.id }}</span>
-          <span style="display:flex;flex-direction:column;gap:6px"><span style="font:600 17px/1.3 var(--font-display);letter-spacing:-0.01em">{{ f.t }}</span><span style="display:inline-flex;align-items:center;gap:8px;font:400 13px/1.3 var(--font-sans);color:var(--ink2)"><span style="display:inline-grid;place-items:center;min-width:28px;height:20px;padding:0 5px;border-radius:5px 5px 3px 3px;background:var(--brass-d);color:#fff;font:700 10px/1 var(--font-mono)">{{ f.w }}</span>{{ f.wt }}</span></span>
-          <span class="p lx" style="font-size:14px">{{ f.d }}</span>
-          <span class="lx" style="font:500 13px/1.4 var(--font-sans);color:var(--ink)">{{ f.s }}</span>
+        <div class="fixrow">
+          <span class="mono tnum" style="font-size:11px;font-weight:700">{{ f.id }}</span>
+          <span style="display:flex;flex-direction:column;gap:4px"><span style="font:600 17px/1.3 var(--font-display);letter-spacing:-0.01em">{{ f.t }}</span><span style="font:400 14px/1.5 var(--font-sans);color:var(--ink2)">{{ f.d }}</span></span>
+          <span style="display:flex;flex-direction:column;gap:4px"><span class="mono" style="font-size:10px;color:var(--brass-d)">Answers {{ f.w }}</span><span style="font:400 13px/1.4 var(--font-sans);color:var(--ink2)">{{ f.wt }}</span></span>
         </div>
       </sc-for>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">3.0</span>Each fix names the weight it lifts and the UX law behind it.</span><span class="k">Designed</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">3.0</span>W1 to W4 are the findings in 2.0; Trust is the seller test in 1.2.</span><span class="k">Designed</span></figcaption>
   </figure>
 </section>
 
 <section id="screens" data-nav="screens" class="sec">
   <div class="head">
     <h2 class="h2">From a listing to its latest offer in two taps</h2>
-    <p class="lede">Sellers start from what they’re selling, not from a mixed inbox. Switch between OLX today and the redesign, then tap a pin.</p>
+    <p class="lede">Sellers start from what they’re selling, not from a mixed inbox. Switch between OLX today, the two seller screens and the same card in a buyer’s search.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
     <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:12px">
-      <h3 class="ftitle">Selling chats, filed by listing</h3>
+      <h3 class="ftitle">Chats filed by listing, and the same card in search</h3>
       <div role="group" aria-label="Choose a screen" style="display:flex;gap:4px;padding:4px;background:var(--card);border-radius:999px;flex-wrap:wrap">
-        <sc-for list="{{ views }}" as="v" hint-placeholder-count="3"><button type="button" class="seg" aria-pressed="{{ v.sel }}" onClick="{{ v.pick }}">{{ v.name }}</button></sc-for>
+        <sc-for list="{{ views }}" as="v" hint-placeholder-count="4"><button type="button" class="seg" aria-pressed="{{ v.sel }}" onClick="{{ v.pick }}">{{ v.name }}</button></sc-for>
       </div>
     </div>
     <div class="split" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--tarp);border-radius:24px;padding:clamp(20px,4vw,48px)">
@@ -419,10 +489,13 @@ a{color:inherit}
         <span class="mono" style="font-size:10px;color:#C9D5FF">{{ scr.kind }}</span>
         <p style="margin:0;font:700 clamp(22px,2.4vw,28px)/1.2 var(--font-display);letter-spacing:-0.02em">{{ scr.head }}</p>
         <sc-if value="{{ scr.hasPins }}" hint-placeholder-val="{{ true }}">
-          <div style="background:#fff;color:var(--ink);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px">
-            <span class="mono" style="font-size:10px;color:var(--muted)">{{ pinSel.id }}: {{ pinSel.fix }}</span>
-            <span style="font:600 17px/1.3 var(--font-display)">{{ pinSel.t }}</span>
-            <span class="p" style="font-size:14px">{{ pinSel.d }}</span>
+          <div style="background:#fff;color:var(--ink);border-radius:16px;padding:6px 18px;display:flex;flex-direction:column">
+            <sc-for list="{{ pinList }}" as="p" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:12px 0;border-top:{{ p.bt }}">
+                <span style="width:24px;height:24px;border-radius:50%;background:#F5A524;display:grid;place-items:center;font:700 11px/1 var(--font-mono)">{{ p.id }}</span>
+                <span style="display:flex;flex-direction:column;gap:3px"><span style="font:600 15px/1.3 var(--font-display)">{{ p.t }} <span class="mono" style="font-size:10px;color:var(--muted);font-weight:500">{{ p.fix }}</span></span><span style="font:400 13px/1.45 var(--font-sans);color:var(--ink2)">{{ p.d }}</span></span>
+              </div>
+            </sc-for>
           </div>
         </sc-if>
         <sc-if value="{{ scr.noPins }}" hint-placeholder-val="{{ false }}">
@@ -430,18 +503,18 @@ a{color:inherit}
         </sc-if>
       </div>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">3.1</span>Redesign frames are Parthiv’s Figma exports, unedited. The two-up card is also proposed for search results; no separate screen was drawn.</span><span class="k">Interactive, designed</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">3.1</span>Parthiv’s Figma frames. The search screen reuses the four listings from the OLX search in 1.1 (Dehradun, Sept 2026).</span><span class="k">Designed</span></figcaption>
   </figure>
 </section>
 
 <section id="scale" data-nav="scale" class="sec">
   <div class="head">
     <h2 class="h2">By our scoring, the chat fix lifts almost a third of the load, while buying barely moves</h2>
-    <p class="lede">Each step was scored for memory load and averaged across participants, then scored again on the redesigned flow. The weights show where it got lighter, and where it didn’t.</p>
+    <p class="lede">The team scored each step for memory load (0 to 5), averaged across participants, then scored the redesigned flow the same way.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
     <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:12px">
-      <h3 class="ftitle">The memory scale</h3>
+      <h3 class="ftitle">Memory load per step</h3>
       <div role="group" aria-label="Choose a task" style="display:flex;gap:4px;padding:4px;background:var(--card);border-radius:999px;flex-wrap:wrap">
         <sc-for list="{{ taskTabs }}" as="v" hint-placeholder-count="2"><button type="button" class="seg" aria-pressed="{{ v.sel }}" onClick="{{ v.pick }}">{{ v.name }}</button></sc-for>
       </div>
@@ -452,53 +525,19 @@ a{color:inherit}
         <span style="display:inline-flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:var(--brass-l);box-shadow:inset 0 0 0 1.5px var(--brass)"></span>Redesign</span>
         <span style="display:inline-flex;gap:8px;align-items:center"><span style="width:14px;height:3px;background:var(--marigold)"></span>Step changed</span>
       </div>
-      <div class="hscroll">
-        <div style="display:grid;grid-template-columns:repeat({{ scaleCols }},minmax(0,1fr));gap:6px;align-items:end">
-          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="7">
-            <div style="display:flex;flex-direction:column;align-items:stretch;gap:0">
-              <div style="height:200px;display:flex;align-items:flex-end;justify-content:center;gap:6px;border-bottom:4px solid var(--brass)">
-                <sc-for list="{{ s.cols }}" as="c" hint-placeholder-count="2">
-                  <div style="width:40%;max-width:46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%">
-                    <span class="tnum" style="font:700 13px/1 var(--font-display);color:{{ c.numC }}">{{ c.v }}</span>
-                    <sc-if value="{{ c.isEmpty }}" hint-placeholder-val="{{ false }}"><span style="width:100%;height:{{ c.emptyH }};border:1.5px dashed #A9AEB6;border-bottom:0;border-radius:5px 5px 0 0;box-sizing:border-box"></span></sc-if>
-                    <sc-for list="{{ c.blocks }}" as="b" hint-placeholder-count="3"><span class="wt" style="width:{{ b.w }};height:{{ b.h }};background:{{ c.bg }};box-shadow:{{ c.edge }};margin-top:6px"></span></sc-for>
-                  </div>
-                </sc-for>
-              </div>
-              <span style="height:3px;background:{{ s.mark }};margin-top:6px"></span>
-              <span style="font:600 13px/1.25 var(--font-sans);text-align:center;padding:8px 2px 0;color:var(--ink)">{{ s.name }}</span>
-            </div>
-          </sc-for>
-        </div>
-      </div>
-      <!-- the balance: total load, OLX today against the redesign -->
-      <div style="margin-top:40px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center">
-        <div style="position:relative;width:min(560px,100%);height:190px">
-          <div class="beam" style="position:absolute;left:8%;right:8%;top:40px;height:8px;background:var(--brass-d);border-radius:4px;transform:rotate({{ beamDeg }});transform-origin:50% 50%">
-            <div class="pan" style="position:absolute;left:0;top:4px;width:0;transform:rotate({{ panDeg }});transform-origin:0 0">
-              <div style="position:absolute;left:-1px;top:0;width:2px;height:46px;background:var(--brass)"></div>
-              <div style="position:absolute;left:-70px;top:46px;width:140px;display:flex;flex-direction:column;align-items:center;gap:6px">
-                <span style="width:100%;height:10px;border-radius:0 0 70px 70px;background:var(--brass)"></span>
-                <span class="tnum" style="font:800 30px/1 var(--font-display);letter-spacing:-0.03em">{{ totBefore }}</span>
-                <span class="mono" style="font-size:10px;color:var(--muted)">OLX today</span>
-              </div>
-            </div>
-            <div class="pan" style="position:absolute;right:0;top:4px;width:0;transform:rotate({{ panDeg }});transform-origin:0 0">
-              <div style="position:absolute;left:-1px;top:0;width:2px;height:46px;background:var(--brass)"></div>
-              <div style="position:absolute;left:-70px;top:46px;width:140px;display:flex;flex-direction:column;align-items:center;gap:6px">
-                <span style="width:100%;height:10px;border-radius:0 0 70px 70px;background:var(--brass)"></span>
-                <span class="tnum" style="font:800 30px/1 var(--font-display);letter-spacing:-0.03em">{{ totAfter }}</span>
-                <span class="mono" style="font-size:10px;color:var(--muted)">Redesign</span>
-              </div>
-            </div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="7">
+          <div style="display:grid;grid-template-columns:minmax(104px,180px) minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)">
+            <span style="font:600 13px/1.25 var(--font-sans);color:var(--ink)">{{ s.name }}<span aria-hidden="true" style="display:block;width:24px;height:3px;background:{{ s.mark }};margin-top:6px"></span></span>
+            <span style="display:flex;flex-direction:column;gap:5px">
+              <sc-for list="{{ s.cols }}" as="c" hint-placeholder-count="2"><span style="display:flex;align-items:center;gap:8px"><span style="height:14px;width:{{ c.wpc }};background:{{ c.bg }};box-shadow:{{ c.edge }};border-radius:3px"></span><span class="tnum" style="font:700 12px/1 var(--font-display);color:{{ c.numC }}">{{ c.v }}</span></span></sc-for>
+            </span>
           </div>
-          <div aria-hidden="true" style="position:absolute;left:50%;top:44px;width:0;height:0;margin-left:-18px;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:120px solid var(--sunken)"></div>
-          <div aria-hidden="true" style="position:absolute;left:50%;top:32px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--brass-d)"></div>
-        </div>
-        <p aria-live="polite" style="margin:8px 0 0;font:500 17px/1.45 var(--font-display);text-align:center;max-width:560px;text-wrap:balance">{{ scaleNote }}</p>
+        </sc-for>
       </div>
+      <p aria-live="polite" style="margin:20px 0 0;font:500 17px/1.45 var(--font-display);text-wrap:balance">{{ scaleNote }}</p>
     </div>
-    <figcaption class="cap"><span class="l"><span class="n">3.2</span>Weight height = average memory-load score per step (0 to 5); the balance holds the totals. Team-scored, 5 participants. Redesign scored on the proposed flow, not in a second test.</span><span class="k">Interactive, scored</span></figcaption>
+    <figcaption class="cap"><span class="l"><span class="n">3.2</span>Team-scored, 5 participants. The redesign was scored on paper, not re-tested.</span><span class="k">Scored</span></figcaption>
   </figure>
   <div class="w880" style="background:var(--chalk);color:#fff;border-radius:24px;padding:clamp(28px,4vw,44px);position:relative;overflow:hidden">
     <p style="position:relative;margin:0;font:600 clamp(20px,2.2vw,27px)/1.35 var(--font-display);letter-spacing:-0.02em;max-width:660px;text-wrap:balance">Comparing got easier, but the two heaviest steps in buying, asking the seller questions and making an offer, weren’t touched. <span style="color:var(--marigold)">That’s where the next round goes.</span></p>
@@ -511,22 +550,25 @@ a{color:inherit}
     <p class="lede">In October 2026 the OLX app stopped mixing every buyer into one stream and grouped selling chats under each listing, the idea behind Fix 03. We had no link to OLX.</p>
   </div>
   <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
-    <h3 class="ftitle" style="margin-bottom:12px">Same counter, different shelf</h3>
-    <div class="split" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+    <h3 class="ftitle" style="margin-bottom:12px">OLX’s version and ours</h3>
+    <div class="split pm-2up" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
       <div style="background:var(--card);border-radius:24px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;align-items:center;gap:20px;position:relative">
         <span style="align-self:stretch;display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font:700 20px/1.2 var(--font-display);letter-spacing:-0.02em">OLX, shipped</span><span class="mono tnum" style="font-size:10px;color:var(--muted)">October 2026</span></span>
         <div style="position:relative;width:100%;max-width:260px">
           <div class="bezel"><img src="assets/v3/a0fa84466809.webp" alt="The OLX app's selling chats today: one row for the listing OnePlus Buds 3, ₹3,000, 2 Leads, instead of a list of every buyer"></div>
           <span aria-hidden="true" class="stampx" style="position:absolute;right:-22px;top:38%;background:rgba(255,255,255,.9)">Shipped</span>
         </div>
-        <span class="p" style="font-size:14px;text-align:center;max-width:300px">One listing per row: thumbnail, price and “2 Leads”. Tap it to reach that item’s buyers.</span>
+        <span class="p pm-hide" style="font-size:14px;text-align:center;max-width:300px">One listing per row: thumbnail, price and “2 Leads”. Tap it to reach that item’s buyers.</span>
       </div>
       <div style="background:var(--tarp);border-radius:24px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;align-items:center;gap:20px;color:#fff">
         <span style="align-self:stretch;display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font:700 20px/1.2 var(--font-display);letter-spacing:-0.02em">Our proposal</span><span class="mono tnum" style="font-size:10px;color:#C9D5FF">September 2026</span></span>
-        <div class="art" style="width:100%;max-width:360px"><img src="assets/v3/28ce26df260e.webp" alt="Our redesign: four listings as two-up square cards with photo counts, prices, names, response counts and an unread badge"></div>
-        <span style="font:400 14px/1.6 var(--font-sans);color:#DCE4FF;text-align:center;max-width:320px">Square two-up cards, so more listings fit in one glance and sit side by side for comparing.</span>
+        <div class="art" style="width:100%;max-width:360px"><img src="assets/v3/46930a65230c.webp" alt="Our redesign: four listings as two-up square cards with photo counts, prices, names, response counts and an unread badge"></div>
+        <span class="pm-hide" style="font:400 14px/1.6 var(--font-sans);color:#DCE4FF;text-align:center;max-width:320px">Square two-up cards, so more listings fit in one glance and sit side by side for comparing.</span>
       </div>
     </div>
+    <div class="{{ pmc.ship }}" style="gap:10px">
+    <button type="button" class="pmbtn" aria-expanded="{{ pmx.ship }}" onClick="{{ pmb.ship }}"><span>What matches, and what OLX left out</span><span class="pmi" aria-hidden="true">+</span></button>
+    <div class="pmbody">
     <div style="display:flex;flex-direction:column;border-top:2px solid var(--ink);margin-top:20px">
       <sc-for list="{{ shipCmp }}" as="c" hint-placeholder-count="4">
         <div class="lrow" style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)">
@@ -535,16 +577,47 @@ a{color:inherit}
         </div>
       </sc-for>
     </div>
+    </div>
+    </div>
     <figcaption class="cap"><span class="l"><span class="n">3.3</span>Left: OLX app, screenshot by Parthiv, November 2026. Right: Parthiv’s Figma frame. A coincidence, not a hand-off.</span><span class="k">Observed and designed</span></figcaption>
+  </figure>
+</section>
+
+<!-- ACCESSIBILITY: the weights-and-measures inspector stamps our scale -->
+<section id="inspect" data-nav="inspect" class="sec">
+  <div class="head">
+    <h2 class="h2">Both redesign screens pass WCAG 2.2 AA for contrast and target size</h2>
+    <p class="lede">I checked the two screens in 3.1 in Figma. Every target is at least 48 dp.</p>
+  </div>
+  <figure class="w1040" style="margin:0 auto;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;flex-direction:column;gap:40px">
+      <div class="slip seals {{ pmd.slip }}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:6px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font:800 24px/1.1 var(--font-display);letter-spacing:-0.02em">Accessibility check</span>
+            <span style="font:400 13px/1.4 var(--font-sans);color:var(--ink2)">Two redesign screens, WCAG 2.2 AA</span>
+          </div>
+          <span class="stampx" style="font-size:18px;border-width:3px;padding:6px 10px;transform:rotate(-8deg);flex:none;color:#1F6B3A;border-color:#1F6B3A">Passed</span>
+        </div>
+        <div class="seal"><span class="sm" aria-hidden="true"><span class="tnum">7.6 : 1</span></span><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:600 15px/1.3 var(--font-sans)">Listing names, counts and message previews</span><span class="pmx" style="font:400 13px/1.5 var(--font-sans);color:var(--ink2)">Dark grey on white, well past the 4.5 : 1 line.</span><span class="sr">7.6 : 1</span></span></div>
+        <div class="seal"><span class="sm" aria-hidden="true"><span class="tnum">6.0 : 1</span></span><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:600 15px/1.3 var(--font-sans)">Times, and the pin when it’s off</span><span class="pmx" style="font:400 13px/1.5 var(--font-sans);color:var(--ink2)">An icon only needs 3 : 1. Filled when pinned, outlined when not, so colour never carries it alone.</span><span class="sr">6.0 : 1</span></span></div>
+        <div class="seal"><span class="sm" aria-hidden="true"><span class="tnum">5.4 : 1</span></span><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:600 15px/1.3 var(--font-sans)">The lowest text on either screen</span><span class="pmx" style="font:400 13px/1.5 var(--font-sans);color:var(--ink2)">White initials on the green avatar. Prices and names sit near 18 : 1.</span><span class="sr">5.4 : 1</span></span></div>
+        <div class="seal"><span class="sm" aria-hidden="true"><span class="tnum">48 dp</span></span><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:600 15px/1.3 var(--font-sans)">Call, on every buyer row</span><span class="pmx" style="font:400 13px/1.5 var(--font-sans);color:var(--ink2)">108 by 48 dp, with the phone icon and the word.</span><span class="sr">48 dp</span></span></div>
+        <div class="seal"><span class="sm" aria-hidden="true"><span class="tnum">48 dp</span></span><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:600 15px/1.3 var(--font-sans)">The pin and the back arrow</span><span class="pmx" style="font:400 13px/1.5 var(--font-sans);color:var(--ink2)">Every icon sits in a 48 dp target, so a thumb finds it first time.</span><span class="sr">48 dp</span></span></div>
+        <div class="seal"><span class="sm" aria-hidden="true"><span class="tnum">1 line</span></span><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:600 15px/1.3 var(--font-sans)">Photo count on each card</span><span class="pmx" style="font:400 13px/1.5 var(--font-sans);color:var(--ink2)">A camera icon and “1/6” stay on one line in their own dark pill, readable over any photo.</span><span class="sr">1 line</span></span></div>
+        <button type="button" class="pmbtn" aria-expanded="{{ pmx.slip }}" onClick="{{ pmb.slip }}"><span>What each seal measures</span><span class="pmi" aria-hidden="true">+</span></button>
+      </div>
+    </div>
+    <figcaption class="cap"><span class="l"><span class="n">3.4</span>Contrast computed from the Figma layer colours; sizes on a 412 dp frame.</span><span class="k">Audit, measured</span></figcaption>
   </figure>
 </section>
 
 <!-- RECEIPT BAND: white, torn edge -->
 <section id="receiptband" data-nav="receiptband" aria-label="Receipt" style="margin:128px calc(-1 * clamp(20px,5vw,80px)) 0;position:relative;background:#FFFFFF;color:var(--ink);text-align:center;scroll-margin-top:72px">
   <div style="max-width:780px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 88px;display:flex;flex-direction:column;align-items:center;gap:16px">
-    <span class="mono" style="color:var(--muted)">Receipt: Reflect</span>
-    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em;text-wrap:balance">Read the fine print before you shake hands.</p>
-    <p class="lede">What we watched, what we scored ourselves, and what is still a guess.</p>
+    <span class="mono" style="color:var(--muted)">Reflection</span>
+    <p style="margin:0;font:800 clamp(44px,6.4vw,84px)/0.98 var(--font-display);letter-spacing:-0.05em;text-wrap:balance">What we know, and what’s still a guess.</p>
+    <p class="lede">What we watched, what we scored ourselves, and what still needs testing.</p>
   </div>
   <svg aria-hidden="true" viewBox="0 0 1200 24" preserveAspectRatio="none" style="position:absolute;left:0;bottom:-23px;width:100%;height:24px;display:block"><path d="M0 0 L1200 0 L1200 0 L1185 24 L1170 0 L1155 24 L1140 0 L1125 24 L1110 0 L1095 24 L1080 0 L1065 24 L1050 0 L1035 24 L1020 0 L1005 24 L990 0 L975 24 L960 0 L945 24 L930 0 L915 24 L900 0 L885 24 L870 0 L855 24 L840 0 L825 24 L810 0 L795 24 L780 0 L765 24 L750 0 L735 24 L720 0 L705 24 L690 0 L675 24 L660 0 L645 24 L630 0 L615 24 L600 0 L585 24 L570 0 L555 24 L540 0 L525 24 L510 0 L495 24 L480 0 L465 24 L450 0 L435 24 L420 0 L405 24 L390 0 L375 24 L360 0 L345 24 L330 0 L315 24 L300 0 L285 24 L270 0 L255 24 L240 0 L225 24 L210 0 L195 24 L180 0 L165 24 L150 0 L135 24 L120 0 L105 24 L90 0 L75 24 L60 0 L45 24 L30 0 L15 24 L0 0 Z" fill="#FFFFFF"></path></svg>
 </section>
@@ -555,13 +628,13 @@ a{color:inherit}
     <p class="lede">Every line of the case study, itemised by how sure we can be of it.</p>
   </div>
   <figure class="w880" style="margin:0 auto;display:flex;flex-direction:column;gap:10px;max-width:560px">
-    <div style="background:#fff;padding:32px 28px 40px;position:relative;box-shadow:0 1px 2px rgba(20,23,28,.06)">
+    <div class="{{ pmd.receipt }}" style="background:#fff;padding:32px 28px 40px;position:relative;box-shadow:0 1px 2px rgba(20,23,28,.06)">
       <div style="text-align:center;display:flex;flex-direction:column;gap:6px;padding-bottom:16px;border-bottom:1px dashed var(--ink)">
         <span style="font:800 20px/1 var(--font-display);letter-spacing:-0.02em">OLX usability study</span>
         <span class="mono tnum" style="font-size:10px;color:var(--muted)">September 2026, 5 participants</span>
       </div>
       <sc-for list="{{ receipt }}" as="r" hint-placeholder-count="8">
-        <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px dotted #B9BEC6">
+        <div class="pmx" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px dotted #B9BEC6">
           <span style="font:400 14px/1.45 var(--font-sans);color:var(--ink)">{{ r.t }}</span>
           <span class="mono" style="font-size:10px;font-weight:700;color:{{ r.c }}">{{ r.k }}</span>
         </div>
@@ -570,6 +643,7 @@ a{color:inherit}
         <span style="font:700 15px/1.4 var(--font-display)">Still owed</span>
         <span style="font:600 14px/1.4 var(--font-sans);text-align:right">A second test on the redesign</span>
       </div>
+      <button type="button" class="pmbtn" aria-expanded="{{ pmx.receipt }}" onClick="{{ pmb.receipt }}"><span>Every line, itemised</span><span class="pmi" aria-hidden="true">+</span></button>
     </div>
     <figcaption class="cap"><span class="l"><span class="n">4.0</span>Labels: observed in sessions, tallied or scored by the team, inferred by us, designed, or seen in OLX’s app.</span><span class="k">Evidence audit</span></figcaption>
   </figure>
@@ -577,17 +651,18 @@ a{color:inherit}
 
 <section id="nextround" data-nav="nextround" class="sec">
   <div class="head">
-    <h2 class="h2">What I’d put on the counter next</h2>
+    <h2 class="h2">What I’d do next</h2>
     <p class="lede">In order: the first item could change the rest.</p>
   </div>
-  <div class="w880" style="display:flex;flex-direction:column;border-top:2px solid var(--ink)">
+  <div class="w880 {{ pmd.next }}" style="display:flex;flex-direction:column;border-top:2px solid var(--ink)">
     <sc-for list="{{ nextList }}" as="n" hint-placeholder-count="4">
       <div class="split" style="display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)">
         <span class="mono tnum" style="color:var(--ink);font-weight:700">{{ n.slot }}</span>
         <span style="font:600 17px/1.3 var(--font-display);letter-spacing:-0.01em">{{ n.t }}</span>
-        <span class="p" style="font-size:14px">{{ n.d }}</span>
+        <span class="p pmx" style="font-size:14px">{{ n.d }}</span>
       </div>
     </sc-for>
+    <button type="button" class="pmbtn" aria-expanded="{{ pmx.next }}" onClick="{{ pmb.next }}"><span>What each one would test</span><span class="pmi" aria-hidden="true">+</span></button>
   </div>
 </section>
 
@@ -609,15 +684,6 @@ a{color:inherit}
 <footer style="margin-top:128px;background:var(--chalk);color:var(--chalktx);position:relative;overflow:hidden">
   <div style="max-width:1280px;margin:0 auto;padding:112px clamp(20px,5vw,80px) 32px;display:flex;flex-direction:column;gap:104px">
     <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">
-      <span style="font:500 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--chalkmu)">Sauda pakka: the deal is done</span>
-      <div aria-hidden="true" style="position:relative;margin:8px 0 12px">
-        <div class="vtag" style="--hole:var(--chalk);width:190px;text-align:left;display:flex;flex-direction:column;gap:2px;transform:rotate(-4deg)">
-          <span class="tnum struck" style="font:600 14px/1.3 var(--font-display);color:#5B5236">₹18,000</span>
-          <span class="tnum" style="font:800 32px/1.05 var(--font-display);letter-spacing:-0.03em;color:var(--ink)">₹16,500</span>
-          <span style="font:400 13px/1.35 var(--font-sans);color:#3A3626;margin-top:6px">Agreed in chat, kept on screen</span>
-        </div>
-        <span class="stampx" style="position:absolute;right:-44px;bottom:-14px;font-size:24px">Sold</span>
-      </div>
       <p style="margin:0;font:700 clamp(36px,5vw,60px)/1.04 var(--font-display);letter-spacing:-0.04em;text-wrap:balance;max-width:800px;color:#fff">A good stall never asks you to remember the price. <span style="color:var(--marigold)">Neither should the app.</span></p>
       <p style="font:400 13px/1.5 var(--font-sans);color:var(--chalkmu);max-width:540px;margin:0">A three-week usability study and redesign by Parthiv Nair with Shreya Upreti, Dipesh Ganchhaki and Aditi Khanna, September 2026. Not affiliated with OLX; OLX screens shown as tested.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
@@ -636,7 +702,7 @@ a{color:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":14200}}'>
 class Component extends DCLogic {
-  state = { active: 'overview', railOn: false, prog: 0, wpin: 'W1', view: 1, spin: 'A', task: 1 };
+  state = { active: 'overview', railOn: false, prog: 0, wpin: 'W1', view: 1, spin: 'A', task: 2, pm: {} };
 
   componentDidMount() {
     this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -671,10 +737,10 @@ class Component extends DCLogic {
     // ---- rail: the asking price haggles from ₹18,000 down to ₹16,500 (the T3 scenario) as you read
     const groups = [
       ['overview', 'Overview'],
-      ['h', 'Browse'], ['method', 'Five users'], ['swipe', 'One swipe later'], ['trust', 'Weighing a seller'],
-      ['h', 'Haggle'], ['weights', 'Four weights'],
-      ['h', 'Counter'], ['fixes', 'Five fixes'], ['screens', 'Chats by listing'], ['scale', 'The memory scale'], ['shipped', 'OLX shipped one'],
-      ['h', 'Receipt'], ['receipt', 'The fine print'], ['nextround', 'Next round']
+      ['h', 'Research'], ['method', 'Five users'], ['swipe', 'One swipe later'], ['trust', 'Weighing a seller'],
+      ['h', 'Define'], ['weights', 'Four findings'],
+      ['h', 'Design'], ['fixes', 'Five fixes'], ['screens', 'Chats by listing'], ['scale', 'Memory load'], ['shipped', 'OLX shipped one'], ['inspect', 'Accessibility check'],
+      ['h', 'Reflection'], ['receipt', 'Evidence'], ['nextround', 'Next steps']
     ];
     const bandMap = { browse: 'method', haggle: 'weights', counter: 'fixes', receiptband: 'receipt' };
     const act = bandMap[st.active] || st.active;
@@ -759,27 +825,32 @@ class Component extends DCLogic {
 
     // ---- 3.0 the ledger
     const fixes = [
-      ['Fix 01', 'Two-up listing cards', 'W4', 'Comparing means remembering', 'Two listings share one glance, so price and photos are compared by looking, not recalled.', 'Working memory, recognition over recall'],
-      ['Fix 02', 'Photo count on the image', 'Trust', 'Weighing a seller', '“1/6” tells buyers how much the seller has shown before they commit. More photos read as more trust in testing.', 'Recognition, social proof'],
-      ['Fix 03', 'Selling chats filed by listing', 'W1', 'Chats aren’t filed by listing', 'Pick the chair, see only the chair’s three buyers. Sellers with 30 to 40 listings stop sorting in their head.', 'Miller’s law, chunking'],
-      ['Fix 04', 'Last offer on every row', 'W2', 'Offers hide inside threads', '“Offered ₹1,000”, “No offer yet”, “Offered ₹2,800”: the deal so far, without opening a thread.', 'Recognition over recall'],
-      ['Fix 05', 'A visible pin', 'W3', '“Mark important” behind ⋮', 'The pin moves out of the menu onto each row: one tap to flag a serious buyer.', 'Fitts’s law, frequency of use']
-    ].map(([id, t, w, wt, d, s], i, a) => ({ id, t, w, wt, d, s, bb: i === a.length - 1 ? '0' : '1px solid #D8DCE2' }));
+      ['Fix 01', 'Two-up listing cards', 'W4', 'Comparing means remembering', 'Two listings share one glance, so price and photos are compared by looking, not recalled.', ''],
+      ['Fix 02', 'Photo count on the image', 'Trust', 'Weighing a seller', '“1/6” tells buyers how much the seller has shown before they commit. More photos read as more trust in testing.', ''],
+      ['Fix 03', 'Selling chats filed by listing', 'W1', 'Chats aren’t filed by listing', 'Pick the chair, see only the chair’s three buyers. Sellers with many listings stop sorting chats in their head.', ''],
+      ['Fix 04', 'Last offer on every row', 'W2', 'Offers hide inside threads', '“Offered ₹1,000”, “No offer yet”, “Offered ₹2,800”: the deal so far, without opening a thread.', ''],
+      ['Fix 05', 'A visible pin', 'W3', '“Mark important” behind ⋮', 'The pin moves out of the menu onto each row: one tap to flag a serious buyer.', '']
+    ].map(([id, t, w, wt, d, s], i) => { const fl = (st.lflips || []).indexOf(i) >= 0; return { id, t, w, wt, d, s, delay: (-i * 1.3).toFixed(1) + 's', on: fl ? 'true' : 'false', cls: 'ltag' + (fl ? ' fl' : ''), aria: id + ', ' + t + ', lifts ' + w + ': ' + wt + '. ' + d + ' ' + s, flip: () => { const cur = this.state.lflips || []; this.setState({ lflips: cur.indexOf(i) >= 0 ? cur.filter(x => x !== i) : cur.concat([i]) }); } }; });
 
     // ---- 3.1 screens
     const viewData = [
       { name: 'OLX today', img: 'assets/v3/c3de66572129.webp', w: 'min(100%,300px)', rad: '13px', kind: 'OLX app as tested, Sept 2026', head: 'One stream for every listing, offers inside the threads.', alt: 'OLX selling chats today: chats about different listings mixed in one list, the Mark important option inside a three-dot menu', note: 'To find who offered what for the chair, a seller scans names, opens Raj’s and Deepak’s threads, and remembers both numbers. Switch to the redesign.', pins: [] },
-      { name: 'Redesign: listings', img: 'assets/v3/28ce26df260e.webp', w: 'min(100%,400px)', rad: '13px', kind: 'Redesign, step 1 of 2', head: 'Start from what you’re selling.', alt: 'Redesign: a seller’s four listings as two-up cards with photo counts, prices, names and response counts', pins: [
-        ['A', 44, 7, 'Photo count on the image', 'How many photos the seller shared, visible before anyone opens the ad.', 'Fix 02'],
-        ['B', 12, 34.5, 'Price and name first', 'Two cards side by side compare at a glance: the price is the biggest thing on each.', 'Fix 01'],
-        ['C', 17, 46, 'Responses per listing', '“3 responses” tells the seller where the conversations are before opening any.', 'Fix 03'],
-        ['D', 44.5, 46, 'Unread count on the card', 'Two unread messages for the chair, without a separate inbox.', 'Fix 03']
+      { name: 'Redesign: listings', img: 'assets/v3/46930a65230c.webp', w: 'min(100%,400px)', rad: '13px', kind: 'Redesign, step 1 of 2', head: 'Start from what you’re selling.', alt: 'Redesign: a seller’s four listings as two-up cards with photo counts, prices, names and response counts', pins: [
+        ['A', 31.5, 18.2, 'Photo count on the image', 'How many photos the seller shared, visible before anyone opens the ad.', 'Fix 02'],
+        ['B', 26.7, 42.4, 'Price and name first', 'Two cards side by side compare at a glance: the price is the biggest thing on each.', 'Fix 01'],
+        ['C', 30.1, 52.7, 'Responses per listing', '“3 responses” tells the seller where the conversations are before opening any.', 'Fix 03'],
+        ['D', 48.6, 50.4, '“2 new” on the card', 'New messages are counted and labelled on the listing they belong to, without a separate inbox.', 'Fix 03']
       ] },
-      { name: 'Redesign: one listing', img: 'assets/v3/6a143a52d47a.webp', w: 'min(100%,460px)', rad: '13px', kind: 'Redesign, step 2 of 2', head: 'Only the chair’s buyers, each with their last offer.', alt: 'Redesign: chats for the black net office chair, three buyers with last-offer labels and pins', pins: [
-        ['A', 36, 20, 'The listing stays in the header', 'Price and response count stay in view, so every number below has its reference.', 'Fix 03'],
-        ['B', 30, 45.5, 'Last offer on each row', '“Offered ₹1,000”: the state of the haggle without opening the thread.', 'Fix 04'],
-        ['C', 28.5, 69.5, '“No offer yet” is shown, not left blank', 'An empty state that still tells the seller something.', 'Fix 04'],
-        ['D', 92.5, 33, 'Pin beside the time', 'Filled for a serious buyer, outlined for the rest: one tap, no menu.', 'Fix 05']
+      { name: 'Redesign: one listing', img: 'assets/v3/f82fb9e82966.webp', w: 'min(100%,400px)', rad: '13px', kind: 'Redesign, step 2 of 2', head: 'Only the chair’s buyers, each with their last offer.', alt: 'Redesign: chats for the black net office chair, three buyers with last-offer labels and pins', pins: [
+        ['A', 27.7, 9.7, 'The listing stays in the header', 'Price and response count stay in view, so every number below has its reference.', 'Fix 03'],
+        ['B', 51.9, 40.4, 'Last offer on each row', '“Offered ₹1,000”: the state of the haggle without opening the thread.', 'Fix 04'],
+        ['C', 48.5, 66.1, '“No offer yet” is shown, not left blank', 'An empty state that still tells the seller something.', 'Fix 04'],
+        ['D', 90.3, 33.8, 'Pin beside the time', 'Filled for a serious buyer, outlined for the rest: one tap in a 48 dp target, no menu.', 'Fix 05']
+      ] },
+      { name: 'Redesign: search', img: 'assets/v3/3146ad1395cc.webp', w: 'min(100%,400px)', rad: '13px', kind: 'Redesign, buyer side', head: 'The same card in search, so two phones sit side by side.', alt: 'Redesign: search results for mobile phones near Dehradun as two-up cards: Realme Narzo 80 Pro 5G at ₹18,500, Samsung A17 5G at ₹24,000, Oppo A58 at ₹9,000 and OnePlus Nord CE 3 Lite at ₹11,000, each with a photo, place and date', pins: [
+        ['A', 50, 41.8, 'Two prices in one line of sight', '₹18,500 next to ₹24,000: compared by looking, not by remembering the last screen.', 'Fix 01'],
+        ['B', 39, 52.6, 'Place and date under the name', 'The two details OLX’s own row shows are kept, so nothing is lost by halving the width.', 'Fix 01'],
+        ['C', 46, 72, 'Square photos', 'Each listing’s first photo, cropped square, so the four cards line up row by row.', 'Fix 01']
       ] }
     ];
     const vd = viewData[st.view];
@@ -790,7 +861,13 @@ class Component extends DCLogic {
     });
     const ps = vd.pins.find(p => p[0] === st.spin) || vd.pins[0] || ['', 0, 0, '', '', ''];
     const pinSel = { id: ps[0], t: ps[3], d: ps[4], fix: ps[5] };
+    const pinList = vd.pins.map(([id, x, y, t, d, fix], i) => ({ id, t, d, fix, bt: i ? '1px solid #E6E8EC' : '0' }));
     const scr = Object.assign({}, vd, { hasPins: vd.pins.length > 0, noPins: vd.pins.length === 0 });
+
+    // ---- phone reading mode: Read more toggles
+    const pmc = {}, pmb = {}, pmx = {};
+    const pmd = {};
+    ['intro', 'lens', 'minor', 'ship', 'ledger', 'slip', 'receipt', 'next'].forEach(k => { const on = !!(st.pm && st.pm[k]); pmc[k] = on ? 'pmore open' : 'pmore'; pmd[k] = on ? 'pmd open' : 'pmd'; pmx[k] = on ? 'true' : 'false'; pmb[k] = () => this.setState({ pm: Object.assign({}, this.state.pm, { [k]: !on }) }); });
 
     // ---- 3.2 the memory scale (FigJam totals: T1 16.7 to 15.5, T2 8 to 5.5)
     const taskSteps = [
@@ -804,9 +881,9 @@ class Component extends DCLogic {
       return out.reverse();
     };
     const col = (v, before) => {
-      if (v === null) return { v: '–', numC: '#8A9099', blocks: [], isEmpty: false, emptyH: '0', bg: 'transparent', edge: 'none' };
-      if (v === 0) return { v: '0', numC: '#14171C', blocks: [], isEmpty: true, emptyH: '14px', bg: 'transparent', edge: 'none' };
-      return { v: String(v), numC: '#14171C', blocks: blocksFor(v), isEmpty: false, emptyH: '0', bg: before ? '#7E5A0E' : '#F0D78E', edge: before ? 'none' : 'inset 0 0 0 1.5px #B8861F' };
+      if (v === null) return { v: '–', numC: '#8A9099', blocks: [], isEmpty: false, emptyH: '0', bg: 'transparent', edge: 'none', wpc: '0%' };
+      if (v === 0) return { v: '0', numC: '#14171C', blocks: [], isEmpty: true, emptyH: '14px', bg: 'transparent', edge: 'none', wpc: '0%' };
+      return { v: String(v), numC: '#14171C', blocks: blocksFor(v), isEmpty: false, emptyH: '0', bg: before ? '#7E5A0E' : '#F0D78E', edge: before ? 'none' : 'inset 0 0 0 1.5px #B8861F', wpc: (Math.min(5, v) / 5 * 78).toFixed(1) + '%' };
     };
     const ts = taskSteps[st.task === 1 ? 0 : 1];
     const steps = ts.map(([name, b, a, ch]) => ({ name, mark: ch ? '#F5A524' : 'transparent', cols: [col(b, true), col(a, false)] }));
@@ -814,7 +891,7 @@ class Component extends DCLogic {
     const tb = sum(ts.map(s => s[1])), ta = sum(ts.map(s => s[2]));
     const pct = Math.round((tb - ta) / tb * 100);
     const deg = -Math.min(14, (tb - ta) * 2.2);
-    const taskTabs = [['Buying: find a phone', 1], ['Selling: manage chats', 2]].map(([name, n]) => ({ name, sel: st.task === n ? 'true' : 'false', pick: () => this.setState({ task: n }) }));
+    const taskTabs = [['Selling: manage chats', 2], ['Buying: find a phone', 1]].map(([name, n]) => ({ name, sel: st.task === n ? 'true' : 'false', pick: () => this.setState({ task: n }) }));
     const scaleNote = st.task === 1
       ? 'Buying: 16.7 to 15.5, about 7% lighter. Only the comparing steps changed; inquiry and the offer still weigh the most.'
       : 'Selling chats: 8 to 5.5, about 31% lighter. A new step that costs nothing makes the heaviest one nearly free.';
@@ -850,10 +927,10 @@ class Component extends DCLogic {
     return {
       railVisible: st.railOn,
       price: done ? '₹16,500' : fmt(cur), prevPrice: prev ? fmt(prev) : '', prevVis: prev ? 'visible' : 'hidden',
-      dealLabel: done ? 'Sauda pakka' : 'Still haggling', dealColor: done ? '#B3261E' : '#5B5236',
+      dealLabel: done ? 'End' : 'Reading', dealColor: done ? '#B3261E' : '#5B5236',
       toc, tasks, lens, recall, sellers, signals, wpins, wrows, minor, bandTags, fixes,
-      views, scr, spins, pinSel,
-      taskTabs, steps, scaleCols: String(ts.length), totBefore: String(tb), totAfter: String(ta),
+      views, scr, spins, pinSel, pinList,
+      pmc, pmd, pmb, pmx, taskTabs, steps, scaleCols: String(ts.length), totBefore: String(tb), totAfter: String(ta),
       beamDeg: deg + 'deg', panDeg: (-deg) + 'deg', scaleNote,
       receipt, nextList, shipCmp
     };
